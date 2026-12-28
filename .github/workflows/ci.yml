@@ -1,0 +1,24 @@
+name: NorthStar-Verify CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain versions
+        run: |
+          g++ --version
+          python3 --version
+
+      - name: Run full NorthStar-Verify v2.0.0 Gate Suite (Dual-Oracle SHA-256, ASan+UBSan, DRAT, SMT-BV, BMC)
+        run: |
+          chmod +x scripts/run_all_gates.sh
+          ./scripts/run_all_gates.sh

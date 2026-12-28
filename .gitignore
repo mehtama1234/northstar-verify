@@ -1,3 +1,7 @@
+build/
 oracle/test_oracle
 scripts/bench_verify
+scripts/bench_verify_v2
+tests/test_drat_and_smt
 *.o
+*.dSYM/

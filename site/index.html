@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NorthStar-Verify v2.0.0 — Certified DRAT, SMT-BV &amp; BMC Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a2e;
+    --panel-2: #19223b;
+    --border: #273355;
+    --text: #e6ecf8;
+    --muted: #93a4c7;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--panel-2);
+  }
+  .badge.ok { color: var(--ok); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+  .badge.warn { color: var(--warn); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+  .badge.bad { color: var(--bad); border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
+  .badge.info { color: var(--accent); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hashes {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 22px; font-family: var(--mono); font-size: 12px;
+    display: grid; gap: 6px; overflow-x: auto;
+  }
+  .hashes span.k { color: var(--accent); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); color: #061322; border-color: var(--accent); }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; margin-bottom: 20px; overflow-x: auto;
+  }
+  .panel h2 { margin: 0 0 6px; font-size: 18px; }
+  .panel p.desc { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th.left, td.left { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: var(--mono); }
+  .hidden { display: none; }
+  .rail-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .rail-controls input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--accent); }
+  .rail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .track-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; text-align: center;
+  }
+  .track-card.green { border-color: var(--ok); background: rgba(34,197,94,0.12); }
+  .track-card.conflict { border-color: var(--bad); background: rgba(239,68,68,0.18); }
+  .lamp {
+    width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 8px;
+    background: #334155; border: 2px solid #475569;
+  }
+  .track-card.green .lamp { background: var(--ok); border-color: #86efac; }
+  .track-card.conflict .lamp { background: var(--bad); border-color: #fca5a5; }
+  .bar-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 110px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--accent); display: inline-block; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>NorthStar-Verify v2.0.0</h1>
+      <p class="subtitle">Zero-False-Positive DRAT Proof Checker &bull; CDCL Inprocessing &bull; Certified Bit-Vector SMT-BV &bull; Certified Railway BMC</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="badge ok">45 / 45 Certified (0 Failures)</span>
+      <span class="badge info">ASan + UBSan Clean</span>
+      <span class="badge info">Zero-CDN</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="label">Total Verified Checks</div>
+      <div class="val" style="color:var(--ok)">45 / 45</div>
+      <div class="sub">100.0% pass rate &bull; 0 oracle failures</div>
+    </div>
+    <div class="kpi">
+      <div class="label">CDCL v4 Inprocessing</div>
+      <div class="val">14 / 14</div>
+      <div class="sub">648 vivified cls &bull; 23,665 DRAT d-lines</div>
+    </div>
+    <div class="kpi">
+      <div class="label">SMT-BV Formal Theorems</div>
+      <div class="val">8 / 8</div>
+      <div class="sub">32-bit Adder, 8-bit Mul, ALU &amp; Overflow</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Railway BMC Engine</div>
+      <div class="val">k = 1..16</div>
+      <div class="sub">16/16 safe DRAT &bull; exact k=7 bug trace</div>
+    </div>
+  </section>
+
+  <section class="hashes" id="oracle-hashes"></section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="cdcl">1. CDCL v4 Inprocessing + DRAT (14)</button>
+    <button class="tab-btn" data-tab="smt">2. SMT-BV Formal Theorems (8)</button>
+    <button class="tab-btn" data-tab="bmc">3. Railway Interlocking BMC (k=1..16 &amp; k=7 Bug)</button>
+  </div>
+
+  <section id="tab-cdcl" class="panel">
+    <h2>CDCL v4 Inprocessing (Clause Vivification + DRAT-Logged LBD Reduction)</h2>
+    <p class="desc">All 14 standard SAT/UNSAT benchmarks solved by <code>v4_cdcl_inproc.hpp</code> and independently certified via <code>sat_oracle.hpp</code> (SAT models) and <code>drat_checker.hpp</code> (UNSAT DRAT proofs).</p>
+    <table id="tbl-cdcl"></table>
+  </section>
+
+  <section id="tab-smt" class="panel hidden">
+    <h2>Certified Bit-Vector SMT-Lite Theorems (<code>v5_smt_bv.hpp</code>)</h2>
+    <p class="desc">Bit-blasted QF_BV obligations solved via <code>v4_cdcl_inproc</code>. Every UNSAT theorem is certified by independent DRAT checking; every SAT counterexample is certified by both CNF model verification and direct bit-vector AST evaluation.</p>
+    <table id="tbl-smt"></table>
+  </section>
+
+  <section id="tab-bmc" class="panel hidden">
+    <h2>4-Track Railway Interlocking Bounded Model Checking (<code>v6_bmc.hpp</code>)</h2>
+    <p class="desc">Interactive step-by-step replay of the automatically synthesized shortest <code>k = 7</code> race-condition counterexample trace (verified by independent C++ state-machine simulation), followed by all <code>k = 1..16</code> DRAT-certified safety bounds.</p>
+    <div class="rail-controls">
+      <strong>Buggy Controller Trace Step:</strong>
+      <input type="range" id="trace-slider" min="0" max="7" value="7" />
+      <span id="trace-label" class="badge bad">t = 7 (VIOLATION!)</span>
+    </div>
+    <div class="rail-grid" id="rail-tracks"></div>
+    <div id="rail-meta" style="margin-bottom:18px;font-family:var(--mono);font-size:13px;color:var(--muted);"></div>
+
+    <h3 style="margin:18px 0 8px;font-size:15px;">Safe Controller Unrolling Bounds (k = 1..16 — 100% UNSAT + DRAT-Certified)</h3>
+    <table id="tbl-bmc-safe"></table>
+  </section>
+
+  <footer>
+    NorthStar-Verify v2.0.0 &bull; Self-contained Zero-CDN Dashboard &bull; Data sourced directly from <code>results/verify_v2_results.json</code>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  "oracle_v1_file": "oracle/sat_oracle.hpp",
+  "oracle_v1_sha256": "e1f242df2b165775cf36cc67b15f2d14e77d8319a2d9dc75ca517c4efa09475e",
+  "oracle_v2_file": "oracle/drat_checker.hpp",
+  "oracle_v2_sha256": "805b7f707df09be6870d451583ba66d2dd4c41135c9ac8f74264880f3bda5ba1",
+  "cdcl_v4_inproc": [
+    {"name": "PHP-6", "family": "Pigeonhole", "status": "UNSAT", "v2_ms": 7.332, "v4_ms": 8.440, "verify_ms": 10.929, "v4_conflicts": 888, "vivified_clauses": 39, "vivified_lits_removed": 115, "deleted_clauses": 39, "drat_steps": 966, "certified": true},
+    {"name": "PHP-7", "family": "Pigeonhole", "status": "UNSAT", "v2_ms": 79.755, "v4_ms": 61.432, "verify_ms": 87.519, "v4_conflicts": 3364, "vivified_clauses": 144, "vivified_lits_removed": 666, "deleted_clauses": 2096, "drat_steps": 5594, "certified": true},
+    {"name": "PHP-8", "family": "Pigeonhole", "status": "UNSAT", "v2_ms": 673.009, "v4_ms": 823.877, "verify_ms": 1258.566, "v4_conflicts": 25217, "vivified_clauses": 465, "vivified_lits_removed": 1457, "deleted_clauses": 21530, "drat_steps": 47211, "certified": true},
+    {"name": "NQueens-12", "family": "N-Queens", "status": "SAT", "v2_ms": 0.804, "v4_ms": 0.651, "verify_ms": 0.019, "v4_conflicts": 56, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true},
+    {"name": "NQueens-16", "family": "N-Queens", "status": "SAT", "v2_ms": 1.682, "v4_ms": 1.687, "verify_ms": 0.045, "v4_conflicts": 115, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true},
+    {"name": "NQueens-20", "family": "N-Queens", "status": "SAT", "v2_ms": 2.670, "v4_ms": 2.448, "verify_ms": 0.133, "v4_conflicts": 102, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true},
+    {"name": "3Col-Tripartite45", "family": "3-Coloring", "status": "SAT", "v2_ms": 0.182, "v4_ms": 0.173, "verify_ms": 0.008, "v4_conflicts": 0, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true},
+    {"name": "3Col-Mycielski4", "family": "3-Coloring", "status": "UNSAT", "v2_ms": 0.111, "v4_ms": 0.179, "verify_ms": 0.168, "v4_conflicts": 24, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 24, "certified": true},
+    {"name": "3Col-Mycielski5", "family": "3-Coloring", "status": "UNSAT", "v2_ms": 0.189, "v4_ms": 0.183, "verify_ms": 0.261, "v4_conflicts": 28, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 28, "certified": true},
+    {"name": "Miter-Adder-8bit", "family": "HW-Miter", "status": "UNSAT", "v2_ms": 1.919, "v4_ms": 2.057, "verify_ms": 2.702, "v4_conflicts": 340, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 340, "certified": true},
+    {"name": "Miter-Adder-12bit", "family": "HW-Miter", "status": "UNSAT", "v2_ms": 5.665, "v4_ms": 4.421, "verify_ms": 3.321, "v4_conflicts": 646, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 646, "certified": true},
+    {"name": "Rand3SAT-n80", "family": "Random-3SAT", "status": "UNSAT", "v2_ms": 1.045, "v4_ms": 1.015, "verify_ms": 1.048, "v4_conflicts": 175, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 175, "certified": true},
+    {"name": "Rand3SAT-n120", "family": "Random-3SAT", "status": "SAT", "v2_ms": 0.930, "v4_ms": 0.888, "verify_ms": 0.020, "v4_conflicts": 116, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true},
+    {"name": "Rand3SAT-n150", "family": "Random-3SAT", "status": "SAT", "v2_ms": 3.122, "v4_ms": 3.085, "verify_ms": 0.025, "v4_conflicts": 359, "vivified_clauses": 0, "vivified_lits_removed": 0, "deleted_clauses": 0, "drat_steps": 0, "certified": true}
+  ],
+  "smt_bv_theorems": [
+    {"name": "Adder-Comm-16bit", "status": "UNSAT", "cnf_vars": 158, "cnf_clauses": 545, "conflicts": 271, "drat_steps": 271, "solve_ms": 1.536, "verify_ms": 1.130, "counterexample": {}},
+    {"name": "Adder-Comm-32bit", "status": "UNSAT", "cnf_vars": 318, "cnf_clauses": 1105, "conflicts": 1034, "drat_steps": 1034, "solve_ms": 7.075, "verify_ms": 4.832, "counterexample": {}},
+    {"name": "Adder-Assoc-16bit", "status": "UNSAT", "cnf_vars": 268, "cnf_clauses": 979, "conflicts": 3489, "drat_steps": 4910, "solve_ms": 25.931, "verify_ms": 30.305, "counterexample": {}},
+    {"name": "Adder-Assoc-32bit", "status": "UNSAT", "cnf_vars": 540, "cnf_clauses": 1987, "conflicts": 12528, "drat_steps": 20946, "solve_ms": 112.984, "verify_ms": 114.319, "counterexample": {}},
+    {"name": "Mul-CSA-vs-ShiftAdd-8bit", "status": "UNSAT", "cnf_vars": 258, "cnf_clauses": 957, "conflicts": 15440, "drat_steps": 26884, "solve_ms": 353.269, "verify_ms": 504.350, "counterexample": {}},
+    {"name": "Buggy-ALU-CarryFlip-16bit", "status": "SAT", "cnf_vars": 158, "cnf_clauses": 545, "conflicts": 0, "drat_steps": 0, "solve_ms": 0.132, "verify_ms": 0.010, "counterexample": {"a": 0, "b": 0}},
+    {"name": "Signed-Overflow-Bug-16bit", "status": "SAT", "cnf_vars": 142, "cnf_clauses": 435, "conflicts": 0, "drat_steps": 0, "solve_ms": 0.107, "verify_ms": 0.008, "counterexample": {"a": 16384, "b": 16384}},
+    {"name": "Saturating-Adder-Safe-16bit", "status": "UNSAT", "cnf_vars": 238, "cnf_clauses": 753, "conflicts": 15, "drat_steps": 15, "solve_ms": 0.249, "verify_ms": 0.576, "counterexample": {}}
+  ],
+  "bmc_railway_safe": [
+    {"k": 1, "cnf_vars": 35, "cnf_clauses": 89, "conflicts": 7, "drat_steps": 7, "solve_ms": 0.049, "verify_ms": 0.074},
+    {"k": 2, "cnf_vars": 76, "cnf_clauses": 197, "conflicts": 15, "drat_steps": 15, "solve_ms": 0.118, "verify_ms": 0.150},
+    {"k": 3, "cnf_vars": 117, "cnf_clauses": 305, "conflicts": 32, "drat_steps": 32, "solve_ms": 0.263, "verify_ms": 0.434},
+    {"k": 4, "cnf_vars": 158, "cnf_clauses": 413, "conflicts": 37, "drat_steps": 37, "solve_ms": 0.455, "verify_ms": 0.461},
+    {"k": 5, "cnf_vars": 199, "cnf_clauses": 521, "conflicts": 49, "drat_steps": 49, "solve_ms": 0.633, "verify_ms": 0.461},
+    {"k": 6, "cnf_vars": 240, "cnf_clauses": 629, "conflicts": 53, "drat_steps": 53, "solve_ms": 0.821, "verify_ms": 0.615},
+    {"k": 7, "cnf_vars": 281, "cnf_clauses": 737, "conflicts": 69, "drat_steps": 69, "solve_ms": 1.118, "verify_ms": 0.689},
+    {"k": 8, "cnf_vars": 322, "cnf_clauses": 845, "conflicts": 76, "drat_steps": 76, "solve_ms": 1.266, "verify_ms": 0.767},
+    {"k": 9, "cnf_vars": 363, "cnf_clauses": 953, "conflicts": 87, "drat_steps": 87, "solve_ms": 1.569, "verify_ms": 0.791},
+    {"k": 10, "cnf_vars": 404, "cnf_clauses": 1061, "conflicts": 89, "drat_steps": 89, "solve_ms": 1.862, "verify_ms": 0.983},
+    {"k": 11, "cnf_vars": 445, "cnf_clauses": 1169, "conflicts": 102, "drat_steps": 102, "solve_ms": 2.126, "verify_ms": 1.440},
+    {"k": 12, "cnf_vars": 486, "cnf_clauses": 1277, "conflicts": 103, "drat_steps": 103, "solve_ms": 2.555, "verify_ms": 1.470},
+    {"k": 13, "cnf_vars": 527, "cnf_clauses": 1385, "conflicts": 122, "drat_steps": 122, "solve_ms": 3.053, "verify_ms": 1.331},
+    {"k": 14, "cnf_vars": 568, "cnf_clauses": 1493, "conflicts": 124, "drat_steps": 124, "solve_ms": 3.437, "verify_ms": 1.473},
+    {"k": 15, "cnf_vars": 609, "cnf_clauses": 1601, "conflicts": 149, "drat_steps": 149, "solve_ms": 4.179, "verify_ms": 1.507},
+    {"k": 16, "cnf_vars": 650, "cnf_clauses": 1709, "conflicts": 148, "drat_steps": 148, "solve_ms": 4.650, "verify_ms": 1.518}
+  ],
+  "bug7_trace": [
+    {"t": 0, "green": [0,0,0,0], "sw_moving": false, "timer": 0, "safe": true},
+    {"t": 1, "green": [0,0,0,0], "sw_moving": true,  "timer": 1, "safe": true},
+    {"t": 2, "green": [0,0,0,0], "sw_moving": false, "timer": 2, "safe": true},
+    {"t": 3, "green": [0,0,0,0], "sw_moving": true,  "timer": 3, "safe": true},
+    {"t": 4, "green": [0,0,0,0], "sw_moving": false, "timer": 4, "safe": true},
+    {"t": 5, "green": [0,0,0,0], "sw_moving": true,  "timer": 5, "safe": true},
+    {"t": 6, "green": [0,0,0,0], "sw_moving": false, "timer": 6, "safe": true},
+    {"t": 7, "green": [1,0,1,0], "sw_moving": false, "timer": 7, "safe": false}
+  ]
+};
+
+document.getElementById("oracle-hashes").innerHTML =
+  `<div><span class="k">ORACLE_V1 (ORACLE.sha256):   </span> ${DATA.oracle_v1_sha256} &nbsp;(${DATA.oracle_v1_file})</div>` +
+  `<div><span class="k">ORACLE_V2 (ORACLE_V2.sha256):</span> ${DATA.oracle_v2_sha256} &nbsp;(${DATA.oracle_v2_file})</div>`;
+
+// Render CDCL v4 table
+document.getElementById("tbl-cdcl").innerHTML =
+  `<thead><tr>
+    <th>Benchmark</th><th class="left">Family</th><th>Result</th>
+    <th>v2 (ms)</th><th>v4 (ms)</th><th>Verify (ms)</th>
+    <th>Vivified Cls</th><th>DRAT d-Lines</th><th>DRAT Steps</th><th>Cert</th>
+  </tr></thead><tbody>` +
+  DATA.cdcl_v4_inproc.map(r => `<tr>
+    <td class="mono">${r.name}</td>
+    <td class="left">${r.family}</td>
+    <td><span class="badge ${r.status === 'UNSAT' ? 'info' : 'warn'}">${r.status}</span></td>
+    <td class="mono">${r.v2_ms.toFixed(2)}</td>
+    <td class="mono">${r.v4_ms.toFixed(2)}</td>
+    <td class="mono">${r.verify_ms.toFixed(2)}</td>
+    <td class="mono">${r.vivified_clauses}</td>
+    <td class="mono">${r.deleted_clauses}</td>
+    <td class="mono">${r.drat_steps}</td>
+    <td><span class="badge ok">${r.status === 'UNSAT' ? 'DRAT OK' : 'MODEL OK'}</span></td>
+  </tr>`).join("") + `</tbody>`;
+
+// Render SMT-BV table
+document.getElementById("tbl-smt").innerHTML =
+  `<thead><tr>
+    <th>Theorem / Obligation</th><th>Result</th><th>CNF Vars</th><th>Clauses</th>
+    <th>Solve (ms)</th><th>Verify (ms)</th><th>DRAT Steps</th><th class="left">Counterexample / Proof</th>
+  </tr></thead><tbody>` +
+  DATA.smt_bv_theorems.map(r => {
+    const cex = Object.keys(r.counterexample).length
+      ? Object.entries(r.counterexample).map(([k,v]) => `${k}=${v}`).join(", ")
+      : "DRAT UNSAT Proof";
+    return `<tr>
+      <td class="mono">${r.name}</td>
+      <td><span class="badge ${r.status === 'UNSAT' ? 'ok' : 'warn'}">${r.status}</span></td>
+      <td class="mono">${r.cnf_vars}</td>
+      <td class="mono">${r.cnf_clauses}</td>
+      <td class="mono">${r.solve_ms.toFixed(2)}</td>
+      <td class="mono">${r.verify_ms.toFixed(2)}</td>
+      <td class="mono">${r.drat_steps}</td>
+      <td class="left mono">${cex}</td>
+    </tr>`;
+  }).join("") + `</tbody>`;
+
+// Render Safe BMC k=1..16 table
+const maxBmcMs = Math.max(...DATA.bmc_railway_safe.map(r => r.solve_ms));
+document.getElementById("tbl-bmc-safe").innerHTML =
+  `<thead><tr>
+    <th>Depth k</th><th>Status</th><th>CNF Vars</th><th>Clauses</th>
+    <th>Conflicts</th><th>DRAT Steps</th><th>Solve (ms)</th><th>Verify (ms)</th><th>Cert</th>
+  </tr></thead><tbody>` +
+  DATA.bmc_railway_safe.map(r => {
+    const w = Math.max(4, Math.round((r.solve_ms / maxBmcMs) * 80));
+    return `<tr>
+      <td class="mono">k = ${r.k}</td>
+      <td><span class="badge info">UNSAT</span></td>
+      <td class="mono">${r.cnf_vars}</td>
+      <td class="mono">${r.cnf_clauses}</td>
+      <td class="mono">${r.conflicts}</td>
+      <td class="mono">${r.drat_steps}</td>
+      <td class="mono"><span class="bar-wrap"><span class="bar" style="width:${w}px"></span>${r.solve_ms.toFixed(2)}</span></td>
+      <td class="mono">${r.verify_ms.toFixed(2)}</td>
+      <td><span class="badge ok">DRAT OK</span></td>
+    </tr>`;
+  }).join("") + `</tbody>`;
+
+// Interactive Railway Trace Visualizer
+function renderTraceStep(t) {
+  const st = DATA.bug7_trace[t];
+  const lbl = document.getElementById("trace-label");
+  lbl.textContent = st.safe ? `t = ${t} (SAFE)` : `t = ${t} (MUTUAL-EXCLUSION VIOLATION!)`;
+  lbl.className = "badge " + (st.safe ? "ok" : "bad");
+
+  document.getElementById("rail-tracks").innerHTML = st.green.map((g, idx) => {
+    const cls = g ? (st.safe ? "track-card green" : "track-card conflict") : "track-card";
+    return `<div class="${cls}">
+      <div class="lamp"></div>
+      <div style="font-weight:700">Track ${idx}</div>
+      <div class="mono" style="font-size:12px;color:var(--muted)">${g ? "SIGNAL GREEN" : "SIGNAL RED"}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("rail-meta").textContent =
+    `Step t=${st.t} | Watchdog Timer=${st.timer} | Junction Switch Moving=${st.sw_moving ? "YES" : "NO"} | Safety Invariant=${st.safe ? "HOLDS" : "VIOLATED (Track 0 & Track 2 both GREEN!)"}`;
+}
+document.getElementById("trace-slider").addEventListener("input", e => renderTraceStep(Number(e.target.value)));
+renderTraceStep(7);
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.getAttribute("data-tab");
+    ["cdcl", "smt", "bmc"].forEach(id => {
+      document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+    });
+  });
+});
+</script>
+</body>
+</html>
