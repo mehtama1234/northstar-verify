@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v3.0.0 — Certified MaxSAT, Raft Consensus, Bit-Hacks &amp; DRAT Dashboard</title>
+<title>NorthStar-Verify v4.0.0 — Farkas LRA/LP, Autonomous Drone CBF &amp; Parallel DRAT Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -28,7 +28,7 @@
     font-family: var(--sans);
     line-height: 1.5;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 64px; }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
     gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px;
@@ -46,7 +46,7 @@
   .badge.info { color: var(--accent); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
   .badge.purple { color: var(--accent-2); border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.12); }
   .kpis {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 14px; margin-bottom: 20px;
   }
   .kpi {
@@ -58,13 +58,13 @@
   .hashes {
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
     padding: 12px 16px; margin-bottom: 22px; font-family: var(--mono); font-size: 12px;
-    display: grid; gap: 6px; overflow-x: auto;
+    display: grid; gap: 5px; overflow-x: auto;
   }
   .hashes span.k { color: var(--accent); }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .tab-btn {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .tab-btn.active { background: var(--accent); color: #061322; border-color: var(--accent); }
   .panel {
@@ -86,7 +86,7 @@
     background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
     padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm:hover, .btn-sm.active { border-color: var(--accent); color: var(--accent); }
   .node-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
   .node-card {
     background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
@@ -109,6 +109,23 @@
   .node-card.leader .lamp { background: var(--ok); border-color: #86efac; }
   .node-card.candidate .lamp { background: var(--warn); border-color: #fde68a; }
   .node-card.split .lamp { background: var(--bad); border-color: #fca5a5; }
+  .track-bar {
+    position: relative; height: 56px; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 10px; margin: 12px 0 18px; overflow: hidden;
+  }
+  .track-wall {
+    position: absolute; top: 0; bottom: 0; width: 4px; background: var(--bad);
+  }
+  .track-wall-label {
+    position: absolute; top: 4px; font-size: 11px; font-family: var(--mono); color: var(--bad); font-weight: 700;
+  }
+  .drone-dot {
+    position: absolute; top: 22px; width: 20px; height: 20px; border-radius: 50%;
+    transform: translateX(-50%); transition: left 0.15s;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;
+  }
+  .bar-bg { background: var(--panel-2); border-radius: 6px; height: 12px; width: 140px; display: inline-block; overflow: hidden; vertical-align: middle; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; }
   footer { color: var(--muted); font-size: 12px; margin-top: 24px; text-align: center; }
   @media (max-width: 720px) {
     .node-grid { grid-template-columns: repeat(2, 1fr); }
@@ -119,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v3.0.0</h1>
-      <p class="subtitle">Zero-False-Positive Certified MaxSAT &bull; Raft Consensus BMC &bull; QF_BV Bit-Hack Proofs &bull; DRAT &amp; Railway BMC</p>
+      <h1>NorthStar-Verify v4.0.0</h1>
+      <p class="subtitle">Certified Farkas QF_LRA &amp; LP Strong Duality &bull; 16-Bit Autonomous Drone CBF Safety &bull; 4-Core Parallel CDCL+DRAT &bull; MaxSAT &amp; Raft BMC</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v3: 42/42 &bull; v2: 45/45 Certified</span>
-      <span class="badge purple">Triple-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Quad-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -132,24 +149,24 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v3.0.0 Certified Checks</div>
-      <div class="val" style="color:var(--ok)">42 / 42</div>
-      <div class="sub">7 MaxSAT + 28 Raft BMC + 7 Bit-Hacks</div>
+      <div class="label">v4.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)">16 / 16</div>
+      <div class="sub">8 LRA/LP + 4 Drone CBF + 4 Parallel DRAT</div>
     </div>
     <div class="kpi">
-      <div class="label">MaxSAT Global Optimality</div>
-      <div class="val" style="color:var(--accent)">7 / 7</div>
-      <div class="sub">Model UB + DRAT UNSAT LB Proofs</div>
+      <div class="label">Farkas &amp; LP Strong Duality</div>
+      <div class="val" style="color:var(--accent)">8 / 8</div>
+      <div class="sub">0.0e+00 duality gap &amp; ||y<sup>T</sup>A||<sub>&infin;</sub></div>
     </div>
     <div class="kpi">
-      <div class="label">Raft Election Safety</div>
-      <div class="val" style="color:var(--ok)">N=3 &amp; N=5</div>
-      <div class="sub">20/20 UNSAT+DRAT (k=1..10) + Split-Brain</div>
+      <div class="label">Drone 16-Bit CBF Safety</div>
+      <div class="val" style="color:var(--ok)">4 / 4</div>
+      <div class="sub">2 UNSAT DRAT + 2 Physics-Verified Crashes</div>
     </div>
     <div class="kpi">
-      <div class="label">QF_BV Bit-Hack Proofs</div>
-      <div class="val" style="color:var(--accent-2)">7 / 7</div>
-      <div class="sub">6 UNSAT DRAT + abs(INT_MIN) CEX</div>
+      <div class="label">4-Core Parallel DRAT Speedup</div>
+      <div class="val" style="color:var(--accent-2)">2.00&times;</div>
+      <div class="sub">Geomean (10.66&times; on PHP-8, 100% DRAT)</div>
     </div>
   </section>
 
@@ -157,44 +174,106 @@
     <div><span class="k">ORACLE v1 (sat_oracle.hpp):   </span> e1f242df2b165775cf36cc67b15f2d14e77d8319a2d9dc75ca517c4efa09475e</div>
     <div><span class="k">ORACLE v2 (drat_checker.hpp): </span> 805b7f707df09be6870d451583ba66d2dd4c41135c9ac8f74264880f3bda5ba1</div>
     <div><span class="k">ORACLE v3 (maxsat_oracle.hpp):</span> e054629e6b0718140545ca9596fc41c9fd51934f3faeb5fa7ef056f4c0ff0746</div>
+    <div><span class="k">ORACLE v4 (farkas_oracle.hpp):</span> 03780100a78c81c1b3fe822319c0765adf01f9cdc76b0abb74f6e5705705ebf9</div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="maxsat">v3 Certified MaxSAT (7)</button>
-    <button class="tab-btn" data-tab="raft">v3 Raft Consensus &amp; Split-Brain</button>
-    <button class="tab-btn" data-tab="bithack">v3 QF_BV Bit-Hack Proofs (7)</button>
-    <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway BMC</button>
+    <button class="tab-btn active" data-tab="lra">v4 Farkas LRA &amp; LP Duality (8)</button>
+    <button class="tab-btn" data-tab="drone">v4 Autonomous Drone CBF Safety (4)</button>
+    <button class="tab-btn" data-tab="pardrat">v4 4-Core Parallel DRAT (4)</button>
+    <button class="tab-btn" data-tab="v3">v3 MaxSAT, Raft &amp; Bit-Hacks (42)</button>
+    <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
-  <!-- TAB 1: v3 Certified MaxSAT -->
-  <section id="tab-maxsat" class="panel">
-    <h2>Certified Weighted Partial MaxSAT Optimality (`v7_certified_maxsat.hpp`)</h2>
-    <p class="desc">Every instance is independently verified by <code>oracle/maxsat_oracle.hpp</code> for BOTH: (1) Upper-Bound Witness satisfying 100% of hard clauses with exact cost = <code>opt_cost</code>, and (2) Lower-Bound DRAT Proof (checked by frozen <code>drat_checker.hpp</code>) proving <code>Hard /\ (Cost &lt;= opt_cost - 1)</code> is UNSAT.</p>
+  <!-- TAB 1: v4 Farkas LRA & Strong-Duality LP -->
+  <section id="tab-lra" class="panel">
+    <h2>Certified Two-Phase Simplex QF_LRA &amp; LP Strong-Duality Suite (<code>v10_certified_lra_simplex.hpp</code>)</h2>
+    <p class="desc">Independently certified by frozen <code>oracle/farkas_oracle.hpp</code>: SAT witnesses verify <code>max(Ax - b) &lt; 1e-9</code>; UNSAT Farkas proofs verify <code>y &gt;= 0, ||y<sup>T</sup>A||<sub>&infin;</sub> &lt; 1e-9, y<sup>T</sup>b &lt; -1e-7</code>; LP optimality proofs verify Strong Duality <code>||A<sup>T</sup>y + c||<sub>&infin;</sub> &lt; 1e-9</code> and <code>|c<sup>T</sup>x + b<sup>T</sup>y| &lt; 1e-8</code>.</p>
     <table>
       <thead>
         <tr>
-          <th class="left">Instance</th>
-          <th class="left">Family</th>
+          <th class="left">Benchmark</th>
+          <th class="left">Mode</th>
+          <th class="left">Status</th>
           <th>Vars</th>
-          <th>Hard</th>
-          <th>Soft</th>
-          <th>Opt Cost</th>
-          <th>SAT Calls</th>
-          <th>LB DRAT Steps</th>
+          <th>Rows</th>
+          <th>Pivots</th>
+          <th>Key Metric</th>
           <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="lra-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB 2: v4 Autonomous Drone CBF Safety -->
+  <section id="tab-drone" class="panel hidden">
+    <h2>Interactive 16-Bit Autonomous Drone Emergency-Braking Geofence Visualizer (<code>v11_drone_cbf_safety.hpp</code>)</h2>
+    <p class="desc">Unrolled 16-bit fixed-point discrete-time kinematics (<code>a_brake = 4</code>, <code>v0 &isin; [0..63]</code>). Compare the DRAT-certified nominal controller against the 1-tick sensor/actuator latency bug counterexample (<code>v0 = 32, d_wall = 144, d_stop = 176</code>).</p>
+
+    <div class="controls">
+      <button class="btn-sm active" id="drone-mode-bug">1-Tick Latency Bug (CRASH)</button>
+      <button class="btn-sm" id="drone-mode-safe">Nominal / Compensated (SAFE)</button>
+      <input type="range" id="drone-slider" min="0" max="9" value="9" />
+      <span class="mono" id="drone-tick-label">tick = 9</span>
+      <span id="drone-badge" class="badge bad">WALL BREACH (x=176 &gt; 144)</span>
+    </div>
+
+    <div class="event-box">
+      <span id="drone-telemetry">v0 = 32 | x = 176 | v = 0 | wall = 144 | d_safe = 144</span>
+      <span class="muted">Verified by oracle/farkas_oracle.hpp independent physics</span>
+    </div>
+
+    <div class="track-bar" id="drone-track">
+      <div class="track-wall" id="drone-wall-line" style="left:75%"></div>
+      <div class="track-wall-label" id="drone-wall-lbl" style="left:76%">WALL (144)</div>
+      <div class="drone-dot" id="drone-dot" style="left:90%;background:var(--bad);color:#fff;">D</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Drone Verification Scenario</th>
+          <th class="left">Status</th>
+          <th>Latency</th>
+          <th>Compensated</th>
+          <th>DRAT Steps</th>
+          <th>Solve (ms)</th>
+          <th class="left">Counterexample / Proof</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="drone-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB 3: v4 4-Core Parallel DRAT Portfolio -->
+  <section id="tab-pardrat" class="panel hidden">
+    <h2>Certified 4-Core Parallel CDCL+DRAT Portfolio vs Single-Thread <code>v4_cdcl_inproc</code> (<code>v12_parallel_drat_portfolio.hpp</code>)</h2>
+    <p class="desc">Four diverse CDCL workers (Luby vs Geometric restarts, EVSIDS decay 0.90&ndash;0.98, phase saving ON/OFF) race concurrently; the first winner emits a complete SAT model (checked by frozen <code>sat_oracle.hpp</code>) or complete DRAT proof (checked by frozen <code>drat_checker.hpp</code>).</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Benchmark</th>
+          <th class="left">Status</th>
+          <th>1T (ms)</th>
+          <th>4T (ms)</th>
+          <th>Speedup</th>
+          <th class="left">Winning Worker Strategy</th>
+          <th>DRAT Steps</th>
           <th>Verify (ms)</th>
           <th>Certificate</th>
         </tr>
       </thead>
-      <tbody id="maxsat-tbody"></tbody>
+      <tbody id="pardrat-tbody"></tbody>
     </table>
   </section>
 
-  <!-- TAB 2: v3 Raft Consensus & Split-Brain Visualizer -->
-  <section id="tab-raft" class="panel hidden">
-    <h2>Interactive Raft Split-Brain Counterexample Visualizer (`N = 4, Quorum = 2, k = 6`)</h2>
-    <p class="desc">Weakening Raft's majority quorum from <code>3</code> to <code>2</code> on <code>N = 4</code> nodes allows a network partition to elect TWO leaders in Term 1. Synthesized automatically by <code>v8_consensus_bmc.hpp</code> in 7.88 ms and independently verified by <code>oracle/maxsat_oracle.hpp</code>.</p>
-
+  <!-- TAB 4: v3 MaxSAT, Raft & Bit-Hacks -->
+  <section id="tab-v3" class="panel hidden">
+    <h2>v3.0.0 Interactive Raft Split-Brain Visualizer (<code>N = 4, Q = 2, k = 6</code>)</h2>
+    <p class="desc">Weakening Raft majority quorum to <code>Q = 2</code> on <code>N = 4</code> nodes allows a partition to elect two leaders in Term 1. All 42/42 v3.0.0 checks (7 MaxSAT + 28 Raft BMC + 7 Bit-Hacks) remain 100% certified.</p>
     <div class="controls">
       <button class="btn-sm" id="raft-prev">&larr; Prev</button>
       <button class="btn-sm" id="raft-play">Play</button>
@@ -203,100 +282,27 @@
       <span class="mono" id="raft-step-label">t = 6 / 6</span>
       <span id="raft-safe-badge" class="badge bad">SPLIT-BRAIN VIOLATION</span>
     </div>
-
     <div class="event-box">
       <span id="raft-event-text">Step 6: DELIVER_VOTE(cand=Node 3, voter=Node 1)</span>
-      <span class="muted" id="raft-partition-note">Partition: {Node 0, Node 2} | {Node 1, Node 3}</span>
+      <span class="muted">Partition: {Node 0, Node 2} | {Node 1, Node 3}</span>
     </div>
-
     <div class="node-grid" id="raft-nodes"></div>
 
-    <h2 style="margin-top:22px;">Certified Raft Election Safety Bounds (`v8_consensus_bmc.hpp`)</h2>
-    <p class="desc">Under majority quorum (<code>Q = floor(N/2) + 1</code>), Election Safety holds for all reachable schedules with partitions and asymmetric message drops up to <code>k = 10</code> (20/20 UNSAT + DRAT-certified).</p>
+    <h2 style="margin-top:20px;">v3.0.0 Certified Weighted Partial MaxSAT (7/7)</h2>
     <table>
       <thead>
         <tr>
-          <th class="left">Configuration</th>
-          <th class="left">Bounds Checked</th>
-          <th class="left">Result</th>
-          <th>Peak Vars</th>
-          <th>Peak Clauses</th>
-          <th>Peak DRAT Steps</th>
-          <th>Peak Solve (ms)</th>
-          <th>Certificate</th>
+          <th class="left">Instance</th><th class="left">Family</th><th>Vars</th><th>Opt Cost</th><th>LB DRAT Steps</th><th>Solve (ms)</th><th>Certificate</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td class="left mono">Raft Safe (N=3, Q=2, Tmax=2)</td>
-          <td class="left">k = 1 .. 10 (10 bounds)</td>
-          <td class="left"><span class="badge ok">10/10 UNSAT</span></td>
-          <td class="mono">3,286</td>
-          <td class="mono">12,566</td>
-          <td class="mono">8,890</td>
-          <td class="mono">236.30</td>
-          <td><span class="badge ok">DRAT OK</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">Raft Safe (N=5, Q=3, Tmax=2)</td>
-          <td class="left">k = 1 .. 10 (10 bounds)</td>
-          <td class="left"><span class="badge ok">10/10 UNSAT</span></td>
-          <td class="mono">8,975</td>
-          <td class="mono">37,518</td>
-          <td class="mono">87,905</td>
-          <td class="mono">6,134.19</td>
-          <td><span class="badge ok">DRAT OK</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">Raft Buggy (N=4, Q=2, Tmax=2)</td>
-          <td class="left">k = 1 .. 5 UNSAT; k = 6 SAT</td>
-          <td class="left"><span class="badge bad">SPLIT-BRAIN @ k=6</span></td>
-          <td class="mono">3,477</td>
-          <td class="mono">14,043</td>
-          <td class="mono">&mdash;</td>
-          <td class="mono">7.88</td>
-          <td><span class="badge ok">SIM-VERIFIED</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">Raft Buggy (N=3, Q=1, Tmax=2)</td>
-          <td class="left">k = 1 UNSAT; k = 2 SAT</td>
-          <td class="left"><span class="badge bad">SPLIT-BRAIN @ k=2</span></td>
-          <td class="mono">681</td>
-          <td class="mono">2,437</td>
-          <td class="mono">&mdash;</td>
-          <td class="mono">0.22</td>
-          <td><span class="badge ok">SIM-VERIFIED</span></td>
-        </tr>
-      </tbody>
+      <tbody id="maxsat-tbody"></tbody>
     </table>
   </section>
 
-  <!-- TAB 3: v3 QF_BV Bit-Hack Proofs -->
-  <section id="tab-bithack" class="panel hidden">
-    <h2>Certified `QF_BV` Hardware &amp; Compiler Bit-Hack Equivalence (`v9_bithack_equiv.hpp`)</h2>
-    <p class="desc">Bit-blasted via <code>v5_smt_bv.hpp</code>, solved by <code>v4_cdcl_inproc.hpp</code>, and independently certified by frozen <code>drat_checker.hpp</code> (UNSAT proofs) or direct <code>QF_BV</code> AST evaluation (SAT counterexamples).</p>
-    <table>
-      <thead>
-        <tr>
-          <th class="left">Theorem / Check</th>
-          <th class="left">Status</th>
-          <th>CNF Vars</th>
-          <th>CNF Clauses</th>
-          <th>DRAT Steps</th>
-          <th>Solve (ms)</th>
-          <th>Verify (ms)</th>
-          <th class="left">Witness / Certificate</th>
-        </tr>
-      </thead>
-      <tbody id="bithack-tbody"></tbody>
-    </table>
-  </section>
-
-  <!-- TAB 4: v2 DRAT, SMT-BV & Railway BMC -->
+  <!-- TAB 5: v2 DRAT, SMT-BV & Railway BMC -->
   <section id="tab-v2" class="panel hidden">
-    <h2>v2.0.0 Foundation: SMT-BV Arithmetic Theorems &amp; 4-Track Railway Interlocking BMC</h2>
-    <p class="desc">All 45/45 v2.0.0 checks remain 100% certified alongside v1 (4-core SAT/RUP) and v3 (MaxSAT/Raft/Bit-Hacks). Below is the interactive <code>k = 7</code> Railway Interlocking watchdog race counterexample.</p>
-
+    <h2>v2.0.0 Foundation: 4-Track Railway Interlocking BMC &amp; SMT-BV (45/45 Certified)</h2>
+    <p class="desc">Interactive <code>k = 7</code> Railway Interlocking watchdog race counterexample. All 45/45 v2.0.0 checks and v1.0.0 4-core SAT/RUP receipts remain 100% certified.</p>
     <div class="controls">
       <button class="btn-sm" id="rail-prev">&larr; Prev</button>
       <button class="btn-sm" id="rail-next">Next &rarr;</button>
@@ -305,112 +311,104 @@
       <span id="rail-safe-badge" class="badge bad">MUTUAL EXCLUSION VIOLATED</span>
     </div>
     <div class="node-grid" id="rail-tracks"></div>
-
-    <table style="margin-top:16px;">
-      <thead>
-        <tr>
-          <th class="left">v2.0.0 Suite Component</th>
-          <th class="left">Scope</th>
-          <th class="left">Outcome</th>
-          <th>Certification</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="left mono">CDCL v4 Inprocessing + Vivification</td>
-          <td class="left">14 CNF benchmarks (PHP, Queens, Graph, Random)</td>
-          <td class="left">14 / 14 passed</td>
-          <td><span class="badge ok">MODEL + DRAT OK</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">SMT-BV Arithmetic &amp; ALU Suite</td>
-          <td class="left">16/32-bit Adder Comm/Assoc, 8-bit CSA Mul, Carry-Flip, Overflow</td>
-          <td class="left">8 / 8 passed</td>
-          <td><span class="badge ok">DRAT + BV-CEX OK</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">4-Track Railway BMC (Safe)</td>
-          <td class="left">k = 1 .. 16</td>
-          <td class="left">16 / 16 UNSAT</td>
-          <td><span class="badge ok">DRAT OK</span></td>
-        </tr>
-        <tr>
-          <td class="left mono">4-Track Railway BMC (Buggy)</td>
-          <td class="left">k = 1 .. 6 UNSAT; k = 7 SAT exact shortest trace</td>
-          <td class="left">7 / 7 passed</td>
-          <td><span class="badge ok">DRAT + SIM OK</span></td>
-        </tr>
-      </tbody>
-    </table>
   </section>
 
   <footer>
-    NorthStar-Verify v3.0.0 &bull; Measured on silicon (CPU, <code>gpu_measured: false</code>) &bull; Zero-CDN self-contained dashboard &bull; No Self-Grading Contract
+    NorthStar-Verify v4.0.0 &bull; Measured on silicon (CPU, <code>gpu_measured: false</code>) &bull; Quad-Oracle SHA-256 Locked &bull; Zero-CDN &bull; No Self-Grading Contract
   </footer>
 </div>
 
 <script>
+const LRA_DATA = [
+  { name: "LRA-Feasible-Polytope-6D", mode: "QF_LRA", status: "SAT", vars: 6, rows: 16, pivots: 7, metric: "max_viol = 0.0e+00", solve: 0.022, cert: "PRIMAL OK" },
+  { name: "LRA-Feasible-NetworkFlow-8D", mode: "QF_LRA", status: "SAT", vars: 8, rows: 25, pivots: 8, metric: "max_viol = 0.0e+00", solve: 0.011, cert: "PRIMAL OK" },
+  { name: "LRA-Infeasible-Resource-Conflict", mode: "QF_LRA", status: "UNSAT", vars: 4, rows: 6, pivots: 4, metric: "yTb = -10.00, ||yTA|| = 0.0e+00", solve: 0.003, cert: "FARKAS OK" },
+  { name: "LRA-Infeasible-Scheduling-Deadlines", mode: "QF_LRA", status: "UNSAT", vars: 5, rows: 6, pivots: 5, metric: "yTb = -3.00, ||yTA|| = 0.0e+00", solve: 0.002, cert: "FARKAS OK" },
+  { name: "LRA-Infeasible-DC-OPF-Thermal-Cut", mode: "QF_LRA", status: "UNSAT", vars: 4, rows: 14, pivots: 4, metric: "yTb = -15.00, ||yTA|| = 0.0e+00", solve: 0.003, cert: "FARKAS OK" },
+  { name: "LP-Optimal-Economic-Dispatch", mode: "LP_OPT", status: "LP_OPTIMAL", vars: 4, rows: 10, pivots: 9, metric: "obj = 8480.00, gap = 0.0e+00", solve: 0.008, cert: "DUALITY OK" },
+  { name: "LP-Optimal-Refinery-Blending", mode: "LP_OPT", status: "LP_OPTIMAL", vars: 5, rows: 14, pivots: 11, metric: "obj = 70627.27, gap = 0.0e+00", solve: 0.009, cert: "DUALITY OK" },
+  { name: "LP-Optimal-Cloud-Autoscaling", mode: "LP_OPT", status: "LP_OPTIMAL", vars: 6, rows: 16, pivots: 9, metric: "obj = 14.33, gap = 0.0e+00", solve: 0.006, cert: "DUALITY OK" }
+];
+
+const DRONE_DATA = [
+  { name: "Drone-CBF-Geofence-Safe-16bit", status: "UNSAT", lat: 0, comp: "No", drat: 127, solve: 19.36, note: "All v0 in [0..63], d >= d_safe: NEVER breaches wall", cert: "DRAT OK" },
+  { name: "Drone-CBF-Compensated-1Tick-Safe-16bit", status: "UNSAT", lat: 1, comp: "Yes (+v0)", drat: 132, solve: 18.02, note: "Compensated CBF restores 100% safety under 1-tick delay", cert: "DRAT OK" },
+  { name: "Drone-CBF-1Tick-Latency-Bug-16bit", status: "SAT", lat: 1, comp: "No", drat: 0, solve: 2.33, note: "CEX: v0=32, d_wall=144 (d_safe=144) -> d_stop=176 (+32 breach)", cert: "PHYSICS OK" },
+  { name: "Drone-CBF-Degraded-Brake-Bug-16bit", status: "SAT", lat: 0, comp: "No (a=3 vs 4)", drat: 0, solve: 2.20, note: "CEX: v0=32, d_wall=155 (d_safe=144) -> d_stop=187 (+32 breach)", cert: "PHYSICS OK" }
+];
+
+const PARDRAT_DATA = [
+  { name: "PHP-7", status: "UNSAT", t1: 60.99, t4: 27.15, sp: 2.25, win: "W2:Luby-0.98-NoPhaseSave", drat: 1717, ver: 1.45, cert: "DRAT OK" },
+  { name: "PHP-8", status: "UNSAT", t1: 869.30, t4: 81.56, sp: 10.66, win: "W2:Luby-0.98-NoPhaseSave", drat: 15994, ver: 23.80, cert: "DRAT OK" },
+  { name: "Miter-Adder-12bit", status: "UNSAT", t1: 6.88, t4: 5.40, sp: 1.28, win: "W0:Luby-0.95-PhaseSave", drat: 215, ver: 0.42, cert: "DRAT OK" },
+  { name: "NQueens-20", status: "SAT", t1: 3.14, t4: 5.99, sp: 0.52, win: "W2:Luby-0.98-NoPhaseSave", drat: 0, ver: 0.05, cert: "SAT MODEL OK" }
+];
+
 const MAXSAT_DATA = [
-  { name: "MVC-Petersen-10v", family: "MVC", vars: 10, hard: 15, soft: 10, opt: 6, calls: 3, drat: 10, solve: 0.17, verify: 0.11 },
-  { name: "MVC-Mycielski-M4-11v", family: "MVC", vars: 11, hard: 20, soft: 11, opt: 6, calls: 3, drat: 10, solve: 0.24, verify: 0.12 },
-  { name: "MVC-Random-G16", family: "MVC", vars: 16, hard: 41, soft: 16, opt: 10, calls: 3, drat: 26, solve: 0.52, verify: 0.25 },
-  { name: "MVC-Random-G18", family: "MVC", vars: 18, hard: 47, soft: 18, opt: 12, calls: 2, drat: 42, solve: 0.43, verify: 0.33 },
-  { name: "Cloud-VM-Placement-6x3", family: "Scheduling", vars: 18, hard: 96, soft: 18, opt: 14, calls: 5, drat: 13, solve: 2.07, verify: 0.77 },
-  { name: "MaxCut-Petersen-10v", family: "MaxCut", vars: 10, hard: 1, soft: 30, opt: 3, calls: 8, drat: 15, solve: 1.28, verify: 0.21 },
-  { name: "MaxCut-Weighted-10v", family: "MaxCut", vars: 10, hard: 1, soft: 36, opt: 4, calls: 14, drat: 5, solve: 8.09, verify: 0.25 }
+  { name: "MVC-Petersen-10v", family: "MVC", vars: 10, opt: 6, drat: 10, solve: 0.17 },
+  { name: "MVC-Mycielski-M4-11v", family: "MVC", vars: 11, opt: 6, drat: 10, solve: 0.24 },
+  { name: "MVC-Random-G16", family: "MVC", vars: 16, opt: 10, drat: 26, solve: 0.52 },
+  { name: "MVC-Random-G18", family: "MVC", vars: 18, opt: 12, drat: 42, solve: 0.43 },
+  { name: "Cloud-VM-Placement-6x3", family: "Scheduling", vars: 18, opt: 14, drat: 13, solve: 2.07 },
+  { name: "MaxCut-Petersen-10v", family: "MaxCut", vars: 10, opt: 3, drat: 15, solve: 1.28 },
+  { name: "MaxCut-Weighted-10v", family: "MaxCut", vars: 10, opt: 4, drat: 5, solve: 8.09 }
 ];
 
-const BITHACK_DATA = [
-  { name: "Branchless-Abs-16bit", status: "UNSAT", vars: 169, clauses: 592, drat: 42565, solve: 402.68, verify: 491.56, note: "DRAT OK (x != INT_MIN)" },
-  { name: "Branchless-Abs-32bit", status: "UNSAT", vars: 345, clauses: 1216, drat: 41562, solve: 720.50, verify: 698.23, note: "DRAT OK (x != INT_MIN)" },
-  { name: "SWAR-Popcount-16bit", status: "UNSAT", vars: 348, clauses: 1201, drat: 2310, solve: 20.44, verify: 21.89, note: "DRAT OK (4-stage SWAR == Naive)" },
-  { name: "Branchless-Min-16bit", status: "UNSAT", vars: 175, clauses: 568, drat: 145, solve: 0.98, verify: 0.90, note: "DRAT OK (b^((a^b)&-(a<b)))" },
-  { name: "Branchless-Max-16bit", status: "UNSAT", vars: 175, clauses: 568, drat: 146, solve: 0.92, verify: 0.92, note: "DRAT OK (a^((a^b)&-(a<b)))" },
-  { name: "Barrel-Shifter-vs-Cascade-16bit", status: "UNSAT", vars: 861, clauses: 3001, drat: 386, solve: 8.70, verify: 10.45, note: "DRAT OK (4-stage MUX == Cascade)" },
-  { name: "Buggy-Abs-INT_MIN-16bit", status: "SAT", vars: 78, clauses: 272, drat: 0, solve: 0.07, verify: 0.01, note: "BV-CEX OK: x = 0x8000 (-32768)" }
-];
+// Populate LRA/LP table
+const lraBody = document.getElementById("lra-tbody");
+LRA_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const stCls = r.status === "UNSAT" ? "purple" : (r.status === "LP_OPTIMAL" ? "info" : "ok");
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left mono">${r.mode}</td>
+    <td class="left"><span class="badge ${stCls}">${r.status}</span></td>
+    <td class="mono">${r.vars}</td>
+    <td class="mono">${r.rows}</td>
+    <td class="mono">${r.pivots}</td>
+    <td class="mono">${r.metric}</td>
+    <td class="mono">${r.solve.toFixed(3)}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  lraBody.appendChild(tr);
+});
 
-const RAFT_TRACE = [
-  { t: 0, safe: true, event: "Initial state: All 4 nodes FOLLOWER in Term 0 (Quorum = 2, buggy floor(N/2))", nodes: [
-    { id: 0, role: "FOLLOWER", term: 0 }, { id: 1, role: "FOLLOWER", term: 0 },
-    { id: 2, role: "FOLLOWER", term: 0 }, { id: 3, role: "FOLLOWER", term: 0 }
-  ]},
-  { t: 1, safe: true, event: "Step 1: START_ELECTION(Node 0) -> Term 1, self-vote (1/2)", nodes: [
-    { id: 0, role: "CANDIDATE", term: 1 }, { id: 1, role: "FOLLOWER", term: 0 },
-    { id: 2, role: "FOLLOWER", term: 0 }, { id: 3, role: "FOLLOWER", term: 0 }
-  ]},
-  { t: 2, safe: true, event: "Step 2: GRANT_VOTE(cand=Node 0, voter=Node 2, term=1)", nodes: [
-    { id: 0, role: "CANDIDATE", term: 1 }, { id: 1, role: "FOLLOWER", term: 0 },
-    { id: 2, role: "FOLLOWER", term: 1 }, { id: 3, role: "FOLLOWER", term: 0 }
-  ]},
-  { t: 3, safe: true, event: "Step 3: DELIVER_VOTE(cand=Node 0, voter=Node 2) -> 2/2 votes -> Node 0 LEADER!", nodes: [
-    { id: 0, role: "LEADER", term: 1 }, { id: 1, role: "FOLLOWER", term: 0 },
-    { id: 2, role: "FOLLOWER", term: 1 }, { id: 3, role: "FOLLOWER", term: 0 }
-  ]},
-  { t: 4, safe: true, event: "Step 4: START_ELECTION(Node 3) [Partitioned from {0,2}] -> Term 1, self-vote (1/2)", nodes: [
-    { id: 0, role: "LEADER", term: 1 }, { id: 1, role: "FOLLOWER", term: 0 },
-    { id: 2, role: "FOLLOWER", term: 1 }, { id: 3, role: "CANDIDATE", term: 1 }
-  ]},
-  { t: 5, safe: true, event: "Step 5: GRANT_VOTE(cand=Node 3, voter=Node 1, term=1)", nodes: [
-    { id: 0, role: "LEADER", term: 1 }, { id: 1, role: "FOLLOWER", term: 1 },
-    { id: 2, role: "FOLLOWER", term: 1 }, { id: 3, role: "CANDIDATE", term: 1 }
-  ]},
-  { t: 6, safe: false, event: "Step 6: DELIVER_VOTE(cand=Node 3, voter=Node 1) -> 2/2 votes -> SPLIT-BRAIN (Nodes 0 & 3 both LEADER in Term 1)!", nodes: [
-    { id: 0, role: "LEADER", term: 1 }, { id: 1, role: "FOLLOWER", term: 1 },
-    { id: 2, role: "FOLLOWER", term: 1 }, { id: 3, role: "LEADER", term: 1 }
-  ]}
-];
+// Populate Drone table
+const droneBody = document.getElementById("drone-tbody");
+DRONE_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const stBadge = r.status === "UNSAT" ? '<span class="badge ok">UNSAT</span>' : '<span class="badge warn">SAT (CEX)</span>';
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left">${stBadge}</td>
+    <td class="mono">${r.lat} tick</td>
+    <td class="mono">${r.comp}</td>
+    <td class="mono">${r.drat}</td>
+    <td class="mono">${r.solve.toFixed(2)}</td>
+    <td class="left mono">${r.note}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  droneBody.appendChild(tr);
+});
 
-const RAIL_TRACE = [
-  { t: 0, timer: 0, safe: true, green: [0,0,0,0] },
-  { t: 1, timer: 1, safe: true, green: [0,0,0,0] },
-  { t: 2, timer: 2, safe: true, green: [0,0,0,0] },
-  { t: 3, timer: 3, safe: true, green: [0,0,0,0] },
-  { t: 4, timer: 4, safe: true, green: [0,0,0,0] },
-  { t: 5, timer: 5, safe: true, green: [0,0,0,0] },
-  { t: 6, timer: 6, safe: true, green: [0,0,0,0] },
-  { t: 7, timer: 7, safe: false, green: [1,0,1,0] }
-];
+// Populate Parallel DRAT table
+const parBody = document.getElementById("pardrat-tbody");
+PARDRAT_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const spColor = r.sp >= 1.0 ? "var(--ok)" : "var(--muted)";
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left"><span class="badge ${r.status === "UNSAT" ? "purple" : "info"}">${r.status}</span></td>
+    <td class="mono">${r.t1.toFixed(2)}</td>
+    <td class="mono">${r.t4.toFixed(2)}</td>
+    <td class="mono" style="color:${spColor};font-weight:700">${r.sp.toFixed(2)}&times;</td>
+    <td class="left mono">${r.win}</td>
+    <td class="mono">${r.drat.toLocaleString()}</td>
+    <td class="mono">${r.ver.toFixed(2)}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  parBody.appendChild(tr);
+});
 
 // Populate MaxSAT table
 const maxsatBody = document.getElementById("maxsat-tbody");
@@ -420,36 +418,12 @@ MAXSAT_DATA.forEach(r => {
     <td class="left mono">${r.name}</td>
     <td class="left">${r.family}</td>
     <td class="mono">${r.vars}</td>
-    <td class="mono">${r.hard}</td>
-    <td class="mono">${r.soft}</td>
     <td class="mono" style="color:var(--accent);font-weight:700">${r.opt}</td>
-    <td class="mono">${r.calls}</td>
     <td class="mono">${r.drat}</td>
     <td class="mono">${r.solve.toFixed(2)}</td>
-    <td class="mono">${r.verify.toFixed(2)}</td>
     <td><span class="badge ok">OPT + DRAT</span></td>
   `;
   maxsatBody.appendChild(tr);
-});
-
-// Populate Bit-Hack table
-const bhBody = document.getElementById("bithack-tbody");
-BITHACK_DATA.forEach(r => {
-  const tr = document.createElement("tr");
-  const stBadge = r.status === "UNSAT"
-    ? '<span class="badge ok">UNSAT</span>'
-    : '<span class="badge warn">SAT (CEX)</span>';
-  tr.innerHTML = `
-    <td class="left mono">${r.name}</td>
-    <td class="left">${stBadge}</td>
-    <td class="mono">${r.vars}</td>
-    <td class="mono">${r.clauses}</td>
-    <td class="mono">${r.drat.toLocaleString()}</td>
-    <td class="mono">${r.solve.toFixed(2)}</td>
-    <td class="mono">${r.verify.toFixed(2)}</td>
-    <td class="left mono">${r.note}</td>
-  `;
-  bhBody.appendChild(tr);
 });
 
 // Tabs
@@ -458,15 +432,79 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.getAttribute("data-tab");
-    ["maxsat", "raft", "bithack", "v2"].forEach(id => {
+    ["lra", "drone", "pardrat", "v3", "v2"].forEach(id => {
       document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
     });
   });
 });
 
-// Raft Split-Brain Visualizer
-let raftStep = 6;
-let raftTimer = null;
+// Interactive Drone Braking Visualizer (v0 = 32, a_brake = 4, d_wall = 144)
+let droneBugMode = true;
+function buildDroneTrace(bugMode) {
+  const trace = [];
+  let x = 0, v = 32;
+  trace.push({ tick: 0, x, v, phase: "START" });
+  if (bugMode) {
+    x += v;
+    trace.push({ tick: 1, x, v, phase: "LATENCY COAST (no brake!)" });
+  }
+  let t = trace.length;
+  while (v > 0) {
+    x += v;
+    v = Math.max(0, v - 4);
+    trace.push({ tick: t++, x, v, phase: "EMERGENCY BRAKING (a=4)" });
+  }
+  return trace;
+}
+const droneSlider = document.getElementById("drone-slider");
+function renderDrone(idx) {
+  const trace = buildDroneTrace(droneBugMode);
+  droneSlider.max = trace.length - 1;
+  const k = Math.max(0, Math.min(trace.length - 1, idx));
+  droneSlider.value = k;
+  const st = trace[k];
+  const wall = 144;
+  const maxX = 192;
+  document.getElementById("drone-tick-label").textContent = `tick = ${st.tick} / ${trace.length - 1}`;
+  document.getElementById("drone-telemetry").textContent =
+    `v0 = 32 | x = ${st.x} | v = ${st.v} | wall = ${wall} | phase: ${st.phase}`;
+  const breach = st.x > wall;
+  const badge = document.getElementById("drone-badge");
+  badge.className = breach ? "badge bad" : "badge ok";
+  badge.textContent = breach ? `WALL BREACH (x=${st.x} > ${wall})` : `SAFE (x=${st.x} <= ${wall})`;
+  const wallPct = (wall / maxX) * 100;
+  document.getElementById("drone-wall-line").style.left = wallPct + "%";
+  document.getElementById("drone-wall-lbl").style.left = (wallPct + 1) + "%";
+  const dot = document.getElementById("drone-dot");
+  dot.style.left = Math.min(97, (st.x / maxX) * 100 + 2) + "%";
+  dot.style.background = breach ? "var(--bad)" : "var(--ok)";
+}
+droneSlider.addEventListener("input", e => renderDrone(parseInt(e.target.value, 10)));
+document.getElementById("drone-mode-bug").addEventListener("click", () => {
+  droneBugMode = true;
+  document.getElementById("drone-mode-bug").classList.add("active");
+  document.getElementById("drone-mode-safe").classList.remove("active");
+  renderDrone(9);
+});
+document.getElementById("drone-mode-safe").addEventListener("click", () => {
+  droneBugMode = false;
+  document.getElementById("drone-mode-safe").classList.add("active");
+  document.getElementById("drone-mode-bug").classList.remove("active");
+  renderDrone(8);
+});
+renderDrone(9);
+
+// Raft Visualizer
+const RAFT_TRACE = [
+  { t: 0, safe: true, event: "Initial: All 4 nodes FOLLOWER in Term 0 (Quorum = 2)", nodes: [{id:0,role:"FOLLOWER",term:0},{id:1,role:"FOLLOWER",term:0},{id:2,role:"FOLLOWER",term:0},{id:3,role:"FOLLOWER",term:0}] },
+  { t: 1, safe: true, event: "Step 1: START_ELECTION(Node 0) -> Term 1, self-vote (1/2)", nodes: [{id:0,role:"CANDIDATE",term:1},{id:1,role:"FOLLOWER",term:0},{id:2,role:"FOLLOWER",term:0},{id:3,role:"FOLLOWER",term:0}] },
+  { t: 2, safe: true, event: "Step 2: GRANT_VOTE(cand=Node 0, voter=Node 2, term=1)", nodes: [{id:0,role:"CANDIDATE",term:1},{id:1,role:"FOLLOWER",term:0},{id:2,role:"FOLLOWER",term:1},{id:3,role:"FOLLOWER",term:0}] },
+  { t: 3, safe: true, event: "Step 3: DELIVER_VOTE(Node 0 <- Node 2) -> Node 0 LEADER!", nodes: [{id:0,role:"LEADER",term:1},{id:1,role:"FOLLOWER",term:0},{id:2,role:"FOLLOWER",term:1},{id:3,role:"FOLLOWER",term:0}] },
+  { t: 4, safe: true, event: "Step 4: START_ELECTION(Node 3) [Partitioned] -> Term 1", nodes: [{id:0,role:"LEADER",term:1},{id:1,role:"FOLLOWER",term:0},{id:2,role:"FOLLOWER",term:1},{id:3,role:"CANDIDATE",term:1}] },
+  { t: 5, safe: true, event: "Step 5: GRANT_VOTE(cand=Node 3, voter=Node 1, term=1)", nodes: [{id:0,role:"LEADER",term:1},{id:1,role:"FOLLOWER",term:1},{id:2,role:"FOLLOWER",term:1},{id:3,role:"CANDIDATE",term:1}] },
+  { t: 6, safe: false, event: "Step 6: DELIVER_VOTE(Node 3 <- Node 1) -> SPLIT-BRAIN!", nodes: [{id:0,role:"LEADER",term:1},{id:1,role:"FOLLOWER",term:1},{id:2,role:"FOLLOWER",term:1},{id:3,role:"LEADER",term:1}] }
+];
+let raftStep = 6, raftTimer = null;
 const raftSlider = document.getElementById("raft-slider");
 function renderRaft(idx) {
   raftStep = Math.max(0, Math.min(RAFT_TRACE.length - 1, idx));
@@ -475,13 +513,8 @@ function renderRaft(idx) {
   document.getElementById("raft-step-label").textContent = `t = ${st.t} / 6`;
   document.getElementById("raft-event-text").textContent = st.event;
   const badge = document.getElementById("raft-safe-badge");
-  if (st.safe) {
-    badge.className = "badge ok";
-    badge.textContent = "ELECTION SAFETY OK";
-  } else {
-    badge.className = "badge bad";
-    badge.textContent = "SPLIT-BRAIN VIOLATION";
-  }
+  badge.className = st.safe ? "badge ok" : "badge bad";
+  badge.textContent = st.safe ? "ELECTION SAFETY OK" : "SPLIT-BRAIN VIOLATION";
   const grid = document.getElementById("raft-nodes");
   grid.innerHTML = "";
   st.nodes.forEach(n => {
@@ -491,12 +524,7 @@ function renderRaft(idx) {
     else if (n.role === "LEADER") cls += " leader";
     else if (n.role === "CANDIDATE") cls += " candidate";
     div.className = cls;
-    div.innerHTML = `
-      <div class="lamp"></div>
-      <div class="mono" style="font-size:12px;color:var(--muted)">Node ${n.id}</div>
-      <div class="node-role">${n.role}</div>
-      <div class="node-term">term = ${n.term}</div>
-    `;
+    div.innerHTML = `<div class="lamp"></div><div class="mono" style="font-size:12px;color:var(--muted)">Node ${n.id}</div><div class="node-role">${n.role}</div><div class="node-term">term = ${n.term}</div>`;
     grid.appendChild(div);
   });
 }
@@ -505,27 +533,24 @@ document.getElementById("raft-prev").addEventListener("click", () => renderRaft(
 document.getElementById("raft-next").addEventListener("click", () => renderRaft(raftStep + 1));
 document.getElementById("raft-play").addEventListener("click", () => {
   const btn = document.getElementById("raft-play");
-  if (raftTimer) {
-    clearInterval(raftTimer);
-    raftTimer = null;
-    btn.textContent = "Play";
-  } else {
-    renderRaft(0);
-    btn.textContent = "Pause";
+  if (raftTimer) { clearInterval(raftTimer); raftTimer = null; btn.textContent = "Play"; }
+  else {
+    renderRaft(0); btn.textContent = "Pause";
     raftTimer = setInterval(() => {
-      if (raftStep < RAFT_TRACE.length - 1) {
-        renderRaft(raftStep + 1);
-      } else {
-        clearInterval(raftTimer);
-        raftTimer = null;
-        btn.textContent = "Play";
-      }
+      if (raftStep < RAFT_TRACE.length - 1) renderRaft(raftStep + 1);
+      else { clearInterval(raftTimer); raftTimer = null; btn.textContent = "Play"; }
     }, 900);
   }
 });
 renderRaft(6);
 
 // Railway Visualizer
+const RAIL_TRACE = [
+  { t: 0, timer: 0, safe: true, green: [0,0,0,0] }, { t: 1, timer: 1, safe: true, green: [0,0,0,0] },
+  { t: 2, timer: 2, safe: true, green: [0,0,0,0] }, { t: 3, timer: 3, safe: true, green: [0,0,0,0] },
+  { t: 4, timer: 4, safe: true, green: [0,0,0,0] }, { t: 5, timer: 5, safe: true, green: [0,0,0,0] },
+  { t: 6, timer: 6, safe: true, green: [0,0,0,0] }, { t: 7, timer: 7, safe: false, green: [1,0,1,0] }
+];
 let railStep = 7;
 const railSlider = document.getElementById("rail-slider");
 function renderRail(idx) {
@@ -541,11 +566,7 @@ function renderRail(idx) {
   st.green.forEach((g, i) => {
     const div = document.createElement("div");
     div.className = "node-card" + (g ? (st.safe ? " leader" : " split") : "");
-    div.innerHTML = `
-      <div class="lamp"></div>
-      <div class="mono" style="font-size:12px;color:var(--muted)">Track ${i}</div>
-      <div class="node-role">${g ? "GREEN" : "RED"}</div>
-    `;
+    div.innerHTML = `<div class="lamp"></div><div class="mono" style="font-size:12px;color:var(--muted)">Track ${i}</div><div class="node-role">${g ? "GREEN" : "RED"}</div>`;
     grid.appendChild(div);
   });
 }

@@ -18,7 +18,7 @@ jobs:
           g++ --version
           python3 --version
 
-      - name: Run full NorthStar-Verify v3.0.0 Gate Suite (Triple-Oracle SHA-256, ASan+UBSan, DRAT, SMT-BV, MaxSAT, Raft BMC, Bit-Hacks)
+      - name: Run full NorthStar-Verify v4.0.0 Gate Suite (Quad-Oracle SHA-256, ASan+UBSan, Farkas LRA/LP, Drone CBF, Parallel DRAT, MaxSAT, Raft BMC, Bit-Hacks)
         run: |
           chmod +x scripts/run_all_gates.sh
           ./scripts/run_all_gates.sh

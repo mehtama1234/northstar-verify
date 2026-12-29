@@ -28,6 +28,9 @@ struct SolverV4Config {
     uint64_t initial_reduce_limit = 1500;
     uint64_t reduce_increment = 300;
     bool emit_drat_proof = true;
+    bool use_geometric_restarts = false;
+    double geometric_factor = 1.5;
+    bool use_phase_saving = true;
 };
 
 struct SolveResultV4 {
@@ -145,7 +148,10 @@ public:
 
         uint64_t restart_idx = 0;
         uint64_t conflicts_since_restart = 0;
-        uint64_t next_restart_limit = detail_v2::luby_seq(restart_idx) * cfg_.restart_base;
+        double geom_limit = static_cast<double>(cfg_.restart_base);
+        uint64_t next_restart_limit = cfg_.use_geometric_restarts
+            ? cfg_.restart_base
+            : (detail_v2::luby_seq(restart_idx) * cfg_.restart_base);
 
         std::vector<int> learnt;
 
@@ -197,12 +203,17 @@ public:
                     }
                 }
 
-                // Luby restart + inprocessing (vivification & DRAT-logged DB reduction).
+                // Luby / Geometric restart + inprocessing (vivification & DRAT-logged DB reduction).
                 if (conflicts_since_restart >= next_restart_limit) {
                     ++result_.restarts;
                     ++restart_idx;
                     conflicts_since_restart = 0;
-                    next_restart_limit = detail_v2::luby_seq(restart_idx) * cfg_.restart_base;
+                    if (cfg_.use_geometric_restarts) {
+                        geom_limit = std::min(1e9, geom_limit * cfg_.geometric_factor);
+                        next_restart_limit = static_cast<uint64_t>(std::max(1.0, geom_limit));
+                    } else {
+                        next_restart_limit = detail_v2::luby_seq(restart_idx) * cfg_.restart_base;
+                    }
                     backtrack(0);
 
                     if (cfg_.enable_vivification &&
@@ -379,7 +390,9 @@ private:
             int l = trail_.back();
             trail_.pop_back();
             int v = var_of(l);
-            saved_phase_[static_cast<std::size_t>(v)] = assign_[static_cast<std::size_t>(v)];
+            if (cfg_.use_phase_saving) {
+                saved_phase_[static_cast<std::size_t>(v)] = assign_[static_cast<std::size_t>(v)];
+            }
             assign_[static_cast<std::size_t>(v)] = -1;
             reason_[static_cast<std::size_t>(v)] = -1;
             order_heap_.insert(v);
