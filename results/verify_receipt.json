@@ -6,12 +6,12 @@
   "oracle_file": "oracle/sat_oracle.hpp",
   "oracle_sha256": "e1f242df2b165775cf36cc67b15f2d14e77d8319a2d9dc75ca517c4efa09475e",
   "leaderboard_file": "results/leaderboard_verify_4t.json",
-  "leaderboard_sha256": "d3198b62717a5ddde845f90db5a1c307d48a4db81649812bf5f58496da627639",
+  "leaderboard_sha256": "606048dedae64376ccd4ba577e3a8189eda40d0ce39158c64d34a20192e8f235",
   "sat_models_verified": 21,
   "sat_models_total": 21,
   "rup_proofs_verified": 30,
   "rup_proofs_total": 30,
   "verification_failures": 0,
   "pass_rate_pct": 100.0,
-  "receipt_sha256": "a40b0efd8e57f8e313ebffb6bdc561e8483c2bb658c20242ccd18b60d67d6e3b"
+  "receipt_sha256": "04f02b97d3efe94eae399809a8a4fb9e60799f3a8f75a32e688032b78d19b0e1"
 }

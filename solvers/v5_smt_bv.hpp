@@ -23,6 +23,8 @@ enum class BvOp {
     OR,
     XOR,
     SHL,
+    LSHR,
+    ASHR,
     ADD,
     SUB,
     ADD_BUGGY_CARRY,
@@ -89,6 +91,8 @@ public:
     BvId mk_or(BvId a, BvId b) { return add_binary(BvOp::OR, a, b, nodes_[static_cast<std::size_t>(a)].width); }
     BvId mk_xor(BvId a, BvId b) { return add_binary(BvOp::XOR, a, b, nodes_[static_cast<std::size_t>(a)].width); }
     BvId mk_shl(BvId a, BvId b) { return add_binary(BvOp::SHL, a, b, nodes_[static_cast<std::size_t>(a)].width); }
+    BvId mk_lshr(BvId a, BvId b) { return add_binary(BvOp::LSHR, a, b, nodes_[static_cast<std::size_t>(a)].width); }
+    BvId mk_ashr(BvId a, BvId b) { return add_binary(BvOp::ASHR, a, b, nodes_[static_cast<std::size_t>(a)].width); }
     BvId mk_add(BvId a, BvId b) { return add_binary(BvOp::ADD, a, b, nodes_[static_cast<std::size_t>(a)].width); }
     BvId mk_sub(BvId a, BvId b) { return add_binary(BvOp::SUB, a, b, nodes_[static_cast<std::size_t>(a)].width); }
     BvId mk_mul(BvId a, BvId b) { return add_binary(BvOp::MUL, a, b, nodes_[static_cast<std::size_t>(a)].width); }
@@ -212,6 +216,27 @@ private:
                 uint64_t va = eval_rec(n.a, env, cache, done);
                 uint64_t vb = eval_rec(n.b, env, cache, done);
                 val = (vb >= static_cast<uint64_t>(n.width)) ? 0ULL : ((va << vb) & mask);
+                break;
+            }
+            case BvOp::LSHR: {
+                uint64_t va = eval_rec(n.a, env, cache, done) & mask;
+                uint64_t vb = eval_rec(n.b, env, cache, done);
+                val = (vb >= static_cast<uint64_t>(n.width)) ? 0ULL : ((va >> vb) & mask);
+                break;
+            }
+            case BvOp::ASHR: {
+                uint64_t va = eval_rec(n.a, env, cache, done) & mask;
+                uint64_t vb = eval_rec(n.b, env, cache, done);
+                bool neg = (n.width > 0) && (((va >> (n.width - 1)) & 1ULL) != 0ULL);
+                if (vb >= static_cast<uint64_t>(n.width)) {
+                    val = neg ? mask : 0ULL;
+                } else if (vb == 0ULL) {
+                    val = va;
+                } else {
+                    uint64_t shifted = va >> vb;
+                    uint64_t fill = neg ? (mask & ~(mask >> vb)) : 0ULL;
+                    val = (shifted | fill) & mask;
+                }
                 break;
             }
             case BvOp::ADD:
@@ -533,6 +558,59 @@ public:
                 if (overflow != const_false()) {
                     for (std::size_t i = 0; i < w; ++i) {
                         cur[i] = mk_ite(overflow, const_false(), cur[i]);
+                    }
+                }
+                bits = std::move(cur);
+                break;
+            }
+            case BvOp::LSHR: {
+                auto a = compile_node(ctx, n.a);
+                auto b = compile_node(ctx, n.b);
+                std::size_t w = a.size();
+                std::vector<int> cur = a;
+                std::size_t stage = 0;
+                for (std::size_t shift = 1; shift < w && stage < b.size(); shift <<= 1, ++stage) {
+                    std::vector<int> next(w);
+                    for (std::size_t i = 0; i < w; ++i) {
+                        int shifted = (i + shift < w) ? cur[i + shift] : const_false();
+                        next[i] = mk_ite(b[stage], shifted, cur[i]);
+                    }
+                    cur = std::move(next);
+                }
+                int overflow = const_false();
+                for (std::size_t k = stage; k < b.size(); ++k) {
+                    overflow = mk_or(overflow, b[k]);
+                }
+                if (overflow != const_false()) {
+                    for (std::size_t i = 0; i < w; ++i) {
+                        cur[i] = mk_ite(overflow, const_false(), cur[i]);
+                    }
+                }
+                bits = std::move(cur);
+                break;
+            }
+            case BvOp::ASHR: {
+                auto a = compile_node(ctx, n.a);
+                auto b = compile_node(ctx, n.b);
+                std::size_t w = a.size();
+                int sign_bit = a.empty() ? const_false() : a.back();
+                std::vector<int> cur = a;
+                std::size_t stage = 0;
+                for (std::size_t shift = 1; shift < w && stage < b.size(); shift <<= 1, ++stage) {
+                    std::vector<int> next(w);
+                    for (std::size_t i = 0; i < w; ++i) {
+                        int shifted = (i + shift < w) ? cur[i + shift] : sign_bit;
+                        next[i] = mk_ite(b[stage], shifted, cur[i]);
+                    }
+                    cur = std::move(next);
+                }
+                int overflow = const_false();
+                for (std::size_t k = stage; k < b.size(); ++k) {
+                    overflow = mk_or(overflow, b[k]);
+                }
+                if (overflow != const_false()) {
+                    for (std::size_t i = 0; i < w; ++i) {
+                        cur[i] = mk_ite(overflow, sign_bit, cur[i]);
                     }
                 }
                 bits = std::move(cur);
