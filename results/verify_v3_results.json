@@ -30,8 +30,8 @@
       "lb_cnf_clauses": 74,
       "lb_drat_steps": 10,
       "lb_drat_deletions": 0,
-      "solve_ms": 0.145,
-      "verify_ms": 0.098,
+      "solve_ms": 0.252,
+      "verify_ms": 0.365,
       "certified": true
     },
     {
@@ -48,8 +48,8 @@
       "lb_cnf_clauses": 89,
       "lb_drat_steps": 10,
       "lb_drat_deletions": 0,
-      "solve_ms": 0.226,
-      "verify_ms": 0.103,
+      "solve_ms": 0.300,
+      "verify_ms": 0.155,
       "certified": true
     },
     {
@@ -66,8 +66,8 @@
       "lb_cnf_clauses": 164,
       "lb_drat_steps": 26,
       "lb_drat_deletions": 0,
-      "solve_ms": 0.312,
-      "verify_ms": 0.211,
+      "solve_ms": 0.472,
+      "verify_ms": 0.308,
       "certified": true
     },
     {
@@ -84,8 +84,8 @@
       "lb_cnf_clauses": 209,
       "lb_drat_steps": 42,
       "lb_drat_deletions": 0,
-      "solve_ms": 0.330,
-      "verify_ms": 0.353,
+      "solve_ms": 0.608,
+      "verify_ms": 0.534,
       "certified": true
     },
     {
@@ -102,8 +102,8 @@
       "lb_cnf_clauses": 850,
       "lb_drat_steps": 13,
       "lb_drat_deletions": 0,
-      "solve_ms": 2.186,
-      "verify_ms": 0.784,
+      "solve_ms": 3.341,
+      "verify_ms": 1.337,
       "certified": true
     },
     {
@@ -120,8 +120,8 @@
       "lb_cnf_clauses": 169,
       "lb_drat_steps": 15,
       "lb_drat_deletions": 0,
-      "solve_ms": 1.225,
-      "verify_ms": 0.181,
+      "solve_ms": 2.041,
+      "verify_ms": 0.334,
       "certified": true
     },
     {
@@ -138,8 +138,8 @@
       "lb_cnf_clauses": 310,
       "lb_drat_steps": 5,
       "lb_drat_deletions": 0,
-      "solve_ms": 8.452,
-      "verify_ms": 0.252,
+      "solve_ms": 15.278,
+      "verify_ms": 0.328,
       "certified": true
     }
   ],
@@ -155,8 +155,8 @@
       "cnf_clauses": 254,
       "conflicts": 0,
       "drat_steps": 1,
-      "solve_ms": 0.046,
-      "verify_ms": 0.114
+      "solve_ms": 0.056,
+      "verify_ms": 0.100
     },
     {
       "num_nodes": 3,
@@ -169,8 +169,8 @@
       "cnf_clauses": 1055,
       "conflicts": 5,
       "drat_steps": 5,
-      "solve_ms": 0.234,
-      "verify_ms": 0.515
+      "solve_ms": 0.392,
+      "verify_ms": 0.748
     },
     {
       "num_nodes": 3,
@@ -183,8 +183,8 @@
       "cnf_clauses": 1883,
       "conflicts": 17,
       "drat_steps": 17,
-      "solve_ms": 0.579,
-      "verify_ms": 1.092
+      "solve_ms": 0.798,
+      "verify_ms": 1.521
     },
     {
       "num_nodes": 3,
@@ -197,8 +197,8 @@
       "cnf_clauses": 2711,
       "conflicts": 58,
       "drat_steps": 58,
-      "solve_ms": 1.917,
-      "verify_ms": 2.518
+      "solve_ms": 2.600,
+      "verify_ms": 5.056
     },
     {
       "num_nodes": 3,
@@ -211,8 +211,8 @@
       "cnf_clauses": 3539,
       "conflicts": 269,
       "drat_steps": 269,
-      "solve_ms": 8.147,
-      "verify_ms": 10.595
+      "solve_ms": 12.225,
+      "verify_ms": 15.871
     },
     {
       "num_nodes": 3,
@@ -225,8 +225,8 @@
       "cnf_clauses": 4367,
       "conflicts": 642,
       "drat_steps": 726,
-      "solve_ms": 28.790,
-      "verify_ms": 27.494
+      "solve_ms": 51.583,
+      "verify_ms": 48.912
     },
     {
       "num_nodes": 3,
@@ -239,8 +239,8 @@
       "cnf_clauses": 5195,
       "conflicts": 2331,
       "drat_steps": 3059,
-      "solve_ms": 91.815,
-      "verify_ms": 99.012
+      "solve_ms": 161.578,
+      "verify_ms": 124.873
     },
     {
       "num_nodes": 3,
@@ -253,8 +253,8 @@
       "cnf_clauses": 6023,
       "conflicts": 3695,
       "drat_steps": 5592,
-      "solve_ms": 150.230,
-      "verify_ms": 166.317
+      "solve_ms": 161.673,
+      "verify_ms": 185.043
     },
     {
       "num_nodes": 3,
@@ -267,8 +267,8 @@
       "cnf_clauses": 6851,
       "conflicts": 5515,
       "drat_steps": 9044,
-      "solve_ms": 227.434,
-      "verify_ms": 264.456
+      "solve_ms": 252.734,
+      "verify_ms": 272.721
     },
     {
       "num_nodes": 3,
@@ -281,8 +281,8 @@
       "cnf_clauses": 7679,
       "conflicts": 5804,
       "drat_steps": 8890,
-      "solve_ms": 263.978,
-      "verify_ms": 290.026
+      "solve_ms": 248.407,
+      "verify_ms": 265.467
     }
   ],
   "raft_safe_n5": [
@@ -298,7 +298,7 @@
       "conflicts": 0,
       "drat_steps": 1,
       "solve_ms": 0.105,
-      "verify_ms": 0.186
+      "verify_ms": 0.177
     },
     {
       "num_nodes": 5,
@@ -311,8 +311,8 @@
       "cnf_clauses": 2959,
       "conflicts": 13,
       "drat_steps": 13,
-      "solve_ms": 0.732,
-      "verify_ms": 1.443
+      "solve_ms": 0.725,
+      "verify_ms": 1.343
     },
     {
       "num_nodes": 5,
@@ -325,8 +325,8 @@
       "cnf_clauses": 5269,
       "conflicts": 43,
       "drat_steps": 43,
-      "solve_ms": 2.129,
-      "verify_ms": 3.409
+      "solve_ms": 2.121,
+      "verify_ms": 3.388
     },
     {
       "num_nodes": 5,
@@ -339,8 +339,8 @@
       "cnf_clauses": 7579,
       "conflicts": 233,
       "drat_steps": 233,
-      "solve_ms": 11.175,
-      "verify_ms": 13.948
+      "solve_ms": 11.111,
+      "verify_ms": 13.141
     },
     {
       "num_nodes": 5,
@@ -353,8 +353,8 @@
       "cnf_clauses": 9889,
       "conflicts": 704,
       "drat_steps": 786,
-      "solve_ms": 40.781,
-      "verify_ms": 45.828
+      "solve_ms": 39.746,
+      "verify_ms": 43.349
     },
     {
       "num_nodes": 5,
@@ -367,8 +367,8 @@
       "cnf_clauses": 12199,
       "conflicts": 2000,
       "drat_steps": 2771,
-      "solve_ms": 163.171,
-      "verify_ms": 199.281
+      "solve_ms": 164.625,
+      "verify_ms": 193.104
     },
     {
       "num_nodes": 5,
@@ -381,8 +381,8 @@
       "cnf_clauses": 14509,
       "conflicts": 11627,
       "drat_steps": 20081,
-      "solve_ms": 1309.069,
-      "verify_ms": 1885.833
+      "solve_ms": 1319.008,
+      "verify_ms": 1729.107
     },
     {
       "num_nodes": 5,
@@ -395,8 +395,8 @@
       "cnf_clauses": 16819,
       "conflicts": 25486,
       "drat_steps": 44865,
-      "solve_ms": 3179.680,
-      "verify_ms": 4699.010
+      "solve_ms": 2861.664,
+      "verify_ms": 4181.987
     },
     {
       "num_nodes": 5,
@@ -409,8 +409,8 @@
       "cnf_clauses": 19129,
       "conflicts": 54345,
       "drat_steps": 98571,
-      "solve_ms": 8429.029,
-      "verify_ms": 13410.745
+      "solve_ms": 7032.376,
+      "verify_ms": 11412.576
     },
     {
       "num_nodes": 5,
@@ -423,8 +423,8 @@
       "cnf_clauses": 21439,
       "conflicts": 48819,
       "drat_steps": 87905,
-      "solve_ms": 6928.718,
-      "verify_ms": 15057.673
+      "solve_ms": 5771.745,
+      "verify_ms": 9690.776
     }
   ],
   "raft_buggy_n4": [
@@ -439,8 +439,8 @@
       "cnf_clauses": 438,
       "conflicts": 0,
       "drat_steps": 1,
-      "solve_ms": 0.081,
-      "verify_ms": 0.126
+      "solve_ms": 0.077,
+      "verify_ms": 0.123
     },
     {
       "num_nodes": 4,
@@ -453,8 +453,8 @@
       "cnf_clauses": 1819,
       "conflicts": 8,
       "drat_steps": 8,
-      "solve_ms": 0.476,
-      "verify_ms": 0.872
+      "solve_ms": 0.417,
+      "verify_ms": 0.939
     },
     {
       "num_nodes": 4,
@@ -467,8 +467,8 @@
       "cnf_clauses": 3227,
       "conflicts": 29,
       "drat_steps": 29,
-      "solve_ms": 1.189,
-      "verify_ms": 2.013
+      "solve_ms": 1.109,
+      "verify_ms": 1.970
     },
     {
       "num_nodes": 4,
@@ -481,8 +481,8 @@
       "cnf_clauses": 4635,
       "conflicts": 127,
       "drat_steps": 127,
-      "solve_ms": 5.011,
-      "verify_ms": 5.918
+      "solve_ms": 5.331,
+      "verify_ms": 6.516
     },
     {
       "num_nodes": 4,
@@ -495,8 +495,8 @@
       "cnf_clauses": 6043,
       "conflicts": 539,
       "drat_steps": 625,
-      "solve_ms": 26.526,
-      "verify_ms": 29.389
+      "solve_ms": 25.857,
+      "verify_ms": 28.487
     },
     {
       "num_nodes": 4,
@@ -509,8 +509,8 @@
       "cnf_clauses": 7451,
       "conflicts": 133,
       "drat_steps": 0,
-      "solve_ms": 7.418,
-      "verify_ms": 0.147,
+      "solve_ms": 6.864,
+      "verify_ms": 0.129,
       "actions": [
         {"step": 1, "type": "START_ELECTION", "actor": 0, "target": 0, "term": 0},
         {"step": 2, "type": "GRANT_VOTE", "actor": 0, "target": 2, "term": 1},
@@ -542,8 +542,8 @@
       "cnf_clauses": 305,
       "conflicts": 3,
       "drat_steps": 3,
-      "solve_ms": 0.071,
-      "verify_ms": 0.152
+      "solve_ms": 0.104,
+      "verify_ms": 0.112
     },
     {
       "num_nodes": 3,
@@ -556,8 +556,8 @@
       "cnf_clauses": 1016,
       "conflicts": 0,
       "drat_steps": 0,
-      "solve_ms": 0.222,
-      "verify_ms": 0.055,
+      "solve_ms": 0.219,
+      "verify_ms": 0.049,
       "actions": [
         {"step": 1, "type": "START_ELECTION", "actor": 2, "target": 0, "term": 0},
         {"step": 2, "type": "START_ELECTION", "actor": 1, "target": 0, "term": 0}
@@ -579,8 +579,8 @@
       "conflicts": 22475,
       "drat_steps": 42565,
       "drat_deletions": 19363,
-      "solve_ms": 491.772,
-      "verify_ms": 452.821,
+      "solve_ms": 422.575,
+      "verify_ms": 420.889,
       "counterexample": {}
     },
     {
@@ -592,8 +592,8 @@
       "conflicts": 22562,
       "drat_steps": 41562,
       "drat_deletions": 18880,
-      "solve_ms": 791.982,
-      "verify_ms": 777.487,
+      "solve_ms": 772.478,
+      "verify_ms": 671.592,
       "counterexample": {}
     },
     {
@@ -605,8 +605,8 @@
       "conflicts": 1711,
       "drat_steps": 2310,
       "drat_deletions": 573,
-      "solve_ms": 21.055,
-      "verify_ms": 22.471,
+      "solve_ms": 20.993,
+      "verify_ms": 21.695,
       "counterexample": {}
     },
     {
@@ -618,8 +618,8 @@
       "conflicts": 145,
       "drat_steps": 145,
       "drat_deletions": 0,
-      "solve_ms": 1.003,
-      "verify_ms": 0.825,
+      "solve_ms": 0.960,
+      "verify_ms": 0.897,
       "counterexample": {}
     },
     {
@@ -631,8 +631,8 @@
       "conflicts": 146,
       "drat_steps": 146,
       "drat_deletions": 0,
-      "solve_ms": 0.929,
-      "verify_ms": 0.807,
+      "solve_ms": 0.936,
+      "verify_ms": 0.843,
       "counterexample": {}
     },
     {
@@ -644,8 +644,8 @@
       "conflicts": 386,
       "drat_steps": 386,
       "drat_deletions": 0,
-      "solve_ms": 10.022,
-      "verify_ms": 11.708,
+      "solve_ms": 8.891,
+      "verify_ms": 10.287,
       "counterexample": {}
     },
     {
@@ -657,7 +657,7 @@
       "conflicts": 1,
       "drat_steps": 0,
       "drat_deletions": 0,
-      "solve_ms": 0.087,
+      "solve_ms": 0.083,
       "verify_ms": 0.006,
       "counterexample": {"x": 32768}
     }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v5.0.0 — QF_NRA, k-Induction Infinite-Horizon, C ABI &amp; Farkas LRA Dashboard</title>
+<title>NorthStar-Verify v6.0.0 — QF_EUF, QF_LIA Branch-and-Bound, C ABI v6 &amp; QF_NRA Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v5.0.0</h1>
-      <p class="subtitle">Certified QF_NRA Outward-Rounded Subpaving &bull; k-Induction Infinite-Horizon Safety (t &rarr; &infin;) &bull; Unified C ABI &amp; Python SDK &bull; Farkas LRA/LP &bull; Drone CBF &bull; Parallel DRAT</p>
+      <h1>NorthStar-Verify v6.0.0</h1>
+      <p class="subtitle">Certified QF_EUF Congruence Closure &bull; Certified QF_LIA Integer Branch-and-Bound &bull; Unified C ABI v6 &amp; Python SDK &bull; QF_NRA Subpaving &bull; k-Induction (t &rarr; &infin;) &bull; Farkas LRA/LP</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v5: 9/9 + 8/8 C ABI &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Penta-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v6: 12/12 + 14/14 C ABI &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Hexa-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,24 +149,24 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v5.0.0 Certified Checks</div>
-      <div class="val" style="color:var(--ok)">9 / 9</div>
-      <div class="sub">6 QF_NRA Subpaving/Witness + 3 k-Induction</div>
+      <div class="label">v6.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)">12 / 12</div>
+      <div class="sub">6 QF_EUF Proof-Forest + 6 QF_LIA B&amp;B Farkas</div>
     </div>
     <div class="kpi">
-      <div class="label">QF_NRA Outward-Rounded</div>
+      <div class="label">QF_EUF Congruence Closure</div>
       <div class="val" style="color:var(--accent)">6 / 6</div>
-      <div class="sub">4 UNSAT Subpavings (up to 9,404 leaves) + 2 SAT</div>
+      <div class="sub">4 UNSAT Formal Proofs (6–18 steps) + 2 SAT Models</div>
     </div>
     <div class="kpi">
-      <div class="label">k-Induction Infinite-Horizon</div>
-      <div class="val" style="color:var(--ok)">3 / 3</div>
-      <div class="sub">Railway, Traffic Arbiter &amp; 16-Bit Drone (t &rarr; &infin;)</div>
+      <div class="label">QF_LIA Branch-and-Bound</div>
+      <div class="val" style="color:var(--ok)">6 / 6</div>
+      <div class="sub">3 SAT Integer Witnesses + 3 UNSAT Farkas Trees</div>
     </div>
     <div class="kpi">
-      <div class="label">C ABI &amp; Python SDK</div>
-      <div class="val" style="color:var(--accent-2)">8 / 8</div>
-      <div class="sub">libnorthstar_verify.so (ABI v5, zero-dep ctypes)</div>
+      <div class="label">C ABI v6 &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">14 / 14</div>
+      <div class="sub">libnorthstar_verify.so (ABI v6, 8 v5 + 6 v6 E2E)</div>
     </div>
   </section>
 
@@ -176,10 +176,13 @@
     <div><span class="k">ORACLE v3 (maxsat_oracle.hpp):        </span> e054629e6b0718140545ca9596fc41c9fd51934f3faeb5fa7ef056f4c0ff0746</div>
     <div><span class="k">ORACLE v4 (farkas_oracle.hpp):        </span> 03780100a78c81c1b3fe822319c0765adf01f9cdc76b0abb74f6e5705705ebf9</div>
     <div><span class="k">ORACLE v5 (nra_kinduction_oracle.hpp):</span> 6166b049f283296f64c900c319491bbd87f350a75b82c7b91d13d07c5bc22b0d</div>
+    <div><span class="k">ORACLE v6 (euf_lia_oracle.hpp):       </span> e9ef7c8d889bdd0de1a3ece00c9d3e1d2fc28dfe0775b04fe8769121beb7e1ae</div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="nra">v5 QF_NRA Interval Subpaving (6)</button>
+    <button class="tab-btn active" data-tab="euf">v6 QF_EUF Congruence Closure (6)</button>
+    <button class="tab-btn" data-tab="lia">v6 QF_LIA Branch-and-Bound (6)</button>
+    <button class="tab-btn" data-tab="nra">v5 QF_NRA Interval Subpaving (6)</button>
     <button class="tab-btn" data-tab="kind">v5 k-Induction Infinite &amp; C ABI (3 + SDK)</button>
     <button class="tab-btn" data-tab="lra">v4 Farkas LRA &amp; LP Duality (8)</button>
     <button class="tab-btn" data-tab="drone">v4 Autonomous Drone CBF Safety (4)</button>
@@ -188,8 +191,52 @@
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB v6a: Certified QF_EUF Congruence Closure -->
+  <section id="tab-euf" class="panel">
+    <h2>Certified QF_EUF Congruence Closure &amp; Proof-Forest Extraction (<code>v15_certified_euf.hpp</code>)</h2>
+    <p class="desc">Independently certified by frozen <code>oracle/euf_lia_oracle.hpp</code>: UNSAT proofs check formal equality steps (<code>AXIOM</code>, <code>REFL</code>, <code>SYMM</code>, <code>TRANS</code>, <code>CONG</code>) deriving <code>lhs == rhs</code> contradicting <code>lhs != rhs</code>; SAT models verify every equality, disequality, and function-congruence axiom under the returned partition.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Benchmark</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Terms</th>
+          <th>Eqs / Diseqs</th>
+          <th>Proof Steps / Classes</th>
+          <th>Solve (ms)</th>
+          <th>Verify (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="euf-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB v6b: Certified QF_LIA Integer Branch-and-Bound -->
+  <section id="tab-lia" class="panel hidden">
+    <h2>Certified QF_LIA Integer Branch-and-Bound + Farkas Leaves (<code>v16_certified_lia_bnb.hpp</code>)</h2>
+    <p class="desc">Independently certified by frozen <code>oracle/euf_lia_oracle.hpp</code> + <code>oracle/farkas_oracle.hpp</code>: SAT witnesses verify integrality (<code>|x_i - round(x_i)| &lt; 1e-12</code>) and primal feasibility <code>A x &le; b</code>; UNSAT proofs replay zero-gap integer split trees (<code>x_j &le; k</code> vs <code>x_j &ge; k + 1</code>) where EVERY leaf carries an independent Farkas LP infeasibility certificate.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Benchmark</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Vars / Rows</th>
+          <th>LP Nodes</th>
+          <th>Leaves / Depth</th>
+          <th>Integer Witness / Max y<sup>T</sup>b</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="lia-tbody"></tbody>
+    </table>
+  </section>
+
   <!-- TAB 0a: v5 Certified QF_NRA Outward-Rounded Interval Subpaving -->
-  <section id="tab-nra" class="panel">
+  <section id="tab-nra" class="panel hidden">
     <h2>Certified QF_NRA Outward-Rounded Interval Branch-and-Bound (<code>v13_certified_nra_interval.hpp</code>)</h2>
     <p class="desc">Independently certified by frozen <code>oracle/nra_kinduction_oracle.hpp</code> using <code>std::nextafter</code> outward-rounded FP64 interval arithmetic: UNSAT proofs replay a gap-free binary split-tree cover verifying <code>sup(f(B_i)) &lt; 0</code> on every leaf; SAT counterexamples verify <code>x* &isin; B</code> and outward <code>inf(f(x*)) &gt; 0</code>.</p>
     <table>
@@ -230,8 +277,8 @@
       <tbody id="kind-tbody"></tbody>
     </table>
     <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
-      <h2 style="font-size:16px;margin:0 0 6px;">Unified C ABI (<code>lib/libnorthstar_verify.so</code>) &amp; Zero-Dep Python <code>ctypes</code> SDK</h2>
-      <p class="desc" style="margin-bottom:8px;">Exported symbols (ABI v5, compiled <code>-O3 -march=native -fopenmp -fPIC -shared -Wall -Wextra -Werror</code>): <code>ns_verify_version</code>, <code>ns_verify_abi_version</code>, <code>ns_verify_sat_cnf</code>, <code>ns_verify_lra_feasibility</code>, <code>ns_verify_nra_lyapunov_safe</code>, <code>ns_verify_railway_kinduction</code> — 8/8 E2E checks verified in <code>tests/test_cabi_v5.py</code>.</p>
+      <h2 style="font-size:16px;margin:0 0 6px;">Unified C ABI v6 (<code>lib/libnorthstar_verify.so</code>) &amp; Zero-Dep Python <code>ctypes</code> SDK</h2>
+      <p class="desc" style="margin-bottom:8px;">Exported symbols (ABI v6, 100% backwards-compatible with v5, compiled <code>-O3 -march=native -fopenmp -fPIC -shared -Wall -Wextra -Werror</code>): <code>ns_verify_version</code>, <code>ns_verify_abi_version</code>, <code>ns_verify_sat_cnf</code>, <code>ns_verify_lra_feasibility</code>, <code>ns_verify_nra_lyapunov_safe</code>, <code>ns_verify_railway_kinduction</code>, <code>ns_verify_euf_equiv</code>, <code>ns_verify_lia_branch_bound</code> — 8/8 v5 + 6/6 v6 E2E checks verified in <code>tests/test_cabi_v5.py</code> &amp; <code>tests/test_cabi_v6.py</code>.</p>
     </div>
   </section>
 
@@ -474,6 +521,60 @@ MAXSAT_DATA.forEach(r => {
     <td><span class="badge ok">OPT + DRAT</span></td>
   `;
   maxsatBody.appendChild(tr);
+});
+
+// Populate v6 QF_EUF table
+const EUF_DATA = [
+  { name: "EUF-Pipeline-Register-Bypass-UNSAT", domain: "Hardware Pipeline", status: "UNSAT", terms: 8, eqs: "2 / 1", metric: "6 proof steps", solve: 0.0213, ver: 0.0016, cert: "CONG PROOF OK" },
+  { name: "EUF-Compiler-CSE-GVN-UNSAT", domain: "Compiler Optimization", status: "UNSAT", terms: 15, eqs: "5 / 1", metric: "18 proof steps", solve: 0.0230, ver: 0.0009, cert: "CONG PROOF OK" },
+  { name: "EUF-Diamond-Congruence-Chain-UNSAT", domain: "Congruence Closure", status: "UNSAT", terms: 6, eqs: "2 / 1", metric: "8 proof steps", solve: 0.0092, ver: 0.0004, cert: "CONG PROOF OK" },
+  { name: "EUF-Cache-Coherence-Tag-Alias-UNSAT", domain: "Memory Coherence", status: "UNSAT", terms: 13, eqs: "4 / 1", metric: "11 proof steps", solve: 0.0138, ver: 0.0006, cert: "CONG PROOF OK" },
+  { name: "EUF-Distinct-Branch-Paths-SAT", domain: "Control Flow", status: "SAT", terms: 8, eqs: "1 / 2", metric: "7 classes", solve: 0.0042, ver: 0.0042, cert: "PARTITION OK" },
+  { name: "EUF-Non-Commutative-ALU-SAT", domain: "ALU Equivalence", status: "SAT", terms: 6, eqs: "0 / 3", metric: "6 classes", solve: 0.0027, ver: 0.0031, cert: "PARTITION OK" }
+];
+const eufBody = document.getElementById("euf-tbody");
+EUF_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const stBadge = r.status === "UNSAT" ? '<span class="badge purple">UNSAT</span>' : '<span class="badge info">SAT</span>';
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left">${r.domain}</td>
+    <td class="left">${stBadge}</td>
+    <td class="mono">${r.terms}</td>
+    <td class="mono">${r.eqs}</td>
+    <td class="mono">${r.metric}</td>
+    <td class="mono">${r.solve.toFixed(4)}</td>
+    <td class="mono">${r.ver.toFixed(4)}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  eufBody.appendChild(tr);
+});
+
+// Populate v6 QF_LIA Branch-and-Bound table
+const LIA_DATA = [
+  { name: "LIA-Knapsack-Budget-SAT", domain: "Combinatorial Opt", status: "SAT", dims: "3 / 9", lp: 6, tree: "—", metric: "x = [3, 0, 1]", solve: 0.030, cert: "INT WITNESS OK" },
+  { name: "LIA-Job-Scheduling-Slots-SAT", domain: "Task Scheduling", status: "SAT", dims: "3 / 9", lp: 2, tree: "—", metric: "x = [2, 2, 3]", solve: 0.008, cert: "INT WITNESS OK" },
+  { name: "LIA-Resource-Allocation-Opt-SAT", domain: "Cloud Capacity", status: "SAT", dims: "4 / 10", lp: 1, tree: "—", metric: "x = [0, 0, 2, 2]", solve: 0.004, cert: "INT WITNESS OK" },
+  { name: "LIA-2D-Fractional-Diamond-UNSAT", domain: "Integer Polytope", status: "UNSAT", dims: "2 / 4", lp: 7, tree: "4 leaves / d=2", metric: "max y^Tb = -0.5000", solve: 0.014, cert: "B&B FARKAS OK" },
+  { name: "LIA-Parity-Diophantine-2x2y-UNSAT", domain: "Diophantine Parity", status: "UNSAT", dims: "2 / 6", lp: 9, tree: "5 leaves / d=4", metric: "max y^Tb = -0.4500", solve: 0.028, cert: "B&B FARKAS OK" },
+  { name: "LIA-3D-Cross-Polytope-Hole-UNSAT", domain: "3D Integer Hole", status: "UNSAT", dims: "3 / 8", lp: 17, tree: "9 leaves / d=5", metric: "max y^Tb = -0.4000", solve: 0.060, cert: "B&B FARKAS OK" }
+];
+const liaBody = document.getElementById("lia-tbody");
+LIA_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const stBadge = r.status === "UNSAT" ? '<span class="badge purple">UNSAT</span>' : '<span class="badge ok">SAT</span>';
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left">${r.domain}</td>
+    <td class="left">${stBadge}</td>
+    <td class="mono">${r.dims}</td>
+    <td class="mono">${r.lp}</td>
+    <td class="mono">${r.tree}</td>
+    <td class="mono">${r.metric}</td>
+    <td class="mono">${r.solve.toFixed(3)}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  liaBody.appendChild(tr);
 });
 
 // Populate v5 QF_NRA table

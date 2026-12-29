@@ -1,27 +1,31 @@
 #include "northstar_verify_cabi.h"
 
 #include "../oracle/drat_checker.hpp"
+#include "../oracle/euf_lia_oracle.hpp"
 #include "../oracle/farkas_oracle.hpp"
 #include "../oracle/nra_kinduction_oracle.hpp"
 #include "../oracle/sat_oracle.hpp"
 #include "../solvers/v10_certified_lra_simplex.hpp"
 #include "../solvers/v13_certified_nra_interval.hpp"
 #include "../solvers/v14_kinduction_infinite.hpp"
+#include "../solvers/v15_certified_euf.hpp"
+#include "../solvers/v16_certified_lia_bnb.hpp"
 #include "../solvers/v4_cdcl_inproc.hpp"
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 extern "C" {
 
 const char* ns_verify_version(void) {
-    return "5.0.0";
+    return "6.0.0";
 }
 
 int ns_verify_abi_version(void) {
-    return 5;
+    return 6;
 }
 
 int ns_verify_sat_cnf(int num_vars,
@@ -206,6 +210,149 @@ int ns_verify_railway_kinduction(int k,
     if (out_step_drat_steps) *out_step_drat_steps = res.step_drat_steps;
 
     return (res.certified && res.base_unsat && res.step_unsat) ? NS_STATUS_UNSAT : NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_euf_equiv(int num_terms,
+                        const char* const* term_symbols,
+                        const int* term_arg_ids,
+                        const int* term_arg_offsets,
+                        int num_eqs,
+                        const int* eq_lhs,
+                        const int* eq_rhs,
+                        int num_diseqs,
+                        const int* diseq_lhs,
+                        const int* diseq_rhs,
+                        int* out_partition,
+                        int* out_certified,
+                        uint64_t* out_proof_steps) {
+    if (out_certified) *out_certified = 0;
+    if (out_proof_steps) *out_proof_steps = 0;
+
+    if (num_terms <= 0 || !term_symbols || !term_arg_offsets || num_eqs < 0 || num_diseqs < 0) {
+        return NS_STATUS_UNKNOWN;
+    }
+    if (num_eqs > 0 && (!eq_lhs || !eq_rhs)) {
+        return NS_STATUS_UNKNOWN;
+    }
+    if (num_diseqs > 0 && (!diseq_lhs || !diseq_rhs)) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    northstar::oracle::EufInstance inst;
+    inst.terms.reserve(static_cast<std::size_t>(num_terms));
+    for (int i = 0; i < num_terms; ++i) {
+        if (!term_symbols[i] || term_symbols[i][0] == '\0') {
+            return NS_STATUS_UNKNOWN;
+        }
+        int beg = term_arg_offsets[i];
+        int end = term_arg_offsets[i + 1];
+        if (beg < 0 || end < beg) {
+            return NS_STATUS_UNKNOWN;
+        }
+        if (end > beg && !term_arg_ids) {
+            return NS_STATUS_UNKNOWN;
+        }
+        northstar::oracle::EufTerm t;
+        t.symbol = std::string(term_symbols[i]);
+        t.args.reserve(static_cast<std::size_t>(end - beg));
+        for (int j = beg; j < end; ++j) {
+            int aid = term_arg_ids[j];
+            if (aid < 0 || aid >= num_terms) {
+                return NS_STATUS_UNKNOWN;
+            }
+            t.args.push_back(aid);
+        }
+        inst.terms.push_back(std::move(t));
+    }
+
+    inst.equalities.reserve(static_cast<std::size_t>(num_eqs));
+    for (int i = 0; i < num_eqs; ++i) {
+        if (eq_lhs[i] < 0 || eq_lhs[i] >= num_terms ||
+            eq_rhs[i] < 0 || eq_rhs[i] >= num_terms) {
+            return NS_STATUS_UNKNOWN;
+        }
+        inst.equalities.push_back({eq_lhs[i], eq_rhs[i]});
+    }
+
+    inst.disequalities.reserve(static_cast<std::size_t>(num_diseqs));
+    for (int i = 0; i < num_diseqs; ++i) {
+        if (diseq_lhs[i] < 0 || diseq_lhs[i] >= num_terms ||
+            diseq_rhs[i] < 0 || diseq_rhs[i] >= num_terms) {
+            return NS_STATUS_UNKNOWN;
+        }
+        inst.disequalities.push_back({diseq_lhs[i], diseq_rhs[i]});
+    }
+
+    auto res = northstar::euf::solve_and_certify_euf("cabi_euf", "CABI", inst);
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+
+    if (res.status == northstar::euf::EufStatus::UNSAT) {
+        if (out_proof_steps) *out_proof_steps = static_cast<uint64_t>(res.proof_steps);
+        return NS_STATUS_UNSAT;
+    }
+
+    if (res.status == northstar::euf::EufStatus::SAT) {
+        if (out_partition && static_cast<int>(res.sat_partition.size()) == num_terms) {
+            for (int i = 0; i < num_terms; ++i) {
+                out_partition[i] = res.sat_partition[static_cast<std::size_t>(i)];
+            }
+        }
+        return NS_STATUS_SAT;
+    }
+
+    return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_lia_branch_bound(int num_vars,
+                               int num_constraints,
+                               const double* A_rowmajor,
+                               const double* b,
+                               int64_t* out_x_int,
+                               int* out_certified,
+                               uint64_t* out_bnb_leaves,
+                               uint64_t* out_bnb_nodes) {
+    if (out_certified) *out_certified = 0;
+    if (out_bnb_leaves) *out_bnb_leaves = 0;
+    if (out_bnb_nodes) *out_bnb_nodes = 0;
+
+    if (num_vars <= 0 || num_constraints <= 0 || !A_rowmajor || !b) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    northstar::oracle::LraInstance inst;
+    inst.num_vars = num_vars;
+    inst.A.assign(static_cast<std::size_t>(num_constraints),
+                  std::vector<double>(static_cast<std::size_t>(num_vars), 0.0));
+    inst.b.assign(static_cast<std::size_t>(num_constraints), 0.0);
+
+    for (int i = 0; i < num_constraints; ++i) {
+        inst.b[static_cast<std::size_t>(i)] = b[i];
+        for (int j = 0; j < num_vars; ++j) {
+            inst.A[static_cast<std::size_t>(i)][static_cast<std::size_t>(j)] =
+                A_rowmajor[static_cast<std::size_t>(i) * static_cast<std::size_t>(num_vars) +
+                           static_cast<std::size_t>(j)];
+        }
+    }
+
+    auto res = northstar::lia::solve_and_certify_lia("cabi_lia", "CABI", inst);
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+
+    if (res.status == northstar::lia::LiaStatus::SAT) {
+        if (out_x_int && static_cast<int>(res.integer_x.size()) == num_vars) {
+            for (int j = 0; j < num_vars; ++j) {
+                out_x_int[j] = res.integer_x[static_cast<std::size_t>(j)];
+            }
+        }
+        return NS_STATUS_SAT;
+    }
+
+    if (res.status == northstar::lia::LiaStatus::UNSAT) {
+        if (out_bnb_leaves) *out_bnb_leaves = static_cast<uint64_t>(res.leaf_count);
+        if (out_bnb_nodes) *out_bnb_nodes = static_cast<uint64_t>(res.leaf_count + res.internal_count);
+        return NS_STATUS_UNSAT;
+    }
+
+    return NS_STATUS_UNKNOWN;
 }
 
 } // extern "C"

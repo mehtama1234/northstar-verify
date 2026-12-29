@@ -7,21 +7,22 @@ cd "$ROOT_DIR"
 mkdir -p build lib results
 
 echo "============================================================"
-echo " NorthStar-Verify v5.0.0 — Full Verification & CI Gate Suite"
+echo " NorthStar-Verify v6.0.0 — Full Verification & CI Gate Suite"
 echo "============================================================"
 
-echo "[Gate 1/15] Verifying frozen v1, v2, v3, v4 & v5 oracle SHA-256 locks..."
+echo "[Gate 1/17] Verifying frozen v1, v2, v3, v4, v5 & v6 oracle SHA-256 locks..."
 sha256sum -c oracle/ORACLE.sha256
 sha256sum -c oracle/ORACLE_V2.sha256
 sha256sum -c oracle/ORACLE_V3.sha256
 sha256sum -c oracle/ORACLE_V4.sha256
 sha256sum -c oracle/ORACLE_V5.sha256
+sha256sum -c oracle/ORACLE_V6.sha256
 
-echo "[Gate 2/15] Compiling and running v1 adversarial oracle unit tests (-Werror)..."
+echo "[Gate 2/17] Compiling and running v1 adversarial oracle unit tests (-Werror)..."
 g++ -O3 -std=c++20 -Wall -Wextra -Werror oracle/test_oracle.cpp -o build/test_oracle
 ./build/test_oracle
 
-echo "[Gate 3/15] ASan + UBSan Sanitizer Gate (v1 + v2 + v3 + v4 + v5 adversarial test suites)..."
+echo "[Gate 3/17] ASan + UBSan Sanitizer Gate (v1 + v2 + v3 + v4 + v5 + v6 adversarial test suites)..."
 g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++20 -Wall -Wextra -Werror \
     oracle/test_oracle.cpp -o build/test_oracle_asan
 ./build/test_oracle_asan
@@ -37,35 +38,43 @@ g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -pthread -std=c+
 g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++20 -Wall -Wextra -Werror \
     tests/test_v5_nra_kinduction.cpp -o build/test_v5_nra_kinduction_asan
 ./build/test_v5_nra_kinduction_asan
+g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++20 -Wall -Wextra -Werror \
+    tests/test_v6_euf_lia.cpp -o build/test_v6_euf_lia_asan
+./build/test_v6_euf_lia_asan
 
-echo "[Gate 4/15] Building Unified C ABI (lib/libnorthstar_verify.so) & running Python SDK E2E tests..."
+echo "[Gate 4/17] Building Unified C ABI v6 (lib/libnorthstar_verify.so) & running Python SDK v5+v6 E2E tests..."
 g++ -O3 -march=native -fopenmp -fPIC -shared -std=c++20 -Wall -Wextra -Werror \
     cabi/northstar_verify_cabi.cpp -o lib/libnorthstar_verify.so
 python3 tests/test_cabi_v5.py
+python3 tests/test_cabi_v6.py
 
-echo "[Gate 5/15] Compiling v1 4-core benchmark & RUP proof-check harness (0 warnings)..."
+echo "[Gate 5/17] Compiling v1 4-core benchmark & RUP proof-check harness (0 warnings)..."
 g++ -O3 -march=native -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify.cpp -o build/bench_verify
 
-echo "[Gate 6/15] Running v1 4-thread benchmark (100% SAT-model & RUP-proof verified)..."
+echo "[Gate 6/17] Running v1 4-thread benchmark (100% SAT-model & RUP-proof verified)..."
 OMP_NUM_THREADS=4 ./build/bench_verify
 
-echo "[Gate 7/15] Compiling & running v2.0.0 Inproc/DRAT + SMT-BV + BMC verification suite..."
+echo "[Gate 7/17] Compiling & running v2.0.0 Inproc/DRAT + SMT-BV + BMC verification suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v2.cpp -o build/bench_verify_v2
 ./build/bench_verify_v2
 
-echo "[Gate 8/15] Compiling & running v3.0.0 MaxSAT + Raft Consensus BMC + Bit-Hack suite..."
+echo "[Gate 8/17] Compiling & running v3.0.0 MaxSAT + Raft Consensus BMC + Bit-Hack suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v3.cpp -o build/bench_verify_v3
 ./build/bench_verify_v3
 
-echo "[Gate 9/15] Compiling & running v4.0.0 Farkas LRA/LP + Drone CBF + 4-Core Parallel DRAT suite..."
+echo "[Gate 9/17] Compiling & running v4.0.0 Farkas LRA/LP + Drone CBF + 4-Core Parallel DRAT suite..."
 g++ -O3 -march=native -pthread -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v4.cpp -o build/bench_verify_v4
 ./build/bench_verify_v4
 
-echo "[Gate 10/15] Compiling & running v5.0.0 Certified QF_NRA + k-Induction Infinite-Horizon suite..."
+echo "[Gate 10/17] Compiling & running v5.0.0 Certified QF_NRA + k-Induction Infinite-Horizon suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v5.cpp -o build/bench_verify_v5
 ./build/bench_verify_v5
 
-echo "[Gate 11/15] Verifying v1 JSON schema & SHA-256 signed receipt..."
+echo "[Gate 11/17] Compiling & running v6.0.0 Certified QF_EUF + QF_LIA Branch-and-Bound suite..."
+g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v6.cpp -o build/bench_verify_v6
+./build/bench_verify_v6
+
+echo "[Gate 12/17] Verifying v1 JSON schema & SHA-256 signed receipt..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -103,7 +112,7 @@ print(f"[PASS] v1 Receipt SHA-256 verified: {rc['receipt_sha256']}")
 print(f"[PASS] v1 Oracle SHA-256 verified:  {oracle_sha}")
 PY
 
-echo "[Gate 12/15] Verifying v2.0.0 JSON schema, DRAT/BV/BMC certifications & dual-oracle SHA-256..."
+echo "[Gate 13/17] Verifying v2.0.0 JSON schema, DRAT/BV/BMC certifications & dual-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -146,7 +155,7 @@ print(f"[PASS] v2 DRAT Oracle SHA-256 verified: {v2_sha}")
 print(f"[PASS] v2.0.0 100% certified: {v2['summary']['passed_checks']}/{v2['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 13/15] Verifying v3.0.0 JSON schema, MaxSAT/Raft/Bit-Hack certifications & triple-oracle SHA-256..."
+echo "[Gate 14/17] Verifying v3.0.0 JSON schema, MaxSAT/Raft/Bit-Hack certifications & triple-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -208,7 +217,7 @@ print(f"[PASS] v3 MaxSAT+Consensus Oracle SHA-256 verified: {v3_sha}")
 print(f"[PASS] v3.0.0 100% certified: {v3['summary']['passed_checks']}/{v3['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 14/15] Verifying v4.0.0 JSON schema, Farkas LRA/LP, Drone CBF, Parallel DRAT & quad-oracle SHA-256..."
+echo "[Gate 15/17] Verifying v4.0.0 JSON schema, Farkas LRA/LP, Drone CBF, Parallel DRAT & quad-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -266,7 +275,7 @@ print(f"[PASS] v4 Farkas+Drone Oracle SHA-256 verified: {v4_sha}")
 print(f"[PASS] v4.0.0 100% certified: {v4['summary']['passed_checks']}/{v4['summary']['total_checks']} checks, 0 failures (4-core DRAT geomean speedup = {v4['summary']['parallel_geomean_speedup']:.2f}x).")
 PY
 
-echo "[Gate 15/15] Verifying v5.0.0 JSON schema, QF_NRA, k-Induction Infinite-Horizon & penta-oracle SHA-256..."
+echo "[Gate 16/17] Verifying v5.0.0 JSON schema, QF_NRA, k-Induction Infinite-Horizon & penta-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -315,6 +324,63 @@ print(f"[PASS] v5 NRA+k-Induction Oracle SHA-256 verified: {v5_sha}")
 print(f"[PASS] v5.0.0 100% certified: {v5['summary']['passed_checks']}/{v5['summary']['total_checks']} checks, 0 failures.")
 PY
 
+echo "[Gate 17/17] Verifying v6.0.0 JSON schema, QF_EUF, QF_LIA Branch-and-Bound & hexa-oracle SHA-256..."
+python3 - <<'PY'
+import hashlib, json
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+with open("results/verify_v6_results.json", "r") as f:
+    v6 = json.load(f)
+
+v1_sha = sha256_file("oracle/sat_oracle.hpp")
+v2_sha = sha256_file("oracle/drat_checker.hpp")
+v3_sha = sha256_file("oracle/maxsat_oracle.hpp")
+v4_sha = sha256_file("oracle/farkas_oracle.hpp")
+v5_sha = sha256_file("oracle/nra_kinduction_oracle.hpp")
+v6_sha = sha256_file("oracle/euf_lia_oracle.hpp")
+
+assert v6["version"] == "6.0.0", "Unexpected v6 version!"
+assert v6["measured_on_silicon"] is True, "measured_on_silicon must be true!"
+assert v6["gpu_measured"] is False, "gpu_measured must be false!"
+assert v6["oracle_v1_sha256"] == v1_sha, "v6 oracle_v1_sha256 mismatch!"
+assert v6["oracle_v2_sha256"] == v2_sha, "v6 oracle_v2_sha256 mismatch!"
+assert v6["oracle_v3_sha256"] == v3_sha, "v6 oracle_v3_sha256 mismatch!"
+assert v6["oracle_v4_sha256"] == v4_sha, "v6 oracle_v4_sha256 mismatch!"
+assert v6["oracle_v5_sha256"] == v5_sha, "v6 oracle_v5_sha256 mismatch!"
+assert v6["oracle_v6_sha256"] == v6_sha, "v6 oracle_v6_sha256 mismatch!"
+assert v6["summary"]["failed_checks"] == 0, "Non-zero v6 failures!"
+assert v6["summary"]["passed_checks"] == v6["summary"]["total_checks"] == 12
+
+assert len(v6["certified_euf"]) == 6
+unsat_euf = [r for r in v6["certified_euf"] if r["status"] == "UNSAT"]
+sat_euf = [r for r in v6["certified_euf"] if r["status"] == "SAT"]
+assert len(unsat_euf) == 4 and len(sat_euf) == 2
+for rec in unsat_euf:
+    assert rec["certified"] is True and rec["proof_steps"] > 0
+for rec in sat_euf:
+    assert rec["certified"] is True and rec["num_classes"] > 0
+
+assert len(v6["certified_lia"]) == 6
+sat_lia = [r for r in v6["certified_lia"] if r["status"] == "SAT"]
+unsat_lia = [r for r in v6["certified_lia"] if r["status"] == "UNSAT"]
+assert len(sat_lia) == 3 and len(unsat_lia) == 3
+for rec in sat_lia:
+    assert rec["certified"] is True and rec["max_integrality_err"] < 1e-12
+    assert rec["max_primal_violation"] < 1e-9 and len(rec["integer_x"]) == rec["num_vars"]
+for rec in unsat_lia:
+    assert rec["certified"] is True and rec["root_lp_feasible"] is True
+    assert rec["leaf_count"] >= 2 and rec["internal_count"] >= 1
+    assert rec["worst_yTA_inf"] < 1e-9 and rec["max_yTb"] < -1e-7
+
+print(f"[PASS] v6 EUF+LIA Oracle SHA-256 verified: {v6_sha}")
+print(f"[PASS] v6.0.0 100% certified: {v6['summary']['passed_checks']}/{v6['summary']['total_checks']} checks, 0 failures.")
+PY
+
 echo "============================================================"
-echo " ALL 15 GATES PASSED — NorthStar-Verify v5.0.0 VERIFIED!"
+echo " ALL 17 GATES PASSED — NorthStar-Verify v6.0.0 VERIFIED!"
 echo "============================================================"

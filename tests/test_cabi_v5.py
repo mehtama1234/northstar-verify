@@ -13,11 +13,12 @@ from northstar_verify import NorthStarVerify
 def main() -> int:
     ns = NorthStarVerify()
 
-    # 1. Version & ABI checks
+    # 1. Version & ABI checks (backwards-compatible with ABI >= 5)
     ver = ns.version()
     abi = ns.abi_version()
-    assert ver == "5.0.0", f"Expected version 5.0.0, got {ver!r}"
-    assert abi == 5, f"Expected ABI version 5, got {abi}"
+    major = int(ver.split(".")[0]) if ver else 0
+    assert major >= 5, f"Expected version >= 5.0.0, got {ver!r}"
+    assert abi >= 5, f"Expected ABI version >= 5, got {abi}"
     print(f"  [PASS] C ABI version={ver}, abi={abi}")
 
     # 2. SAT CNF (satisfiable)

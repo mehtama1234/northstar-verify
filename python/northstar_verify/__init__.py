@@ -1,4 +1,4 @@
-"""Zero-dependency Python ctypes SDK for NorthStar-Verify v5.0.0 C ABI."""
+"""Zero-dependency Python ctypes SDK for NorthStar-Verify v6.0.0 C ABI."""
 
 from __future__ import annotations
 
@@ -80,6 +80,35 @@ class NorthStarVerify:
             ctypes.POINTER(ctypes.c_uint64),
         ]
         lib.ns_verify_railway_kinduction.restype = ctypes.c_int
+
+        lib.ns_verify_euf_equiv.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_euf_equiv.restype = ctypes.c_int
+
+        lib.ns_verify_lia_branch_bound.argtypes = [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_int64),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_lia_branch_bound.restype = ctypes.c_int
 
     def version(self) -> str:
         raw = self._lib.ns_verify_version()
@@ -192,6 +221,96 @@ class NorthStarVerify:
             "k": int(k),
             "base_drat_steps": int(base_steps.value),
             "step_drat_steps": int(step_steps.value),
+        }
+
+    def verify_euf_equiv(
+        self,
+        terms: Sequence[Tuple[str, Sequence[int]]],
+        equalities: Sequence[Tuple[int, int]],
+        disequalities: Sequence[Tuple[int, int]],
+    ) -> Dict[str, object]:
+        num_terms = len(terms)
+        sym_bytes = [sym.encode("utf-8") for sym, _ in terms]
+        sym_arr = (ctypes.c_char_p * max(1, num_terms))(*sym_bytes) if num_terms > 0 else None
+
+        flat_args: List[int] = []
+        offsets: List[int] = [0]
+        for _, args in terms:
+            flat_args.extend(int(a) for a in args)
+            offsets.append(len(flat_args))
+
+        args_arr = (ctypes.c_int * max(1, len(flat_args)))(*flat_args) if flat_args else None
+        offs_arr = (ctypes.c_int * len(offsets))(*offsets)
+
+        num_eqs = len(equalities)
+        eq_lhs = (ctypes.c_int * max(1, num_eqs))(*(int(a) for a, _ in equalities)) if num_eqs > 0 else None
+        eq_rhs = (ctypes.c_int * max(1, num_eqs))(*(int(b) for _, b in equalities)) if num_eqs > 0 else None
+
+        num_diseqs = len(disequalities)
+        diseq_lhs = (ctypes.c_int * max(1, num_diseqs))(*(int(a) for a, _ in disequalities)) if num_diseqs > 0 else None
+        diseq_rhs = (ctypes.c_int * max(1, num_diseqs))(*(int(b) for _, b in disequalities)) if num_diseqs > 0 else None
+
+        part_arr = (ctypes.c_int * max(1, num_terms))()
+        certified = ctypes.c_int(0)
+        proof_steps = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_euf_equiv(
+            num_terms,
+            sym_arr,
+            args_arr,
+            offs_arr,
+            num_eqs,
+            eq_lhs,
+            eq_rhs,
+            num_diseqs,
+            diseq_lhs,
+            diseq_rhs,
+            part_arr,
+            ctypes.byref(certified),
+            ctypes.byref(proof_steps),
+        )
+        status = {NS_STATUS_SAT: "SAT", NS_STATUS_UNSAT: "UNSAT"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "partition": [int(part_arr[i]) for i in range(num_terms)] if status == "SAT" else None,
+            "proof_steps": int(proof_steps.value),
+        }
+
+    def solve_lia_branch_bound(
+        self,
+        A: Sequence[Sequence[float]],
+        b: Sequence[float],
+    ) -> Dict[str, object]:
+        m = len(A)
+        n = len(A[0]) if m > 0 else 0
+        flat_A: List[float] = []
+        for row in A:
+            flat_A.extend(float(v) for v in row)
+        A_arr = (ctypes.c_double * max(1, len(flat_A)))(*flat_A)
+        b_arr = (ctypes.c_double * max(1, m))(*(float(v) for v in b))
+        x_int_arr = (ctypes.c_int64 * max(1, n))()
+        certified = ctypes.c_int(0)
+        bnb_leaves = ctypes.c_uint64(0)
+        bnb_nodes = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_lia_branch_bound(
+            n,
+            m,
+            A_arr,
+            b_arr,
+            x_int_arr,
+            ctypes.byref(certified),
+            ctypes.byref(bnb_leaves),
+            ctypes.byref(bnb_nodes),
+        )
+        status = {NS_STATUS_SAT: "SAT", NS_STATUS_UNSAT: "UNSAT"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "x_int": [int(x_int_arr[i]) for i in range(n)] if status == "SAT" else None,
+            "bnb_leaves": int(bnb_leaves.value),
+            "bnb_nodes": int(bnb_nodes.value),
         }
 
 
