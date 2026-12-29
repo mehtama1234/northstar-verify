@@ -10,7 +10,7 @@
     "total_checks": 16,
     "passed_checks": 16,
     "failed_checks": 0,
-    "parallel_geomean_speedup": 1.200283
+    "parallel_geomean_speedup": 2.057874
   },
   "certified_lra_lp": [
     {
@@ -27,8 +27,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": 0.000000,
-      "solve_ms": 0.015007,
-      "verify_ms": 0.001120,
+      "solve_ms": 0.014351,
+      "verify_ms": 0.001136,
       "certified": true
     },
     {
@@ -45,8 +45,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": 0.000000,
-      "solve_ms": 0.010908,
-      "verify_ms": 0.000600,
+      "solve_ms": 0.010412,
+      "verify_ms": 0.000590,
       "certified": true
     },
     {
@@ -63,8 +63,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": -10.000000,
-      "solve_ms": 0.002575,
-      "verify_ms": 0.000472,
+      "solve_ms": 0.002611,
+      "verify_ms": 0.000406,
       "certified": true
     },
     {
@@ -81,8 +81,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": -3.000000,
-      "solve_ms": 0.002293,
-      "verify_ms": 0.000321,
+      "solve_ms": 0.002379,
+      "verify_ms": 0.000342,
       "certified": true
     },
     {
@@ -99,8 +99,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": -15.000000,
-      "solve_ms": 0.003485,
-      "verify_ms": 0.000475,
+      "solve_ms": 0.003378,
+      "verify_ms": 0.000459,
       "certified": true
     },
     {
@@ -117,8 +117,8 @@
       "max_primal_violation": 0.0000e+00,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": 0.000000,
-      "solve_ms": 0.008047,
-      "verify_ms": 0.001121,
+      "solve_ms": 0.008224,
+      "verify_ms": 0.000910,
       "certified": true
     },
     {
@@ -135,8 +135,8 @@
       "max_primal_violation": 2.6367e-14,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": 0.000000,
-      "solve_ms": 0.009338,
-      "verify_ms": 0.000898,
+      "solve_ms": 0.009989,
+      "verify_ms": 0.000872,
       "certified": true
     },
     {
@@ -153,8 +153,8 @@
       "max_primal_violation": 4.4409e-16,
       "farkas_yTA_inf": 0.0000e+00,
       "farkas_yTb": 0.000000,
-      "solve_ms": 0.006577,
-      "verify_ms": 0.000941,
+      "solve_ms": 0.006294,
+      "verify_ms": 0.000936,
       "certified": true
     }
   ],
@@ -170,8 +170,8 @@
       "cnf_vars": 2588,
       "cnf_clauses": 10061,
       "drat_steps": 127,
-      "solve_ms": 19.015716,
-      "verify_ms": 54.812111,
+      "solve_ms": 18.724855,
+      "verify_ms": 21.520450,
       "physics_verified": true,
       "certified": true
     },
@@ -186,8 +186,8 @@
       "cnf_vars": 2647,
       "cnf_clauses": 10354,
       "drat_steps": 132,
-      "solve_ms": 28.078520,
-      "verify_ms": 37.139406,
+      "solve_ms": 17.640878,
+      "verify_ms": 22.086866,
       "physics_verified": true,
       "certified": true
     },
@@ -202,8 +202,8 @@
       "cnf_vars": 2600,
       "cnf_clauses": 10137,
       "drat_steps": 0,
-      "solve_ms": 4.356770,
-      "verify_ms": 0.213144,
+      "solve_ms": 2.224435,
+      "verify_ms": 0.114997,
       "physics_verified": true,
       "certified": true,
       "counterexample": {
@@ -226,8 +226,8 @@
       "cnf_vars": 2479,
       "cnf_clauses": 9635,
       "drat_steps": 0,
-      "solve_ms": 4.248355,
-      "verify_ms": 0.206961,
+      "solve_ms": 2.107961,
+      "verify_ms": 0.113000,
       "physics_verified": true,
       "certified": true,
       "counterexample": {
@@ -247,15 +247,15 @@
       "num_vars": 56,
       "num_clauses": 204,
       "status": "UNSAT",
-      "single_ms": 61.850855,
-      "parallel_ms": 59.503652,
-      "speedup": 1.039446,
+      "single_ms": 59.894697,
+      "parallel_ms": 26.054901,
+      "speedup": 2.298788,
       "conflicts_1t": 3364,
       "conflicts_4t": 2010,
       "winning_worker": 2,
       "winning_strategy": "W2:Luby-0.98-NoPhaseSave",
       "drat_steps": 2109,
-      "verify_ms": 30.629766,
+      "verify_ms": 31.682888,
       "certified_1t": true,
       "certified_4t": true
     },
@@ -265,15 +265,15 @@
       "num_vars": 72,
       "num_clauses": 297,
       "status": "UNSAT",
-      "single_ms": 854.162165,
-      "parallel_ms": 109.924173,
-      "speedup": 7.770467,
+      "single_ms": 835.325024,
+      "parallel_ms": 80.349604,
+      "speedup": 10.396131,
       "conflicts_1t": 25217,
       "conflicts_4t": 3812,
       "winning_worker": 2,
       "winning_strategy": "W2:Luby-0.98-NoPhaseSave",
       "drat_steps": 5094,
-      "verify_ms": 117.705778,
+      "verify_ms": 102.477866,
       "certified_1t": true,
       "certified_4t": true
     },
@@ -283,15 +283,15 @@
       "num_vars": 176,
       "num_clauses": 563,
       "status": "UNSAT",
-      "single_ms": 6.612165,
-      "parallel_ms": 8.582668,
-      "speedup": 0.770409,
+      "single_ms": 7.574327,
+      "parallel_ms": 6.576697,
+      "speedup": 1.151692,
       "conflicts_1t": 646,
-      "conflicts_4t": 573,
-      "winning_worker": 1,
-      "winning_strategy": "W1:Geom-0.90-TruePhase",
-      "drat_steps": 573,
-      "verify_ms": 3.470214,
+      "conflicts_4t": 646,
+      "winning_worker": 0,
+      "winning_strategy": "W0:Luby-0.95-PhaseSave",
+      "drat_steps": 646,
+      "verify_ms": 4.023327,
       "certified_1t": true,
       "certified_4t": true
     },
@@ -301,15 +301,15 @@
       "num_vars": 400,
       "num_clauses": 12560,
       "status": "SAT",
-      "single_ms": 3.259439,
-      "parallel_ms": 9.771906,
-      "speedup": 0.333552,
+      "single_ms": 3.900327,
+      "parallel_ms": 5.985945,
+      "speedup": 0.651581,
       "conflicts_1t": 102,
-      "conflicts_4t": 75,
-      "winning_worker": 2,
-      "winning_strategy": "W2:Luby-0.98-NoPhaseSave",
+      "conflicts_4t": 54,
+      "winning_worker": 1,
+      "winning_strategy": "W1:Geom-0.90-TruePhase",
       "drat_steps": 0,
-      "verify_ms": 0.129667,
+      "verify_ms": 0.103086,
       "certified_1t": true,
       "certified_4t": true
     }

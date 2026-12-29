@@ -1,7 +1,13 @@
 build/
+lib/*.so
 oracle/test_oracle
 scripts/bench_verify
 scripts/bench_verify_v2
+scripts/bench_verify_v3
+scripts/bench_verify_v4
+scripts/bench_verify_v5
 tests/test_drat_and_smt
 *.o
 *.dSYM/
+__pycache__/
+*.pyc

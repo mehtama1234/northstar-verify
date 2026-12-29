@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v4.0.0 — Farkas LRA/LP, Autonomous Drone CBF &amp; Parallel DRAT Dashboard</title>
+<title>NorthStar-Verify v5.0.0 — QF_NRA, k-Induction Infinite-Horizon, C ABI &amp; Farkas LRA Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v4.0.0</h1>
-      <p class="subtitle">Certified Farkas QF_LRA &amp; LP Strong Duality &bull; 16-Bit Autonomous Drone CBF Safety &bull; 4-Core Parallel CDCL+DRAT &bull; MaxSAT &amp; Raft BMC</p>
+      <h1>NorthStar-Verify v5.0.0</h1>
+      <p class="subtitle">Certified QF_NRA Outward-Rounded Subpaving &bull; k-Induction Infinite-Horizon Safety (t &rarr; &infin;) &bull; Unified C ABI &amp; Python SDK &bull; Farkas LRA/LP &bull; Drone CBF &bull; Parallel DRAT</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Quad-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v5: 9/9 + 8/8 C ABI &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Penta-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,44 +149,94 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v4.0.0 Certified Checks</div>
-      <div class="val" style="color:var(--ok)">16 / 16</div>
-      <div class="sub">8 LRA/LP + 4 Drone CBF + 4 Parallel DRAT</div>
+      <div class="label">v5.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)">9 / 9</div>
+      <div class="sub">6 QF_NRA Subpaving/Witness + 3 k-Induction</div>
     </div>
     <div class="kpi">
-      <div class="label">Farkas &amp; LP Strong Duality</div>
-      <div class="val" style="color:var(--accent)">8 / 8</div>
-      <div class="sub">0.0e+00 duality gap &amp; ||y<sup>T</sup>A||<sub>&infin;</sub></div>
+      <div class="label">QF_NRA Outward-Rounded</div>
+      <div class="val" style="color:var(--accent)">6 / 6</div>
+      <div class="sub">4 UNSAT Subpavings (up to 9,404 leaves) + 2 SAT</div>
     </div>
     <div class="kpi">
-      <div class="label">Drone 16-Bit CBF Safety</div>
-      <div class="val" style="color:var(--ok)">4 / 4</div>
-      <div class="sub">2 UNSAT DRAT + 2 Physics-Verified Crashes</div>
+      <div class="label">k-Induction Infinite-Horizon</div>
+      <div class="val" style="color:var(--ok)">3 / 3</div>
+      <div class="sub">Railway, Traffic Arbiter &amp; 16-Bit Drone (t &rarr; &infin;)</div>
     </div>
     <div class="kpi">
-      <div class="label">4-Core Parallel DRAT Speedup</div>
-      <div class="val" style="color:var(--accent-2)">2.00&times;</div>
-      <div class="sub">Geomean (10.66&times; on PHP-8, 100% DRAT)</div>
+      <div class="label">C ABI &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">8 / 8</div>
+      <div class="sub">libnorthstar_verify.so (ABI v5, zero-dep ctypes)</div>
     </div>
   </section>
 
   <section class="hashes">
-    <div><span class="k">ORACLE v1 (sat_oracle.hpp):   </span> e1f242df2b165775cf36cc67b15f2d14e77d8319a2d9dc75ca517c4efa09475e</div>
-    <div><span class="k">ORACLE v2 (drat_checker.hpp): </span> 805b7f707df09be6870d451583ba66d2dd4c41135c9ac8f74264880f3bda5ba1</div>
-    <div><span class="k">ORACLE v3 (maxsat_oracle.hpp):</span> e054629e6b0718140545ca9596fc41c9fd51934f3faeb5fa7ef056f4c0ff0746</div>
-    <div><span class="k">ORACLE v4 (farkas_oracle.hpp):</span> 03780100a78c81c1b3fe822319c0765adf01f9cdc76b0abb74f6e5705705ebf9</div>
+    <div><span class="k">ORACLE v1 (sat_oracle.hpp):           </span> e1f242df2b165775cf36cc67b15f2d14e77d8319a2d9dc75ca517c4efa09475e</div>
+    <div><span class="k">ORACLE v2 (drat_checker.hpp):         </span> 805b7f707df09be6870d451583ba66d2dd4c41135c9ac8f74264880f3bda5ba1</div>
+    <div><span class="k">ORACLE v3 (maxsat_oracle.hpp):        </span> e054629e6b0718140545ca9596fc41c9fd51934f3faeb5fa7ef056f4c0ff0746</div>
+    <div><span class="k">ORACLE v4 (farkas_oracle.hpp):        </span> 03780100a78c81c1b3fe822319c0765adf01f9cdc76b0abb74f6e5705705ebf9</div>
+    <div><span class="k">ORACLE v5 (nra_kinduction_oracle.hpp):</span> 6166b049f283296f64c900c319491bbd87f350a75b82c7b91d13d07c5bc22b0d</div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="lra">v4 Farkas LRA &amp; LP Duality (8)</button>
+    <button class="tab-btn active" data-tab="nra">v5 QF_NRA Interval Subpaving (6)</button>
+    <button class="tab-btn" data-tab="kind">v5 k-Induction Infinite &amp; C ABI (3 + SDK)</button>
+    <button class="tab-btn" data-tab="lra">v4 Farkas LRA &amp; LP Duality (8)</button>
     <button class="tab-btn" data-tab="drone">v4 Autonomous Drone CBF Safety (4)</button>
     <button class="tab-btn" data-tab="pardrat">v4 4-Core Parallel DRAT (4)</button>
     <button class="tab-btn" data-tab="v3">v3 MaxSAT, Raft &amp; Bit-Hacks (42)</button>
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB 0a: v5 Certified QF_NRA Outward-Rounded Interval Subpaving -->
+  <section id="tab-nra" class="panel">
+    <h2>Certified QF_NRA Outward-Rounded Interval Branch-and-Bound (<code>v13_certified_nra_interval.hpp</code>)</h2>
+    <p class="desc">Independently certified by frozen <code>oracle/nra_kinduction_oracle.hpp</code> using <code>std::nextafter</code> outward-rounded FP64 interval arithmetic: UNSAT proofs replay a gap-free binary split-tree cover verifying <code>sup(f(B_i)) &lt; 0</code> on every leaf; SAT counterexamples verify <code>x* &isin; B</code> and outward <code>inf(f(x*)) &gt; 0</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Nonlinear Obligation</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Leaves</th>
+          <th>Tree Nodes</th>
+          <th>Key Bound / Witness</th>
+          <th>Solve (ms)</th>
+          <th>Verify (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="nra-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB 0b: v5 Certified k-Induction Infinite-Horizon Safety & C ABI -->
+  <section id="tab-kind" class="panel hidden">
+    <h2>Certified k-Induction Infinite-Horizon Safety Prover (<code>v14_kinduction_infinite.hpp</code>)</h2>
+    <p class="desc">Proves unbounded safety for <strong>all <code>t = 0 .. &infin;</code></strong> by independently verifying BOTH Base Case <code>I(s_0) &and; T(0..k-1) &and; Viol(0..k-1)</code> UNSAT+DRAT AND Inductive Step <code>Safe(0..k-1) &and; T(0..k) &and; Viol(k)</code> UNSAT+DRAT via frozen <code>oracle/drat_checker.hpp</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">System</th>
+          <th class="left">Domain</th>
+          <th>Depth k</th>
+          <th>Base DRAT</th>
+          <th>Step DRAT</th>
+          <th>Solve (ms)</th>
+          <th>Verify (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="kind-tbody"></tbody>
+    </table>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+      <h2 style="font-size:16px;margin:0 0 6px;">Unified C ABI (<code>lib/libnorthstar_verify.so</code>) &amp; Zero-Dep Python <code>ctypes</code> SDK</h2>
+      <p class="desc" style="margin-bottom:8px;">Exported symbols (ABI v5, compiled <code>-O3 -march=native -fopenmp -fPIC -shared -Wall -Wextra -Werror</code>): <code>ns_verify_version</code>, <code>ns_verify_abi_version</code>, <code>ns_verify_sat_cnf</code>, <code>ns_verify_lra_feasibility</code>, <code>ns_verify_nra_lyapunov_safe</code>, <code>ns_verify_railway_kinduction</code> — 8/8 E2E checks verified in <code>tests/test_cabi_v5.py</code>.</p>
+    </div>
+  </section>
+
   <!-- TAB 1: v4 Farkas LRA & Strong-Duality LP -->
-  <section id="tab-lra" class="panel">
+  <section id="tab-lra" class="panel hidden">
     <h2>Certified Two-Phase Simplex QF_LRA &amp; LP Strong-Duality Suite (<code>v10_certified_lra_simplex.hpp</code>)</h2>
     <p class="desc">Independently certified by frozen <code>oracle/farkas_oracle.hpp</code>: SAT witnesses verify <code>max(Ax - b) &lt; 1e-9</code>; UNSAT Farkas proofs verify <code>y &gt;= 0, ||y<sup>T</sup>A||<sub>&infin;</sub> &lt; 1e-9, y<sup>T</sup>b &lt; -1e-7</code>; LP optimality proofs verify Strong Duality <code>||A<sup>T</sup>y + c||<sub>&infin;</sub> &lt; 1e-9</code> and <code>|c<sup>T</sup>x + b<sup>T</sup>y| &lt; 1e-8</code>.</p>
     <table>
@@ -426,13 +476,62 @@ MAXSAT_DATA.forEach(r => {
   maxsatBody.appendChild(tr);
 });
 
+// Populate v5 QF_NRA table
+const NRA_DATA = [
+  { name: "NRA-Pendulum-Lyapunov-Safe", domain: "Nonlinear-Lyapunov", status: "UNSAT", leaves: 23, nodes: 45, metric: "max_sup = -0.002292", solve: 0.057, ver: 0.012, cert: "SUBPAVING OK" },
+  { name: "NRA-Quadrotor-Attitude-Barrier-Safe", domain: "Quadrotor-CBF", status: "UNSAT", leaves: 56, nodes: 111, metric: "max_sup = -0.000062", solve: 0.110, ver: 0.024, cert: "SUBPAVING OK" },
+  { name: "NRA-Collision-Avoidance-Ring-Safe", domain: "Collision-Ring", status: "UNSAT", leaves: 1, nodes: 1, metric: "max_sup = -0.500000", solve: 0.004, ver: 0.001, cert: "SUBPAVING OK" },
+  { name: "NRA-Rosenbrock-LowerBound-Safe", domain: "Global-Opt-Bound", status: "UNSAT", leaves: 9404, nodes: 18807, metric: "max_sup = -0.000004", solve: 24.285, ver: 5.826, cert: "SUBPAVING OK" },
+  { name: "NRA-Pendulum-Unsafe-ROA-CE", domain: "Nonlinear-Lyapunov", status: "SAT", leaves: 0, nodes: 0, metric: "x*=(2.675, 0.0), inf=+0.6891", solve: 0.110, ver: 0.002, cert: "WITNESS OK" },
+  { name: "NRA-Collision-Ring-Breach-CE", domain: "Collision-Ring", status: "SAT", leaves: 0, nodes: 0, metric: "x*=(0.5, 0.5), inf=+3.5000", solve: 0.003, ver: 0.001, cert: "WITNESS OK" }
+];
+const nraBody = document.getElementById("nra-tbody");
+NRA_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  const stBadge = r.status === "UNSAT" ? '<span class="badge ok">UNSAT</span>' : '<span class="badge warn">SAT (CEX)</span>';
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left">${r.domain}</td>
+    <td class="left">${stBadge}</td>
+    <td class="mono">${r.leaves.toLocaleString()}</td>
+    <td class="mono">${r.nodes.toLocaleString()}</td>
+    <td class="mono">${r.metric}</td>
+    <td class="mono">${r.solve.toFixed(3)}</td>
+    <td class="mono">${r.ver.toFixed(3)}</td>
+    <td><span class="badge ok">${r.cert}</span></td>
+  `;
+  nraBody.appendChild(tr);
+});
+
+// Populate v5 k-Induction Infinite-Horizon table
+const KIND_DATA = [
+  { name: "KInd-Railway-4Track-Safe-Infinite", domain: "Railway-Interlocking", k: 2, baseDrat: 7, stepDrat: 8, solve: 0.171, ver: 0.303 },
+  { name: "KInd-Traffic-Mutex-Arbiter-Infinite", domain: "Traffic-Arbiter", k: 2, baseDrat: 2, stepDrat: 6, solve: 0.068, ver: 0.115 },
+  { name: "KInd-Drone-Geofence-16bit-Infinite", domain: "Autonomous-Drone-CBF", k: 1, baseDrat: 1, stepDrat: 486, solve: 21.084, ver: 29.327 }
+];
+const kindBody = document.getElementById("kind-tbody");
+KIND_DATA.forEach(r => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td class="left mono">${r.name}</td>
+    <td class="left">${r.domain}</td>
+    <td class="mono">k = ${r.k}</td>
+    <td class="mono">${r.baseDrat} steps</td>
+    <td class="mono">${r.stepDrat} steps</td>
+    <td class="mono">${r.solve.toFixed(3)}</td>
+    <td class="mono">${r.ver.toFixed(3)}</td>
+    <td><span class="badge ok">t &rarr; &infin; DRAT OK</span></td>
+  `;
+  kindBody.appendChild(tr);
+});
+
 // Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.getAttribute("data-tab");
-    ["lra", "drone", "pardrat", "v3", "v2"].forEach(id => {
+    ["nra", "kind", "lra", "drone", "pardrat", "v3", "v2"].forEach(id => {
       document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
     });
   });
