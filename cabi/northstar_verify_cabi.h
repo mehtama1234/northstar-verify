@@ -15,10 +15,10 @@ extern "C" {
 #define NS_STATUS_SAT     1
 #define NS_STATUS_UNKNOWN (-1)
 
-// Returns the library version string ("6.0.0").
+// Returns the library version string ("7.0.0").
 const char* ns_verify_version(void);
 
-// Returns the integer C ABI version (6).
+// Returns the integer C ABI version (7).
 int ns_verify_abi_version(void);
 
 // Solves and certifies a DIMACS CNF instance using CdclV4InprocSolver.
@@ -114,6 +114,69 @@ int ns_verify_lia_branch_bound(int num_vars,
                                int* out_certified,
                                uint64_t* out_bnb_leaves,
                                uint64_t* out_bnb_nodes);
+
+// [C ABI v7] Term kind constants for ns_verify_auflia:
+#define NS_AUFLIA_INT_VAR    0
+#define NS_AUFLIA_INT_CONST  1
+#define NS_AUFLIA_ARRAY_VAR  2
+#define NS_AUFLIA_UF_APP     3
+#define NS_AUFLIA_STORE      4
+#define NS_AUFLIA_SELECT     5
+
+// [C ABI v7] Solves and certifies a QF_AUFLIA (Arrays + UF + LIA) instance via
+// Nelson-Oppen theory combination & lazy McCarthy instantiation.
+// - num_int_vars: number of integer variable indices (0 .. num_int_vars - 1).
+// - num_terms: number of terms (IDs 0 .. num_terms - 1).
+// - term_kinds[i]: NS_AUFLIA_* kind constant.
+// - term_symbols[i]: NUL-terminated symbol name (for ARRAY_VAR / UF_APP; may be "").
+// - term_var_or_const[i]: int_var_idx for INT_VAR, const_val for INT_CONST, else 0.
+// - term_arg_ids / term_arg_offsets (length num_terms + 1): flattened argument term IDs.
+// - eq_lhs / eq_rhs (length num_eqs), diseq_lhs / diseq_rhs (length num_diseqs).
+// - LIA rows: sum_k (lia_coeffs[k] * val(lia_term_ids[k])) <= lia_rhs[r]
+//   with row r spanning lia_row_offsets[r] .. lia_row_offsets[r + 1] - 1.
+// - If SAT and out_term_vals != NULL, writes num_terms integer values.
+// - If UNSAT, writes proof_nodes, mccarthy_steps, and farkas_leaves (if non-NULL).
+// - out_certified (if non-NULL) is set to 1 iff verified by frozen auflia_fp_oracle.
+int ns_verify_auflia(int num_int_vars,
+                     int num_terms,
+                     const int* term_kinds,
+                     const char* const* term_symbols,
+                     const int64_t* term_var_or_const,
+                     const int* term_arg_ids,
+                     const int* term_arg_offsets,
+                     int num_eqs,
+                     const int* eq_lhs,
+                     const int* eq_rhs,
+                     int num_diseqs,
+                     const int* diseq_lhs,
+                     const int* diseq_rhs,
+                     int num_lia_rows,
+                     const int* lia_term_ids,
+                     const int64_t* lia_coeffs,
+                     const int* lia_row_offsets,
+                     const int64_t* lia_rhs,
+                     int64_t* out_term_vals,
+                     int* out_certified,
+                     uint64_t* out_proof_nodes,
+                     uint64_t* out_mccarthy_steps,
+                     uint64_t* out_farkas_leaves);
+
+// [C ABI v7] Evaluates and certifies IEEE-754 directed-rounding (FE_DOWNWARD/FE_UPWARD)
+// Interval (mode=0) or Affine (mode=1) bounds on one of the 6 safety-critical
+// numerical kernels (kernel_id: 0=PID, 1=Biquad, 2=Quaternion, 3=PolyApprox,
+// 4=RoboticArm, 5=BatterySoC), with optional OpenMP multi-box B&B refinement.
+// - Returns NS_STATUS_UNSAT (0) when certified sound by frozen auflia_fp_oracle,
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments or certification failure.
+int ns_verify_fp_kernel_range(int kernel_id,
+                              int mode,
+                              int split_depth,
+                              int num_threads,
+                              double* out_lo,
+                              double* out_hi,
+                              double* out_interval_width,
+                              int* out_certified,
+                              uint64_t* out_leaves,
+                              uint64_t* out_samples);
 
 #ifdef __cplusplus
 }

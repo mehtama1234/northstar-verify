@@ -1,4 +1,4 @@
-"""Zero-dependency Python ctypes SDK for NorthStar-Verify v6.0.0 C ABI."""
+"""Zero-dependency Python ctypes SDK for NorthStar-Verify v7.0.0 C ABI."""
 
 from __future__ import annotations
 
@@ -10,6 +10,13 @@ from typing import Dict, List, Optional, Sequence, Tuple
 NS_STATUS_UNSAT = 0
 NS_STATUS_SAT = 1
 NS_STATUS_UNKNOWN = -1
+
+NS_AUFLIA_INT_VAR = 0
+NS_AUFLIA_INT_CONST = 1
+NS_AUFLIA_ARRAY_VAR = 2
+NS_AUFLIA_UF_APP = 3
+NS_AUFLIA_STORE = 4
+NS_AUFLIA_SELECT = 5
 
 
 def _default_lib_path() -> Path:
@@ -109,6 +116,47 @@ class NorthStarVerify:
             ctypes.POINTER(ctypes.c_uint64),
         ]
         lib.ns_verify_lia_branch_bound.restype = ctypes.c_int
+
+        lib.ns_verify_auflia.argtypes = [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_char_p),
+            ctypes.POINTER(ctypes.c_int64),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int64),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int64),
+            ctypes.POINTER(ctypes.c_int64),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_auflia.restype = ctypes.c_int
+
+        lib.ns_verify_fp_kernel_range.argtypes = [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_fp_kernel_range.restype = ctypes.c_int
 
     def version(self) -> str:
         raw = self._lib.ns_verify_version()
@@ -313,8 +361,140 @@ class NorthStarVerify:
             "bnb_nodes": int(bnb_nodes.value),
         }
 
+    def verify_auflia(
+        self,
+        num_int_vars: int,
+        terms: Sequence[Tuple[int, str, int, Sequence[int]]],
+        equalities: Sequence[Tuple[int, int]] = (),
+        disequalities: Sequence[Tuple[int, int]] = (),
+        lia_constraints: Sequence[Tuple[Sequence[int], Sequence[int], int]] = (),
+    ) -> Dict[str, object]:
+        num_terms = len(terms)
+        kinds_arr = (ctypes.c_int * max(1, num_terms))(*(int(t[0]) for t in terms))
+        sym_bytes = [t[1].encode("utf-8") for t in terms]
+        sym_arr = (ctypes.c_char_p * max(1, num_terms))(*sym_bytes)
+        voc_arr = (ctypes.c_int64 * max(1, num_terms))(*(int(t[2]) for t in terms))
+
+        flat_args: List[int] = []
+        arg_offs: List[int] = [0]
+        for _, _, _, args in terms:
+            flat_args.extend(int(a) for a in args)
+            arg_offs.append(len(flat_args))
+        args_arr = (ctypes.c_int * max(1, len(flat_args)))(*flat_args) if flat_args else None
+        arg_offs_arr = (ctypes.c_int * len(arg_offs))(*arg_offs)
+
+        num_eqs = len(equalities)
+        eq_lhs = (ctypes.c_int * max(1, num_eqs))(*(int(a) for a, _ in equalities)) if num_eqs > 0 else None
+        eq_rhs = (ctypes.c_int * max(1, num_eqs))(*(int(b) for _, b in equalities)) if num_eqs > 0 else None
+
+        num_diseqs = len(disequalities)
+        dq_lhs = (ctypes.c_int * max(1, num_diseqs))(*(int(a) for a, _ in disequalities)) if num_diseqs > 0 else None
+        dq_rhs = (ctypes.c_int * max(1, num_diseqs))(*(int(b) for _, b in disequalities)) if num_diseqs > 0 else None
+
+        num_lia = len(lia_constraints)
+        flat_tids: List[int] = []
+        flat_coeffs: List[int] = []
+        lia_offs: List[int] = [0]
+        lia_rhs_list: List[int] = []
+        for tids, coeffs, rhs in lia_constraints:
+            flat_tids.extend(int(x) for x in tids)
+            flat_coeffs.extend(int(c) for c in coeffs)
+            lia_offs.append(len(flat_tids))
+            lia_rhs_list.append(int(rhs))
+        lia_tids_arr = (ctypes.c_int * max(1, len(flat_tids)))(*flat_tids) if flat_tids else None
+        lia_coeffs_arr = (ctypes.c_int64 * max(1, len(flat_coeffs)))(*flat_coeffs) if flat_coeffs else None
+        lia_offs_arr = (ctypes.c_int * len(lia_offs))(*lia_offs) if num_lia > 0 else None
+        lia_rhs_arr = (ctypes.c_int64 * max(1, num_lia))(*lia_rhs_list) if num_lia > 0 else None
+
+        out_vals = (ctypes.c_int64 * max(1, num_terms))()
+        certified = ctypes.c_int(0)
+        proof_nodes = ctypes.c_uint64(0)
+        mccarthy_steps = ctypes.c_uint64(0)
+        farkas_leaves = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_auflia(
+            int(num_int_vars),
+            num_terms,
+            kinds_arr,
+            sym_arr,
+            voc_arr,
+            args_arr,
+            arg_offs_arr,
+            num_eqs,
+            eq_lhs,
+            eq_rhs,
+            num_diseqs,
+            dq_lhs,
+            dq_rhs,
+            num_lia,
+            lia_tids_arr,
+            lia_coeffs_arr,
+            lia_offs_arr,
+            lia_rhs_arr,
+            out_vals,
+            ctypes.byref(certified),
+            ctypes.byref(proof_nodes),
+            ctypes.byref(mccarthy_steps),
+            ctypes.byref(farkas_leaves),
+        )
+        status = {NS_STATUS_SAT: "SAT", NS_STATUS_UNSAT: "UNSAT"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "term_vals": [int(out_vals[i]) for i in range(num_terms)] if status == "SAT" else None,
+            "proof_nodes": int(proof_nodes.value),
+            "mccarthy_steps": int(mccarthy_steps.value),
+            "farkas_leaves": int(farkas_leaves.value),
+        }
+
+    def verify_fp_kernel_range(
+        self,
+        kernel_id: int,
+        mode: int = 1,
+        split_depth: int = 0,
+        num_threads: int = 1,
+    ) -> Dict[str, object]:
+        lo = ctypes.c_double(0.0)
+        hi = ctypes.c_double(0.0)
+        iv_w = ctypes.c_double(0.0)
+        certified = ctypes.c_int(0)
+        leaves = ctypes.c_uint64(0)
+        samples = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_fp_kernel_range(
+            int(kernel_id),
+            int(mode),
+            int(split_depth),
+            int(num_threads),
+            ctypes.byref(lo),
+            ctypes.byref(hi),
+            ctypes.byref(iv_w),
+            ctypes.byref(certified),
+            ctypes.byref(leaves),
+            ctypes.byref(samples),
+        )
+        width = float(hi.value - lo.value)
+        tightening = float(iv_w.value / width) if width > 0.0 else 1.0
+        return {
+            "ok": rc == NS_STATUS_UNSAT,
+            "certified": bool(certified.value),
+            "lo": float(lo.value),
+            "hi": float(hi.value),
+            "width": width,
+            "interval_width": float(iv_w.value),
+            "tightening_ratio": tightening,
+            "leaves": int(leaves.value),
+            "samples_checked": int(samples.value),
+        }
+
 
 __all__ = [
+    "NS_AUFLIA_ARRAY_VAR",
+    "NS_AUFLIA_INT_CONST",
+    "NS_AUFLIA_INT_VAR",
+    "NS_AUFLIA_SELECT",
+    "NS_AUFLIA_STORE",
+    "NS_AUFLIA_UF_APP",
     "NS_STATUS_SAT",
     "NS_STATUS_UNKNOWN",
     "NS_STATUS_UNSAT",

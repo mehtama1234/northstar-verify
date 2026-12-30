@@ -12,27 +12,27 @@
   "aggregate": {
     "v0_dpll": {
       "solved": 9,
-      "total_ms": 9271.997,
-      "total_conflicts": 609869,
+      "total_ms": 9409.375,
+      "total_conflicts": 604749,
       "speedup_vs_v0": 1.000
     },
     "v1_cdcl_wl": {
       "solved": 14,
-      "total_ms": 4757.675,
+      "total_ms": 4845.174,
       "total_conflicts": 82983,
-      "speedup_vs_v0": 1.949
+      "speedup_vs_v0": 1.942
     },
     "v2_vsids_luby": {
       "solved": 14,
-      "total_ms": 750.032,
+      "total_ms": 828.819,
       "total_conflicts": 27822,
-      "speedup_vs_v0": 12.362
+      "speedup_vs_v0": 11.353
     },
     "v3_portfolio_omp": {
       "solved": 14,
-      "total_ms": 143.695,
-      "total_conflicts": 3916,
-      "speedup_vs_v0": 64.526
+      "total_ms": 75.598,
+      "total_conflicts": 4238,
+      "speedup_vs_v0": 124.465
     }
   },
   "benchmarks": [
@@ -43,10 +43,10 @@
       "num_clauses": 133,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 9.877, "verify_ms": 22.739, "conflicts": 3246, "decisions": 6490, "propagations": 29322, "restarts": 0, "rup_steps": 6491, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 3.605, "verify_ms": 4.509, "conflicts": 595, "decisions": 595, "propagations": 7731, "restarts": 0, "rup_steps": 595, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 6.763, "verify_ms": 7.969, "conflicts": 844, "decisions": 1040, "propagations": 12699, "restarts": 6, "rup_steps": 844, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 7.163, "verify_ms": 0.955, "conflicts": 189, "decisions": 388, "propagations": 2656, "restarts": 0, "rup_steps": 189, "winning_worker": 3, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 14.347, "verify_ms": 38.643, "conflicts": 3246, "decisions": 6490, "propagations": 29322, "restarts": 0, "rup_steps": 6491, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 4.804, "verify_ms": 10.064, "conflicts": 595, "decisions": 595, "propagations": 7731, "restarts": 0, "rup_steps": 595, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 12.022, "verify_ms": 13.437, "conflicts": 844, "decisions": 1040, "propagations": 12699, "restarts": 6, "rup_steps": 844, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 4.943, "verify_ms": 1.600, "conflicts": 189, "decisions": 388, "propagations": 2656, "restarts": 0, "rup_steps": 189, "winning_worker": 3, "verified": true}
       }
     },
     {
@@ -56,10 +56,10 @@
       "num_clauses": 204,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 141.880, "verify_ms": 1303.213, "conflicts": 32781, "decisions": 65560, "propagations": 318495, "restarts": 0, "rup_steps": 65561, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 41.107, "verify_ms": 43.692, "conflicts": 2370, "decisions": 2371, "propagations": 36799, "restarts": 0, "rup_steps": 2370, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 76.213, "verify_ms": 149.117, "conflicts": 4382, "decisions": 5232, "propagations": 66631, "restarts": 21, "rup_steps": 4382, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 11.643, "verify_ms": 5.461, "conflicts": 551, "decisions": 1180, "propagations": 9277, "restarts": 0, "rup_steps": 551, "winning_worker": 3, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 237.673, "verify_ms": 1486.814, "conflicts": 32781, "decisions": 65560, "propagations": 318495, "restarts": 0, "rup_steps": 65561, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 32.586, "verify_ms": 44.941, "conflicts": 2370, "decisions": 2371, "propagations": 36799, "restarts": 0, "rup_steps": 2370, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 90.665, "verify_ms": 155.977, "conflicts": 4382, "decisions": 5232, "propagations": 66631, "restarts": 21, "rup_steps": 4382, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 7.639, "verify_ms": 5.271, "conflicts": 551, "decisions": 1180, "propagations": 9277, "restarts": 0, "rup_steps": 551, "winning_worker": 3, "verified": true}
       }
     },
     {
@@ -69,10 +69,10 @@
       "num_clauses": 297,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1501.345, "verify_ms": 0.000, "conflicts": 253184, "decisions": 506374, "propagations": 2706264, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 330.156, "verify_ms": 403.255, "conflicts": 8928, "decisions": 8936, "propagations": 163564, "restarts": 0, "rup_steps": 8928, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 648.351, "verify_ms": 3335.284, "conflicts": 20638, "decisions": 24747, "propagations": 304546, "restarts": 72, "rup_steps": 20638, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 59.556, "verify_ms": 32.760, "conflicts": 1656, "decisions": 3413, "propagations": 32326, "restarts": 0, "rup_steps": 1656, "winning_worker": 3, "verified": true}
+        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1500.524, "verify_ms": 0.000, "conflicts": 250880, "decisions": 501766, "propagations": 2684357, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 275.589, "verify_ms": 451.650, "conflicts": 8928, "decisions": 8936, "propagations": 163564, "restarts": 0, "rup_steps": 8928, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 708.612, "verify_ms": 3410.765, "conflicts": 20638, "decisions": 24747, "propagations": 304546, "restarts": 72, "rup_steps": 20638, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 30.596, "verify_ms": 36.636, "conflicts": 1656, "decisions": 3413, "propagations": 32326, "restarts": 0, "rup_steps": 1656, "winning_worker": 3, "verified": true}
       }
     },
     {
@@ -82,10 +82,10 @@
       "num_clauses": 2608,
       "status": "SAT",
       "solvers": {
-        "v0_dpll": {"status": "SAT", "solve_ms": 2.967, "verify_ms": 0.013, "conflicts": 54, "decisions": 113, "propagations": 1078, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 0.510, "verify_ms": 0.016, "conflicts": 40, "decisions": 45, "propagations": 946, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.733, "verify_ms": 0.016, "conflicts": 56, "decisions": 111, "propagations": 1171, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 6.674, "verify_ms": 0.016, "conflicts": 2, "decisions": 18, "propagations": 154, "restarts": 0, "rup_steps": 0, "winning_worker": 2, "verified": true}
+        "v0_dpll": {"status": "SAT", "solve_ms": 3.448, "verify_ms": 0.014, "conflicts": 54, "decisions": 113, "propagations": 1078, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 0.780, "verify_ms": 0.067, "conflicts": 40, "decisions": 45, "propagations": 946, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.910, "verify_ms": 0.017, "conflicts": 56, "decisions": 111, "propagations": 1171, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 1.844, "verify_ms": 0.016, "conflicts": 45, "decisions": 110, "propagations": 924, "restarts": 1, "rup_steps": 0, "winning_worker": 1, "verified": true}
       }
     },
     {
@@ -95,10 +95,10 @@
       "num_clauses": 6336,
       "status": "SAT",
       "solvers": {
-        "v0_dpll": {"status": "SAT", "solve_ms": 216.210, "verify_ms": 0.031, "conflicts": 1833, "decisions": 3675, "propagations": 39655, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 25.990, "verify_ms": 0.046, "conflicts": 1280, "decisions": 1292, "propagations": 30936, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 1.944, "verify_ms": 0.044, "conflicts": 115, "decisions": 349, "propagations": 2986, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 7.299, "verify_ms": 0.047, "conflicts": 48, "decisions": 138, "propagations": 1420, "restarts": 1, "rup_steps": 0, "winning_worker": 1, "verified": true}
+        "v0_dpll": {"status": "SAT", "solve_ms": 240.134, "verify_ms": 0.030, "conflicts": 1833, "decisions": 3675, "propagations": 39655, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 26.007, "verify_ms": 0.049, "conflicts": 1280, "decisions": 1292, "propagations": 30936, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 2.114, "verify_ms": 0.036, "conflicts": 115, "decisions": 349, "propagations": 2986, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 4.054, "verify_ms": 0.032, "conflicts": 10, "decisions": 45, "propagations": 374, "restarts": 0, "rup_steps": 0, "winning_worker": 2, "verified": true}
       }
     },
     {
@@ -108,10 +108,10 @@
       "num_clauses": 12560,
       "status": "SAT",
       "solvers": {
-        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1513.067, "verify_ms": 0.000, "conflicts": 6912, "decisions": 13833, "propagations": 164723, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 3018.935, "verify_ms": 0.087, "conflicts": 16661, "decisions": 16744, "propagations": 471521, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 2.748, "verify_ms": 0.062, "conflicts": 102, "decisions": 369, "propagations": 3381, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 6.461, "verify_ms": 0.061, "conflicts": 17, "decisions": 75, "propagations": 645, "restarts": 0, "rup_steps": 0, "winning_worker": 2, "verified": true}
+        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1541.269, "verify_ms": 0.000, "conflicts": 6656, "decisions": 13321, "propagations": 158681, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 3121.352, "verify_ms": 0.192, "conflicts": 16661, "decisions": 16744, "propagations": 471521, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 2.696, "verify_ms": 0.067, "conflicts": 102, "decisions": 369, "propagations": 3381, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 7.379, "verify_ms": 0.080, "conflicts": 102, "decisions": 369, "propagations": 3381, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -122,9 +122,9 @@
       "status": "SAT",
       "solvers": {
         "v0_dpll": {"status": "SAT", "solve_ms": 0.094, "verify_ms": 0.007, "conflicts": 0, "decisions": 2, "propagations": 133, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 0.183, "verify_ms": 0.006, "conflicts": 0, "decisions": 2, "propagations": 133, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.222, "verify_ms": 0.007, "conflicts": 0, "decisions": 3, "propagations": 132, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 4.775, "verify_ms": 0.006, "conflicts": 0, "decisions": 3, "propagations": 132, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true}
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 0.234, "verify_ms": 0.006, "conflicts": 0, "decisions": 2, "propagations": 133, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.226, "verify_ms": 0.006, "conflicts": 0, "decisions": 3, "propagations": 132, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 1.188, "verify_ms": 0.007, "conflicts": 0, "decisions": 3, "propagations": 132, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -134,10 +134,10 @@
       "num_clauses": 104,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 0.163, "verify_ms": 0.097, "conflicts": 24, "decisions": 46, "propagations": 376, "restarts": 0, "rup_steps": 47, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 0.081, "verify_ms": 0.081, "conflicts": 24, "decisions": 23, "propagations": 372, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 0.112, "verify_ms": 0.086, "conflicts": 24, "decisions": 25, "propagations": 435, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 7.186, "verify_ms": 0.111, "conflicts": 24, "decisions": 23, "propagations": 373, "restarts": 0, "rup_steps": 24, "winning_worker": 3, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 0.167, "verify_ms": 0.093, "conflicts": 24, "decisions": 46, "propagations": 376, "restarts": 0, "rup_steps": 47, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 0.113, "verify_ms": 0.084, "conflicts": 24, "decisions": 23, "propagations": 372, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 0.123, "verify_ms": 0.110, "conflicts": 24, "decisions": 25, "propagations": 435, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 0.907, "verify_ms": 0.092, "conflicts": 24, "decisions": 25, "propagations": 435, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -147,10 +147,10 @@
       "num_clauses": 305,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 0.388, "verify_ms": 0.156, "conflicts": 24, "decisions": 46, "propagations": 808, "restarts": 0, "rup_steps": 47, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 0.129, "verify_ms": 0.143, "conflicts": 24, "decisions": 23, "propagations": 771, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 0.211, "verify_ms": 0.164, "conflicts": 28, "decisions": 32, "propagations": 990, "restarts": 0, "rup_steps": 28, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 6.772, "verify_ms": 0.159, "conflicts": 24, "decisions": 23, "propagations": 788, "restarts": 0, "rup_steps": 24, "winning_worker": 3, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 0.384, "verify_ms": 0.150, "conflicts": 24, "decisions": 46, "propagations": 808, "restarts": 0, "rup_steps": 47, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 0.165, "verify_ms": 0.184, "conflicts": 24, "decisions": 23, "propagations": 771, "restarts": 0, "rup_steps": 24, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 0.187, "verify_ms": 0.158, "conflicts": 28, "decisions": 32, "propagations": 990, "restarts": 0, "rup_steps": 28, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 0.845, "verify_ms": 0.168, "conflicts": 28, "decisions": 32, "propagations": 990, "restarts": 0, "rup_steps": 28, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -160,10 +160,10 @@
       "num_clauses": 377,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 1232.623, "verify_ms": 36018.965, "conflicts": 131072, "decisions": 262142, "propagations": 2521978, "restarts": 0, "rup_steps": 262143, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 19.687, "verify_ms": 15.103, "conflicts": 1796, "decisions": 2676, "propagations": 79867, "restarts": 0, "rup_steps": 1796, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 1.899, "verify_ms": 1.272, "conflicts": 340, "decisions": 660, "propagations": 7040, "restarts": 2, "rup_steps": 340, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 4.571, "verify_ms": 1.300, "conflicts": 334, "decisions": 632, "propagations": 7422, "restarts": 6, "rup_steps": 334, "winning_worker": 1, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 1228.195, "verify_ms": 36483.934, "conflicts": 131072, "decisions": 262142, "propagations": 2521978, "restarts": 0, "rup_steps": 262143, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 17.053, "verify_ms": 15.472, "conflicts": 1796, "decisions": 2676, "propagations": 79867, "restarts": 0, "rup_steps": 1796, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 1.849, "verify_ms": 1.291, "conflicts": 340, "decisions": 660, "propagations": 7040, "restarts": 2, "rup_steps": 340, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 2.659, "verify_ms": 1.255, "conflicts": 340, "decisions": 660, "propagations": 7040, "restarts": 2, "rup_steps": 340, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -173,10 +173,10 @@
       "num_clauses": 563,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1502.714, "verify_ms": 0.000, "conflicts": 118272, "decisions": 236554, "propagations": 2361295, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 857.191, "verify_ms": 848.195, "conflicts": 28969, "decisions": 51615, "propagations": 1583618, "restarts": 0, "rup_steps": 28969, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 5.788, "verify_ms": 3.720, "conflicts": 643, "decisions": 1455, "propagations": 16069, "restarts": 5, "rup_steps": 643, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 6.785, "verify_ms": 2.225, "conflicts": 421, "decisions": 1078, "propagations": 10611, "restarts": 8, "rup_steps": 421, "winning_worker": 1, "verified": true}
+        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1501.452, "verify_ms": 0.000, "conflicts": 116480, "decisions": 232971, "propagations": 2340057, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 876.763, "verify_ms": 872.955, "conflicts": 28969, "decisions": 51615, "propagations": 1583618, "restarts": 0, "rup_steps": 28969, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 4.148, "verify_ms": 2.711, "conflicts": 643, "decisions": 1455, "propagations": 16069, "restarts": 5, "rup_steps": 643, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 4.760, "verify_ms": 2.671, "conflicts": 643, "decisions": 1455, "propagations": 16069, "restarts": 5, "rup_steps": 643, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -186,10 +186,10 @@
       "num_clauses": 341,
       "status": "UNSAT",
       "solvers": {
-        "v0_dpll": {"status": "UNSAT", "solve_ms": 135.727, "verify_ms": 59.286, "conflicts": 4355, "decisions": 8708, "propagations": 88561, "restarts": 0, "rup_steps": 8709, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 2.758, "verify_ms": 2.760, "conflicts": 510, "decisions": 650, "propagations": 12342, "restarts": 0, "rup_steps": 510, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 1.034, "verify_ms": 0.819, "conflicts": 175, "decisions": 215, "propagations": 4366, "restarts": 1, "rup_steps": 175, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 5.870, "verify_ms": 0.795, "conflicts": 175, "decisions": 215, "propagations": 4366, "restarts": 1, "rup_steps": 175, "winning_worker": 0, "verified": true}
+        "v0_dpll": {"status": "UNSAT", "solve_ms": 127.228, "verify_ms": 92.229, "conflicts": 4355, "decisions": 8708, "propagations": 88561, "restarts": 0, "rup_steps": 8709, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "UNSAT", "solve_ms": 3.039, "verify_ms": 2.941, "conflicts": 510, "decisions": 650, "propagations": 12342, "restarts": 0, "rup_steps": 510, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "UNSAT", "solve_ms": 1.185, "verify_ms": 0.887, "conflicts": 175, "decisions": 215, "propagations": 4366, "restarts": 1, "rup_steps": 175, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "UNSAT", "solve_ms": 1.839, "verify_ms": 0.842, "conflicts": 175, "decisions": 215, "propagations": 4366, "restarts": 1, "rup_steps": 175, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -199,10 +199,10 @@
       "num_clauses": 511,
       "status": "SAT",
       "solvers": {
-        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1501.664, "verify_ms": 0.000, "conflicts": 35584, "decisions": 71179, "propagations": 829340, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 23.902, "verify_ms": 0.018, "conflicts": 2754, "decisions": 3489, "propagations": 89615, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.955, "verify_ms": 0.018, "conflicts": 116, "decisions": 182, "propagations": 3607, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 3.877, "verify_ms": 0.018, "conflicts": 116, "decisions": 182, "propagations": 3607, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true}
+        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1507.521, "verify_ms": 0.000, "conflicts": 35072, "decisions": 70160, "propagations": 818380, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 25.026, "verify_ms": 0.020, "conflicts": 2754, "decisions": 3489, "propagations": 89615, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 0.877, "verify_ms": 0.046, "conflicts": 116, "decisions": 182, "propagations": 3607, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 1.893, "verify_ms": 0.019, "conflicts": 116, "decisions": 182, "propagations": 3607, "restarts": 1, "rup_steps": 0, "winning_worker": 0, "verified": true}
       }
     },
     {
@@ -212,10 +212,10 @@
       "num_clauses": 639,
       "status": "SAT",
       "solvers": {
-        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1513.280, "verify_ms": 0.000, "conflicts": 22528, "decisions": 45073, "propagations": 731384, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 433.440, "verify_ms": 0.024, "conflicts": 19032, "decisions": 23337, "propagations": 768382, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v2_vsids_luby": {"status": "SAT", "solve_ms": 3.058, "verify_ms": 0.022, "conflicts": 359, "decisions": 507, "propagations": 14392, "restarts": 2, "rup_steps": 0, "winning_worker": 0, "verified": true},
-        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 5.064, "verify_ms": 0.022, "conflicts": 359, "decisions": 507, "propagations": 14392, "restarts": 2, "rup_steps": 0, "winning_worker": 0, "verified": true}
+        "v0_dpll": {"status": "TIMEOUT", "solve_ms": 1506.941, "verify_ms": 0.000, "conflicts": 22272, "decisions": 44558, "propagations": 723089, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v1_cdcl_wl": {"status": "SAT", "solve_ms": 461.664, "verify_ms": 0.023, "conflicts": 19032, "decisions": 23337, "propagations": 768382, "restarts": 0, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v2_vsids_luby": {"status": "SAT", "solve_ms": 3.207, "verify_ms": 0.023, "conflicts": 359, "decisions": 507, "propagations": 14392, "restarts": 2, "rup_steps": 0, "winning_worker": 0, "verified": true},
+        "v3_portfolio_omp": {"status": "SAT", "solve_ms": 5.054, "verify_ms": 0.029, "conflicts": 359, "decisions": 507, "propagations": 14392, "restarts": 2, "rup_steps": 0, "winning_worker": 0, "verified": true}
       }
     }
   ]

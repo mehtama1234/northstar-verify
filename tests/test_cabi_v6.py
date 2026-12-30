@@ -13,12 +13,13 @@ from northstar_verify import NorthStarVerify
 def main() -> int:
     ns = NorthStarVerify()
 
-    # 1. Version & ABI v6 checks
+    # 1. Version & ABI checks (backwards-compatible with ABI >= 6)
     ver = ns.version()
     abi = ns.abi_version()
-    assert ver == "6.0.0", f"Expected version 6.0.0, got {ver!r}"
-    assert abi == 6, f"Expected ABI version 6, got {abi}"
-    print(f"  [PASS] C ABI v6 version={ver}, abi={abi}")
+    major = int(ver.split(".")[0]) if ver else 0
+    assert major >= 6, f"Expected version >= 6.0.0, got {ver!r}"
+    assert abi >= 6, f"Expected ABI version >= 6, got {abi}"
+    print(f"  [PASS] C ABI v6+ version={ver}, abi={abi}")
 
     # 2. QF_EUF UNSAT (nested congruence closure: f(f(f(a))) == a, f^5(a) == a, f(a) != a)
     euf_unsat = ns.verify_euf_equiv(

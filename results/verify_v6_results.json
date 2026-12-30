@@ -28,8 +28,8 @@
       "num_disequalities": 1,
       "proof_steps": 6,
       "num_classes": 0,
-      "solve_ms": 0.020404,
-      "verify_ms": 0.001337
+      "solve_ms": 0.025244,
+      "verify_ms": 0.001181
     },
     {
       "name": "EUF-Compiler-CSE-GVN-UNSAT",
@@ -41,8 +41,8 @@
       "num_disequalities": 1,
       "proof_steps": 18,
       "num_classes": 0,
-      "solve_ms": 0.022503,
-      "verify_ms": 0.000870
+      "solve_ms": 0.023530,
+      "verify_ms": 0.001028
     },
     {
       "name": "EUF-Diamond-Congruence-Chain-UNSAT",
@@ -54,8 +54,8 @@
       "num_disequalities": 1,
       "proof_steps": 8,
       "num_classes": 0,
-      "solve_ms": 0.009078,
-      "verify_ms": 0.000384
+      "solve_ms": 0.009171,
+      "verify_ms": 0.000508
     },
     {
       "name": "EUF-Cache-Coherence-Tag-Alias-UNSAT",
@@ -67,8 +67,8 @@
       "num_disequalities": 1,
       "proof_steps": 11,
       "num_classes": 0,
-      "solve_ms": 0.014344,
-      "verify_ms": 0.000616
+      "solve_ms": 0.013246,
+      "verify_ms": 0.000444
     },
     {
       "name": "EUF-Distinct-Branch-Paths-SAT",
@@ -80,8 +80,8 @@
       "num_disequalities": 2,
       "proof_steps": 0,
       "num_classes": 7,
-      "solve_ms": 0.004014,
-      "verify_ms": 0.004026
+      "solve_ms": 0.004266,
+      "verify_ms": 0.003838
     },
     {
       "name": "EUF-Non-Commutative-ALU-SAT",
@@ -93,8 +93,8 @@
       "num_disequalities": 3,
       "proof_steps": 0,
       "num_classes": 6,
-      "solve_ms": 0.002564,
-      "verify_ms": 0.003307
+      "solve_ms": 0.002641,
+      "verify_ms": 0.003316
     }
   ],
   "certified_lia": [
@@ -115,8 +115,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": 0.000000,
-      "solve_ms": 0.030166,
-      "verify_ms": 0.000325
+      "solve_ms": 0.029977,
+      "verify_ms": 0.000232
     },
     {
       "name": "LIA-Job-Scheduling-Slots-SAT",
@@ -135,8 +135,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": 0.000000,
-      "solve_ms": 0.008227,
-      "verify_ms": 0.000245
+      "solve_ms": 0.007883,
+      "verify_ms": 0.000264
     },
     {
       "name": "LIA-Resource-Allocation-Opt-SAT",
@@ -155,8 +155,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": 0.000000,
-      "solve_ms": 0.004210,
-      "verify_ms": 0.000289
+      "solve_ms": 0.004100,
+      "verify_ms": 0.000321
     },
     {
       "name": "LIA-2D-Fractional-Diamond-UNSAT",
@@ -175,8 +175,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": -0.500000,
-      "solve_ms": 0.013868,
-      "verify_ms": 0.002199
+      "solve_ms": 0.013694,
+      "verify_ms": 0.002439
     },
     {
       "name": "LIA-Parity-Diophantine-2x2y-UNSAT",
@@ -195,8 +195,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": -0.450000,
-      "solve_ms": 0.022360,
-      "verify_ms": 0.002316
+      "solve_ms": 0.022329,
+      "verify_ms": 0.002393
     },
     {
       "name": "LIA-3D-Cross-Polytope-Hole-UNSAT",
@@ -215,8 +215,8 @@
       "max_primal_violation": 0.000000,
       "worst_yTA_inf": 0.000000,
       "max_yTb": -0.400000,
-      "solve_ms": 0.081922,
-      "verify_ms": 0.005045
+      "solve_ms": 0.049478,
+      "verify_ms": 0.004461
     }
   ]
 }

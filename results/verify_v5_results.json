@@ -28,8 +28,8 @@
       "witness": [],
       "witness_inf": 0.000000,
       "witness_sup": 0.000000,
-      "solve_ms": 0.041821,
-      "verify_ms": 0.010444
+      "solve_ms": 0.074377,
+      "verify_ms": 0.010892
     },
     {
       "name": "NRA-Quadrotor-Attitude-Barrier-Safe",
@@ -42,8 +42,8 @@
       "witness": [],
       "witness_inf": 0.000000,
       "witness_sup": 0.000000,
-      "solve_ms": 0.095331,
-      "verify_ms": 0.021031
+      "solve_ms": 0.107368,
+      "verify_ms": 0.020831
     },
     {
       "name": "NRA-Collision-Avoidance-Ring-Safe",
@@ -56,8 +56,8 @@
       "witness": [],
       "witness_inf": 0.000000,
       "witness_sup": 0.000000,
-      "solve_ms": 0.003789,
-      "verify_ms": 0.000531
+      "solve_ms": 0.003831,
+      "verify_ms": 0.000535
     },
     {
       "name": "NRA-Rosenbrock-LowerBound-Safe",
@@ -70,8 +70,8 @@
       "witness": [],
       "witness_inf": 0.000000,
       "witness_sup": 0.000000,
-      "solve_ms": 21.152719,
-      "verify_ms": 5.400785
+      "solve_ms": 20.607352,
+      "verify_ms": 4.880967
     },
     {
       "name": "NRA-Pendulum-Unsafe-ROA-CE",
@@ -84,8 +84,8 @@
       "witness": [2.675000, 0.000000],
       "witness_inf": 0.689102,
       "witness_sup": 0.689102,
-      "solve_ms": 0.009219,
-      "verify_ms": 0.001505
+      "solve_ms": 0.006680,
+      "verify_ms": 0.000938
     },
     {
       "name": "NRA-Collision-Ring-Breach-CE",
@@ -98,8 +98,8 @@
       "witness": [0.500000, 0.500000],
       "witness_inf": 3.500000,
       "witness_sup": 3.500000,
-      "solve_ms": 0.002189,
-      "verify_ms": 0.000554
+      "solve_ms": 0.001596,
+      "verify_ms": 0.000387
     }
   ],
   "certified_kinduction": [
@@ -116,8 +116,8 @@
       "step_vars": 114,
       "step_clauses": 293,
       "step_drat_steps": 8,
-      "solve_ms": 0.173045,
-      "verify_ms": 0.378549
+      "solve_ms": 0.143793,
+      "verify_ms": 0.337313
     },
     {
       "name": "KInd-Traffic-Mutex-Arbiter-Infinite",
@@ -132,8 +132,8 @@
       "step_vars": 57,
       "step_clauses": 150,
       "step_drat_steps": 6,
-      "solve_ms": 0.069861,
-      "verify_ms": 0.185132
+      "solve_ms": 0.069136,
+      "verify_ms": 0.116202
     },
     {
       "name": "KInd-Drone-Geofence-16bit-Infinite",
@@ -148,8 +148,8 @@
       "step_vars": 2042,
       "step_clauses": 8129,
       "step_drat_steps": 486,
-      "solve_ms": 16.821417,
-      "verify_ms": 27.115314
+      "solve_ms": 18.015729,
+      "verify_ms": 25.554686
     }
   ]
 }

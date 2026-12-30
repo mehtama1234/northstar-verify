@@ -1,5 +1,6 @@
 #include "northstar_verify_cabi.h"
 
+#include "../oracle/auflia_fp_oracle.hpp"
 #include "../oracle/drat_checker.hpp"
 #include "../oracle/euf_lia_oracle.hpp"
 #include "../oracle/farkas_oracle.hpp"
@@ -10,6 +11,8 @@
 #include "../solvers/v14_kinduction_infinite.hpp"
 #include "../solvers/v15_certified_euf.hpp"
 #include "../solvers/v16_certified_lia_bnb.hpp"
+#include "../solvers/v17_qf_auflia.hpp"
+#include "../solvers/v18_fp_interval_affine.hpp"
 #include "../solvers/v4_cdcl_inproc.hpp"
 
 #include <cmath>
@@ -21,11 +24,11 @@
 extern "C" {
 
 const char* ns_verify_version(void) {
-    return "6.0.0";
+    return "7.0.0";
 }
 
 int ns_verify_abi_version(void) {
-    return 6;
+    return 7;
 }
 
 int ns_verify_sat_cnf(int num_vars,
@@ -353,6 +356,163 @@ int ns_verify_lia_branch_bound(int num_vars,
     }
 
     return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_auflia(int num_int_vars,
+                     int num_terms,
+                     const int* term_kinds,
+                     const char* const* term_symbols,
+                     const int64_t* term_var_or_const,
+                     const int* term_arg_ids,
+                     const int* term_arg_offsets,
+                     int num_eqs,
+                     const int* eq_lhs,
+                     const int* eq_rhs,
+                     int num_diseqs,
+                     const int* diseq_lhs,
+                     const int* diseq_rhs,
+                     int num_lia_rows,
+                     const int* lia_term_ids,
+                     const int64_t* lia_coeffs,
+                     const int* lia_row_offsets,
+                     const int64_t* lia_rhs,
+                     int64_t* out_term_vals,
+                     int* out_certified,
+                     uint64_t* out_proof_nodes,
+                     uint64_t* out_mccarthy_steps,
+                     uint64_t* out_farkas_leaves) {
+    if (out_certified) *out_certified = 0;
+    if (out_proof_nodes) *out_proof_nodes = 0;
+    if (out_mccarthy_steps) *out_mccarthy_steps = 0;
+    if (out_farkas_leaves) *out_farkas_leaves = 0;
+
+    if (num_int_vars < 0 || num_terms <= 0 || !term_kinds || !term_symbols ||
+        !term_var_or_const || !term_arg_offsets || num_eqs < 0 || num_diseqs < 0 ||
+        num_lia_rows < 0) {
+        return NS_STATUS_UNKNOWN;
+    }
+    if (num_eqs > 0 && (!eq_lhs || !eq_rhs)) return NS_STATUS_UNKNOWN;
+    if (num_diseqs > 0 && (!diseq_lhs || !diseq_rhs)) return NS_STATUS_UNKNOWN;
+    if (num_lia_rows > 0 && (!lia_row_offsets || !lia_rhs)) return NS_STATUS_UNKNOWN;
+
+    northstar::oracle::AufliaInstance inst;
+    inst.num_int_vars = num_int_vars;
+    inst.terms.reserve(static_cast<std::size_t>(num_terms));
+    for (int i = 0; i < num_terms; ++i) {
+        northstar::oracle::AufliaTerm t;
+        switch (term_kinds[i]) {
+            case NS_AUFLIA_INT_VAR:
+                t.kind = northstar::oracle::AufliaTermKind::INT_VAR;
+                t.int_var_idx = static_cast<int>(term_var_or_const[i]);
+                break;
+            case NS_AUFLIA_INT_CONST:
+                t.kind = northstar::oracle::AufliaTermKind::INT_CONST;
+                t.const_val = term_var_or_const[i];
+                break;
+            case NS_AUFLIA_ARRAY_VAR:
+                t.kind = northstar::oracle::AufliaTermKind::ARRAY_VAR;
+                break;
+            case NS_AUFLIA_UF_APP:
+                t.kind = northstar::oracle::AufliaTermKind::UF_APP;
+                break;
+            case NS_AUFLIA_STORE:
+                t.kind = northstar::oracle::AufliaTermKind::STORE;
+                break;
+            case NS_AUFLIA_SELECT:
+                t.kind = northstar::oracle::AufliaTermKind::SELECT;
+                break;
+            default:
+                return NS_STATUS_UNKNOWN;
+        }
+        if (term_symbols[i]) t.symbol = std::string(term_symbols[i]);
+        int beg = term_arg_offsets[i];
+        int end = term_arg_offsets[i + 1];
+        if (beg < 0 || end < beg) return NS_STATUS_UNKNOWN;
+        if (end > beg && !term_arg_ids) return NS_STATUS_UNKNOWN;
+        t.args.reserve(static_cast<std::size_t>(end - beg));
+        for (int j = beg; j < end; ++j) {
+            t.args.push_back(term_arg_ids[j]);
+        }
+        inst.terms.push_back(std::move(t));
+    }
+
+    for (int i = 0; i < num_eqs; ++i) {
+        inst.equalities.push_back({eq_lhs[i], eq_rhs[i]});
+    }
+    for (int i = 0; i < num_diseqs; ++i) {
+        inst.disequalities.push_back({diseq_lhs[i], diseq_rhs[i]});
+    }
+    for (int r = 0; r < num_lia_rows; ++r) {
+        int beg = lia_row_offsets[r];
+        int end = lia_row_offsets[r + 1];
+        if (beg < 0 || end <= beg || !lia_term_ids || !lia_coeffs) return NS_STATUS_UNKNOWN;
+        northstar::oracle::AufliaLinConstr lc;
+        lc.rhs = lia_rhs[r];
+        for (int j = beg; j < end; ++j) {
+            lc.term_ids.push_back(lia_term_ids[j]);
+            lc.coeffs.push_back(lia_coeffs[j]);
+        }
+        inst.lia_constraints.push_back(std::move(lc));
+    }
+
+    auto res = northstar::auflia::solve_and_certify_auflia("cabi_auflia", "CABI", inst);
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+
+    if (res.status == northstar::auflia::AufliaStatus::SAT) {
+        if (out_term_vals && static_cast<int>(res.sat_model.term_int_val.size()) == num_terms) {
+            for (int i = 0; i < num_terms; ++i) {
+                out_term_vals[i] = res.sat_model.term_int_val[static_cast<std::size_t>(i)];
+            }
+        }
+        return NS_STATUS_SAT;
+    }
+
+    if (res.status == northstar::auflia::AufliaStatus::UNSAT) {
+        if (out_proof_nodes) *out_proof_nodes = static_cast<uint64_t>(res.proof_nodes);
+        if (out_mccarthy_steps) *out_mccarthy_steps = static_cast<uint64_t>(res.mccarthy_steps_checked);
+        if (out_farkas_leaves) *out_farkas_leaves = static_cast<uint64_t>(res.lia_farkas_leaves_checked);
+        return NS_STATUS_UNSAT;
+    }
+
+    return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_fp_kernel_range(int kernel_id,
+                              int mode,
+                              int split_depth,
+                              int num_threads,
+                              double* out_lo,
+                              double* out_hi,
+                              double* out_interval_width,
+                              int* out_certified,
+                              uint64_t* out_leaves,
+                              uint64_t* out_samples) {
+    if (out_certified) *out_certified = 0;
+    if (out_leaves) *out_leaves = 0;
+    if (out_samples) *out_samples = 0;
+
+    auto suite = northstar::fp_range::build_fp_benchmark_suite();
+    if (kernel_id < 0 || kernel_id >= static_cast<int>(suite.size()) ||
+        (mode != 0 && mode != 1) || split_depth < 0 || split_depth > 14 || num_threads < 1) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& bench = suite[static_cast<std::size_t>(kernel_id)];
+    auto iv_ref = northstar::fp_range::analyze_and_certify_fp(
+        bench.expr, bench.root_box, northstar::oracle::FpBoundMode::INTERVAL, 0, 1);
+    auto bm = (mode == 0) ? northstar::oracle::FpBoundMode::INTERVAL
+                          : northstar::oracle::FpBoundMode::AFFINE;
+    auto res = northstar::fp_range::analyze_and_certify_fp(
+        bench.expr, bench.root_box, bm, split_depth, num_threads);
+
+    if (out_lo) *out_lo = res.lo;
+    if (out_hi) *out_hi = res.hi;
+    if (out_interval_width) *out_interval_width = iv_ref.width;
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_leaves) *out_leaves = static_cast<uint64_t>(res.leaf_count);
+    if (out_samples) *out_samples = static_cast<uint64_t>(res.samples_checked);
+
+    return (res.ok && res.certified) ? NS_STATUS_UNSAT : NS_STATUS_UNKNOWN;
 }
 
 } // extern "C"

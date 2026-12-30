@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v6.0.0 — QF_EUF, QF_LIA Branch-and-Bound, C ABI v6 &amp; QF_NRA Dashboard</title>
+<title>NorthStar-Verify v7.0.0 — QF_AUFLIA Nelson-Oppen, IEEE-754 FP64 Affine Arithmetic &amp; C ABI v7 Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v6.0.0</h1>
-      <p class="subtitle">Certified QF_EUF Congruence Closure &bull; Certified QF_LIA Integer Branch-and-Bound &bull; Unified C ABI v6 &amp; Python SDK &bull; QF_NRA Subpaving &bull; k-Induction (t &rarr; &infin;) &bull; Farkas LRA/LP</p>
+      <h1>NorthStar-Verify v7.0.0</h1>
+      <p class="subtitle">Certified QF_AUFLIA Nelson-Oppen (Arrays + UF + LIA) &bull; Certified IEEE-754 Directed-Rounding Interval &amp; Affine Arithmetic (4-Core OpenMP B&amp;B) &bull; Unified C ABI v7 &amp; Python SDK &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v6: 12/12 + 14/14 C ABI &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Hexa-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v7: 13/13 + 20/20 C ABI &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Hepta-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,24 +149,24 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v6.0.0 Certified Checks</div>
-      <div class="val" style="color:var(--ok)">12 / 12</div>
-      <div class="sub">6 QF_EUF Proof-Forest + 6 QF_LIA B&amp;B Farkas</div>
+      <div class="label">v7.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)" id="kpi-v7-checks">13 / 13</div>
+      <div class="sub">7 QF_AUFLIA Nelson-Oppen + 6 FP64 Directed-Rounding Kernels</div>
     </div>
     <div class="kpi">
-      <div class="label">QF_EUF Congruence Closure</div>
-      <div class="val" style="color:var(--accent)">6 / 6</div>
-      <div class="sub">4 UNSAT Formal Proofs (6–18 steps) + 2 SAT Models</div>
+      <div class="label">Affine Tightening (Geomean)</div>
+      <div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div>
+      <div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.72&times; speedup, 0% unsound)</div>
     </div>
     <div class="kpi">
-      <div class="label">QF_LIA Branch-and-Bound</div>
-      <div class="val" style="color:var(--ok)">6 / 6</div>
-      <div class="sub">3 SAT Integer Witnesses + 3 UNSAT Farkas Trees</div>
+      <div class="label">QF_AUFLIA Theory Combo</div>
+      <div class="val" style="color:var(--ok)">7 / 7</div>
+      <div class="sub">5 UNSAT (McCarthy + EUF + Farkas) + 2 SAT Models</div>
     </div>
     <div class="kpi">
-      <div class="label">C ABI v6 &amp; Python SDK</div>
-      <div class="val" style="color:var(--accent-2)">14 / 14</div>
-      <div class="sub">libnorthstar_verify.so (ABI v6, 8 v5 + 6 v6 E2E)</div>
+      <div class="label">C ABI v7 &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">20 / 20</div>
+      <div class="sub">libnorthstar_verify.so (ABI v7, 8 v5 + 6 v6 + 6 v7 E2E)</div>
     </div>
   </section>
 
@@ -177,10 +177,13 @@
     <div><span class="k">ORACLE v4 (farkas_oracle.hpp):        </span> 03780100a78c81c1b3fe822319c0765adf01f9cdc76b0abb74f6e5705705ebf9</div>
     <div><span class="k">ORACLE v5 (nra_kinduction_oracle.hpp):</span> 6166b049f283296f64c900c319491bbd87f350a75b82c7b91d13d07c5bc22b0d</div>
     <div><span class="k">ORACLE v6 (euf_lia_oracle.hpp):       </span> e9ef7c8d889bdd0de1a3ece00c9d3e1d2fc28dfe0775b04fe8769121beb7e1ae</div>
+    <div><span class="k">ORACLE v7 (auflia_fp_oracle.hpp):     </span> <span id="hash-oracle-v7">c860756b2b46b62d0ee0604e14208aff36b41ad938677da73f74722b64b5dd09</span></div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="euf">v6 QF_EUF Congruence Closure (6)</button>
+    <button class="tab-btn active" data-tab="auflia">v7 QF_AUFLIA Nelson-Oppen (7)</button>
+    <button class="tab-btn" data-tab="fp64">v7 FP64 Interval vs Affine (6)</button>
+    <button class="tab-btn" data-tab="euf">v6 QF_EUF Congruence Closure (6)</button>
     <button class="tab-btn" data-tab="lia">v6 QF_LIA Branch-and-Bound (6)</button>
     <button class="tab-btn" data-tab="nra">v5 QF_NRA Interval Subpaving (6)</button>
     <button class="tab-btn" data-tab="kind">v5 k-Induction Infinite &amp; C ABI (3 + SDK)</button>
@@ -191,8 +194,52 @@
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB v7a: Certified QF_AUFLIA Nelson-Oppen -->
+  <section id="tab-auflia" class="panel">
+    <h2>Certified QF_AUFLIA Nelson-Oppen Theory-Combination Solver (<code>v17_qf_auflia.hpp</code>)</h2>
+    <p class="desc">Combines McCarthy array axioms (<code>store</code>/<code>select</code>), <code>QF_EUF</code> congruence closure, and <code>QF_LIA</code> Farkas Branch-and-Bound via Nelson-Oppen trichotomy &amp; lazy McCarthy instantiation. Independently certified by frozen <code>oracle/auflia_fp_oracle.hpp</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Benchmark</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Terms</th>
+          <th>Proof Nodes</th>
+          <th>McCarthy ROW</th>
+          <th>Farkas Leaves</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="auflia-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB v7b: Certified IEEE-754 Directed-Rounding Interval & Affine Arithmetic -->
+  <section id="tab-fp64" class="panel hidden">
+    <h2>Certified IEEE-754 Directed-Rounding Interval &amp; Affine Arithmetic (<code>v18_fp_interval_affine.hpp</code>)</h2>
+    <p class="desc">Hardware outward-rounded (<code>FE_DOWNWARD</code> / <code>FE_UPWARD</code>) Interval vs Affine Arithmetic eliminating dependency wrapping, plus 4-core OpenMP multi-box B&amp;B refinement. Independently verified over directed-rounding subpavings AND 2,048+ adversarial corner/Halton samples by frozen <code>oracle/auflia_fp_oracle.hpp</code> (0% unsoundness).</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Numerical Kernel</th>
+          <th class="left">Domain</th>
+          <th>Interval Width</th>
+          <th>Affine Width</th>
+          <th>Affine Tightening</th>
+          <th>4T B&amp;B Tightening</th>
+          <th>4T OpenMP</th>
+          <th>Samples</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="fp64-tbody"></tbody>
+    </table>
+  </section>
+
   <!-- TAB v6a: Certified QF_EUF Congruence Closure -->
-  <section id="tab-euf" class="panel">
+  <section id="tab-euf" class="panel hidden">
     <h2>Certified QF_EUF Congruence Closure &amp; Proof-Forest Extraction (<code>v15_certified_euf.hpp</code>)</h2>
     <p class="desc">Independently certified by frozen <code>oracle/euf_lia_oracle.hpp</code>: UNSAT proofs check formal equality steps (<code>AXIOM</code>, <code>REFL</code>, <code>SYMM</code>, <code>TRANS</code>, <code>CONG</code>) deriving <code>lhs == rhs</code> contradicting <code>lhs != rhs</code>; SAT models verify every equality, disequality, and function-congruence axiom under the returned partition.</p>
     <table>
@@ -774,6 +821,303 @@ railSlider.addEventListener("input", e => renderRail(parseInt(e.target.value, 10
 document.getElementById("rail-prev").addEventListener("click", () => renderRail(railStep - 1));
 document.getElementById("rail-next").addEventListener("click", () => renderRail(railStep + 1));
 renderRail(7);
+
+// V7_DATA_START
+const V7_AUFLIA_DATA = [
+  {
+    "name": "AUFLIA-Swap-Invariant-UNSAT",
+    "domain": "Array Swap Invariant",
+    "status": "UNSAT",
+    "certified": true,
+    "num_terms": 9,
+    "num_lia_constraints": 3,
+    "proof_nodes": 10,
+    "eq_steps_checked": 62,
+    "mccarthy_steps_checked": 13,
+    "euf_leaves_checked": 7,
+    "lia_leaves_checked": 0,
+    "lia_farkas_leaves_checked": 0,
+    "solve_ms": 0.201577,
+    "verify_ms": 0.007885
+  },
+  {
+    "name": "AUFLIA-RingBuffer-Alias-UNSAT",
+    "domain": "Ring-Buffer Aliasing",
+    "status": "UNSAT",
+    "certified": true,
+    "num_terms": 6,
+    "num_lia_constraints": 6,
+    "proof_nodes": 4,
+    "eq_steps_checked": 3,
+    "mccarthy_steps_checked": 1,
+    "euf_leaves_checked": 0,
+    "lia_leaves_checked": 3,
+    "lia_farkas_leaves_checked": 3,
+    "solve_ms": 0.038326,
+    "verify_ms": 0.008661
+  },
+  {
+    "name": "AUFLIA-Store-Load-UF-Congruence-UNSAT",
+    "domain": "Memory + Hash Congruence",
+    "status": "UNSAT",
+    "certified": true,
+    "num_terms": 8,
+    "num_lia_constraints": 4,
+    "proof_nodes": 10,
+    "eq_steps_checked": 14,
+    "mccarthy_steps_checked": 3,
+    "euf_leaves_checked": 3,
+    "lia_leaves_checked": 4,
+    "lia_farkas_leaves_checked": 4,
+    "solve_ms": 0.056035,
+    "verify_ms": 0.01047
+  },
+  {
+    "name": "AUFLIA-Buffer-Bounds-NonInterference-UNSAT",
+    "domain": "Buffer Bounds Non-Interference",
+    "status": "UNSAT",
+    "certified": true,
+    "num_terms": 7,
+    "num_lia_constraints": 4,
+    "proof_nodes": 4,
+    "eq_steps_checked": 10,
+    "mccarthy_steps_checked": 3,
+    "euf_leaves_checked": 0,
+    "lia_leaves_checked": 3,
+    "lia_farkas_leaves_checked": 3,
+    "solve_ms": 0.039263,
+    "verify_ms": 0.009052
+  },
+  {
+    "name": "AUFLIA-StateMachine-Parity-UNSAT",
+    "domain": "Array State Machine Parity",
+    "status": "UNSAT",
+    "certified": true,
+    "num_terms": 9,
+    "num_lia_constraints": 11,
+    "proof_nodes": 4,
+    "eq_steps_checked": 9,
+    "mccarthy_steps_checked": 3,
+    "euf_leaves_checked": 0,
+    "lia_leaves_checked": 3,
+    "lia_farkas_leaves_checked": 7,
+    "solve_ms": 0.157616,
+    "verify_ms": 0.018959
+  },
+  {
+    "name": "AUFLIA-RingBuffer-Overwrite-SAT",
+    "domain": "Ring-Buffer Overwrite Model",
+    "status": "SAT",
+    "certified": true,
+    "num_terms": 9,
+    "num_lia_constraints": 8,
+    "proof_nodes": 0,
+    "eq_steps_checked": 0,
+    "mccarthy_steps_checked": 0,
+    "euf_leaves_checked": 0,
+    "lia_leaves_checked": 0,
+    "lia_farkas_leaves_checked": 0,
+    "solve_ms": 0.01353,
+    "verify_ms": 0.000665
+  },
+  {
+    "name": "AUFLIA-Memory-Alias-Bug-SAT",
+    "domain": "Memory Aliasing Counterexample",
+    "status": "SAT",
+    "certified": true,
+    "num_terms": 7,
+    "num_lia_constraints": 8,
+    "proof_nodes": 0,
+    "eq_steps_checked": 0,
+    "mccarthy_steps_checked": 0,
+    "euf_leaves_checked": 0,
+    "lia_leaves_checked": 0,
+    "lia_farkas_leaves_checked": 0,
+    "solve_ms": 0.034455,
+    "verify_ms": 0.00048
+  }
+];
+const V7_FP64_DATA = [
+  {
+    "name": "FP-PID-Controller-Saturation",
+    "domain": "PID Control Saturation",
+    "num_vars": 2,
+    "num_ops": 16,
+    "certified": true,
+    "interval_lo": -5.0,
+    "interval_hi": 5.0,
+    "interval_width": 10.0,
+    "affine_lo": -0.6,
+    "affine_hi": 0.6,
+    "affine_width": 1.2,
+    "bnb_affine_lo": -0.6,
+    "bnb_affine_hi": 0.6,
+    "bnb_affine_width": 1.2,
+    "bnb_leaves": 2048,
+    "samples_checked": 2053,
+    "affine_tightening_ratio": 8.333333,
+    "bnb_tightening_ratio": 8.333333,
+    "bnb_1t_ms": 8.212347,
+    "bnb_4t_ms": 4.874249,
+    "omp_speedup_4t": 1.684844
+  },
+  {
+    "name": "FP-Biquad-IIR-Filter-Stability",
+    "domain": "2nd-Order Biquad IIR",
+    "num_vars": 4,
+    "num_ops": 18,
+    "certified": true,
+    "interval_lo": -4.789,
+    "interval_hi": 4.789,
+    "interval_width": 9.578,
+    "affine_lo": -0.189,
+    "affine_hi": 0.189,
+    "affine_width": 0.378,
+    "bnb_affine_lo": -0.189,
+    "bnb_affine_hi": 0.189,
+    "bnb_affine_width": 0.378,
+    "bnb_leaves": 2048,
+    "samples_checked": 2065,
+    "affine_tightening_ratio": 25.338624,
+    "bnb_tightening_ratio": 25.338624,
+    "bnb_1t_ms": 12.71854,
+    "bnb_4t_ms": 7.118658,
+    "omp_speedup_4t": 1.786649
+  },
+  {
+    "name": "FP-Aerospace-Quaternion-Norm",
+    "domain": "Aerospace Attitude Norm",
+    "num_vars": 3,
+    "num_ops": 19,
+    "certified": true,
+    "interval_lo": -0.2208,
+    "interval_hi": 0.2592,
+    "interval_width": 0.48,
+    "affine_lo": -0.0,
+    "affine_hi": 0.0192,
+    "affine_width": 0.0192,
+    "bnb_affine_lo": -0.000138,
+    "bnb_affine_hi": 0.0192,
+    "bnb_affine_width": 0.019338,
+    "bnb_leaves": 2048,
+    "samples_checked": 2057,
+    "affine_tightening_ratio": 25.0,
+    "bnb_tightening_ratio": 24.822237,
+    "bnb_1t_ms": 12.455573,
+    "bnb_4t_ms": 8.905687,
+    "omp_speedup_4t": 1.398609
+  },
+  {
+    "name": "FP-Polynomial-Approx-Error",
+    "domain": "Polynomial Approx Error",
+    "num_vars": 1,
+    "num_ops": 8,
+    "certified": true,
+    "interval_lo": -0.800085,
+    "interval_hi": 0.800085,
+    "interval_width": 1.60017,
+    "affine_lo": -0.090667,
+    "affine_hi": 0.090667,
+    "affine_width": 0.181333,
+    "bnb_affine_lo": -8.5e-05,
+    "bnb_affine_hi": 8.5e-05,
+    "bnb_affine_width": 0.00017,
+    "bnb_leaves": 2048,
+    "samples_checked": 2051,
+    "affine_tightening_ratio": 8.824467,
+    "bnb_tightening_ratio": 9408.838104,
+    "bnb_1t_ms": 5.857369,
+    "bnb_4t_ms": 3.115318,
+    "omp_speedup_4t": 1.880183
+  },
+  {
+    "name": "FP-Robotic-Arm-Forward-Kinematics",
+    "domain": "Robotic Forward Kinematics",
+    "num_vars": 2,
+    "num_ops": 15,
+    "certified": true,
+    "interval_lo": -0.492449,
+    "interval_hi": 0.487097,
+    "interval_width": 0.979546,
+    "affine_lo": -0.092994,
+    "affine_hi": 0.092994,
+    "affine_width": 0.185989,
+    "bnb_affine_lo": -0.031604,
+    "bnb_affine_hi": 0.031253,
+    "bnb_affine_width": 0.062857,
+    "bnb_leaves": 2048,
+    "samples_checked": 2053,
+    "affine_tightening_ratio": 5.2667,
+    "bnb_tightening_ratio": 15.583794,
+    "bnb_1t_ms": 10.379761,
+    "bnb_4t_ms": 5.573575,
+    "omp_speedup_4t": 1.862317
+  },
+  {
+    "name": "FP-Battery-SoC-Estimator",
+    "domain": "Battery SoC Kalman Residual",
+    "num_vars": 3,
+    "num_ops": 26,
+    "certified": true,
+    "interval_lo": -1.5525,
+    "interval_hi": 1.53,
+    "interval_width": 3.0825,
+    "affine_lo": -0.0325,
+    "affine_hi": 0.0175,
+    "affine_width": 0.05,
+    "bnb_affine_lo": -0.0325,
+    "bnb_affine_hi": 0.01,
+    "bnb_affine_width": 0.0425,
+    "bnb_leaves": 2048,
+    "samples_checked": 2057,
+    "affine_tightening_ratio": 61.65,
+    "bnb_tightening_ratio": 72.529151,
+    "bnb_1t_ms": 16.476866,
+    "bnb_4t_ms": 9.283486,
+    "omp_speedup_4t": 1.774858
+  }
+];
+// V7_DATA_END
+
+const aufliaBody = document.getElementById("auflia-tbody");
+if (aufliaBody) {
+  V7_AUFLIA_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const stBadge = r.status === "UNSAT" ? '<span class="badge purple">UNSAT</span>' : '<span class="badge ok">SAT</span>';
+    const certText = r.status === "UNSAT" ? "MCCARTHY+FARKAS OK" : "ARRAY+UF MODEL OK";
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${stBadge}</td>
+      <td class="mono">${r.num_terms}</td>
+      <td class="mono">${r.proof_nodes}</td>
+      <td class="mono">${r.mccarthy_steps_checked}</td>
+      <td class="mono">${r.lia_farkas_leaves_checked}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    aufliaBody.appendChild(tr);
+  });
+}
+
+const fp64Body = document.getElementById("fp64-tbody");
+if (fp64Body) {
+  V7_FP64_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="mono">${r.interval_width.toFixed(4)}</td>
+      <td class="mono">${r.affine_width.toFixed(4)}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${r.affine_tightening_ratio.toFixed(2)}&times;</td>
+      <td class="mono" style="color:var(--ok);font-weight:700">${r.bnb_tightening_ratio.toFixed(2)}&times;</td>
+      <td class="mono">${r.omp_speedup_4t.toFixed(2)}&times;</td>
+      <td class="mono">${r.samples_checked.toLocaleString()}</td>
+      <td><span class="badge ok">DIR-ROUND OK</span></td>
+    `;
+    fp64Body.appendChild(tr);
+  });
+}
 </script>
 </body>
 </html>
