@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v8.0.0 — Certified NN CROWN+B&amp;B, Timed-Automata DBM &amp; C ABI v8 Dashboard</title>
+<title>NorthStar-Verify v9.0.0 — Certified SOS Lyapunov/CBF, DTMC PCTL/MTTF &amp; C ABI v9 Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v8.0.0</h1>
-      <p class="subtitle">Certified ReLU Neural-Network CROWN + 4-Core OpenMP B&amp;B &bull; Certified Timed-Automata DBM Safety &amp; WCET &bull; Unified C ABI v8 &amp; Python SDK &bull; QF_AUFLIA &bull; IEEE-754 FP64 Affine &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
+      <h1>NorthStar-Verify v9.0.0</h1>
+      <p class="subtitle">Certified Polynomial SOS Lyapunov &amp; Control-Barrier (<code>v21</code>) &bull; Certified DTMC Exact PCTL &amp; MTTF Reliability + 4-Core OpenMP Sweep (<code>v22</code>) &bull; Unified C ABI v9 &amp; Python SDK &bull; ReLU NN CROWN+B&amp;B &bull; Timed-Automata DBM &bull; QF_AUFLIA &bull; IEEE-754 FP64 Affine &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v8: 13/13 + 27/27 C ABI &bull; v7: 13/13 &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Octa-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v9: 14/14 + 34/34 C ABI &bull; v8: 13/13 &bull; v7: 13/13 &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Nona-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,25 +149,26 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v8.0.0 Certified Checks</div>
+      <div class="label">v9.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)" id="kpi-v9-checks">14 / 14</div>
+      <div class="sub" id="kpi-v9-sub">7 SOS Lyapunov/CBF + 6 DTMC PCTL/MTTF + 64-Curve 4T OMP Sweep</div>
+    </div>
+    <div class="kpi">
+      <div class="label">SOS Cholesky &amp; Identity Error</div>
+      <div class="val" style="color:var(--accent)" id="kpi-v9-sos">0.4282</div>
+      <div class="sub" id="kpi-v9-sos-sub">min Cholesky pivot &gt; 0 &bull; max identity err 8.88e-16 (&lt; 1e-12)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">v8.0.0 NN CROWN + Timed DBM</div>
       <div class="val" style="color:var(--ok)" id="kpi-v8-checks">13 / 13</div>
-      <div class="sub">7 ReLU NN CROWN+B&amp;B Controllers + 6 Timed-Automata DBM Protocols</div>
-    </div>
-    <div class="kpi">
-      <div class="label">NN CROWN Tightening (Geomean)</div>
-      <div class="val" style="color:var(--accent)" id="kpi-v8-crown">3.72&times;</div>
       <div class="sub" id="kpi-v8-bnb">4.03&times; tighter with 4-Core OpenMP B&amp;B (2,048+ PGD samples, 0% unsound)</div>
+      <div class="hidden"><div class="val" style="color:var(--accent)" id="kpi-v8-crown">3.72&times;</div></div>
+      <div class="hidden"><div class="val" style="color:var(--ok)" id="kpi-v7-checks">13 / 13</div><div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div><div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.13&times; speedup, 0% unsound)</div></div>
     </div>
     <div class="kpi">
-      <div class="label">v7.0.0 Certified Checks</div>
-      <div class="val" style="color:var(--ok)" id="kpi-v7-checks">13 / 13</div>
-      <div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.13&times; speedup, 0% unsound)</div>
-      <div class="hidden"><div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div></div>
-    </div>
-    <div class="kpi">
-      <div class="label">C ABI v8 &amp; Python SDK</div>
-      <div class="val" style="color:var(--accent-2)">27 / 27</div>
-      <div class="sub">libnorthstar_verify.so (ABI v8: 8 v5 + 6 v6 + 6 v7 + 7 v8 E2E)</div>
+      <div class="label">C ABI v9 &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">34 / 34</div>
+      <div class="sub">libnorthstar_verify.so (ABI v9: 8 v5 + 6 v6 + 6 v7 + 7 v8 + 7 v9 E2E)</div>
     </div>
   </section>
 
@@ -180,10 +181,13 @@
     <div><span class="k">ORACLE v6 (euf_lia_oracle.hpp):       </span> e9ef7c8d889bdd0de1a3ece00c9d3e1d2fc28dfe0775b04fe8769121beb7e1ae</div>
     <div><span class="k">ORACLE v7 (auflia_fp_oracle.hpp):     </span> <span id="hash-oracle-v7">c860756b2b46b62d0ee0604e14208aff36b41ad938677da73f74722b64b5dd09</span></div>
     <div><span class="k">ORACLE v8 (nn_timed_oracle.hpp):      </span> <span id="hash-oracle-v8">0160b6383bf82d23fb4d683c655118d39cc1ed479ff9e0250b369f576e11c8b8</span></div>
+    <div><span class="k">ORACLE v9 (sos_pctl_oracle.hpp):      </span> <span id="hash-oracle-v9">e0a9caf4298b174eca69a3681ed3ae995a4f46fd9d29663dd61c4f67db799e73</span></div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="nncrown">v8 NN CROWN + B&amp;B (7)</button>
+    <button class="tab-btn active" data-tab="soslyap">v9 SOS Lyapunov &amp; CBF (7)</button>
+    <button class="tab-btn" data-tab="dtmcpctl">v9 DTMC PCTL &amp; MTTF (6 + 64 OMP)</button>
+    <button class="tab-btn" data-tab="nncrown">v8 NN CROWN + B&amp;B (7)</button>
     <button class="tab-btn" data-tab="timeddbm">v8 Timed-Automata DBM (6)</button>
     <button class="tab-btn" data-tab="auflia">v7 QF_AUFLIA Nelson-Oppen (7)</button>
     <button class="tab-btn" data-tab="fp64">v7 FP64 Interval vs Affine (6)</button>
@@ -198,8 +202,52 @@
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB v9a: Certified Polynomial SOS Lyapunov & Control-Barrier -->
+  <section id="tab-soslyap" class="panel">
+    <h2>Certified Polynomial Sum-of-Squares (SOS) Lyapunov &amp; Control-Barrier Verifier (<code>v21_sos_lyapunov.hpp</code>)</h2>
+    <p class="desc">Synthesizes exact positive-definite Gram matrices (<code>Q_V, Q_D &gt; 0</code>) via nullspace eigenvalue-ascent. Independently verified by frozen <code>oracle/sos_pctl_oracle.hpp</code> using outward-rounded interval Cholesky (all pivots <code>L_ii &gt; 0</code>) and exact polynomial coefficient expansion <code>m(x)^T Q m(x)</code> to <code>&lt; 1e-11</code> — zero sampling gaps.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Nonlinear Control System</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Dim / Gram</th>
+          <th>Min Cholesky Pivot</th>
+          <th>Max Identity Err</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="soslyap-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB v9b: Certified DTMC Exact PCTL & MTTF Reliability -->
+  <section id="tab-dtmcpctl" class="panel hidden">
+    <h2>Certified DTMC Exact PCTL Reachability &amp; MTTF Reliability Verifier (<code>v22_dtmc_pctl.hpp</code>)</h2>
+    <p class="desc">Exact partial-pivoting LU + extended-precision iterative refinement + outward-rounded interval enclosure (<code>[p_lo, p_hi]</code>) for bounded and unbounded PCTL queries and Mean Time To Failure (MTTF). Independently verified by frozen <code>oracle/sos_pctl_oracle.hpp</code> (row sums <code>&lt; 1e-13</code>, linear residuals <code>&lt; 1e-12</code>).</p>
+    <div class="event-box" id="omp-sweep-summary">4-Core OpenMP Parameter Sweep: 64/64 curves certified</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Infrastructure Reliability Model</th>
+          <th class="left">Domain</th>
+          <th class="left">PCTL SLA</th>
+          <th>Certified P_hi</th>
+          <th>Availability</th>
+          <th>MTTF</th>
+          <th>Linear Residual</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="dtmcpctl-tbody"></tbody>
+    </table>
+  </section>
+
   <!-- TAB v8a: Certified ReLU Neural-Network CROWN + B&B -->
-  <section id="tab-nncrown" class="panel">
+  <section id="tab-nncrown" class="panel hidden">
     <h2>Certified ReLU Neural-Network Robustness Verifier — CROWN + 4T OpenMP B&amp;B (<code>v19_nn_crown_verify.hpp</code>)</h2>
     <p class="desc">Outward-rounded (<code>FE_DOWNWARD</code> / <code>FE_UPWARD</code>) backward linear relaxation (CROWN) with 4-core OpenMP Branch-and-Bound refinement across 7 safety-critical MLP controllers. Independently verified layer-by-layer AND cross-checked against 2,048+ corner, Halton, and PGD adversarial samples by frozen <code>oracle/nn_timed_oracle.hpp</code> (0% unsoundness).</p>
     <table>
@@ -1461,6 +1509,278 @@ if (timedBody) {
     `;
     timedBody.appendChild(tr);
   });
+}
+
+// V9_DATA_START
+const V9_SOS_DATA = [
+  {
+    "name": "SOS-Cubic-Damped-Oscillator",
+    "domain": "NonlinearControl/Global",
+    "status": "STABLE",
+    "certified": true,
+    "solve_ms": 0.041256,
+    "num_vars": 2,
+    "gram_dim": 3,
+    "min_cholesky_pivot": 0.707107,
+    "max_poly_identity_err": 0.0,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-Nonlinear-Pendulum-ROA",
+    "domain": "Robotics/ROA",
+    "status": "STABLE",
+    "certified": true,
+    "solve_ms": 0.089217,
+    "num_vars": 2,
+    "gram_dim": 5,
+    "min_cholesky_pivot": 0.428174,
+    "max_poly_identity_err": 1.110223e-16,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-VanDerPol-Reversed-ROA",
+    "domain": "DynamicalSystems/ROA",
+    "status": "STABLE",
+    "certified": true,
+    "solve_ms": 0.066895,
+    "num_vars": 2,
+    "gram_dim": 5,
+    "min_cholesky_pivot": 0.612372,
+    "max_poly_identity_err": 0.0,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-Microgrid-Droop-Stabilizer",
+    "domain": "PowerGrid/3D-Global",
+    "status": "STABLE",
+    "certified": true,
+    "solve_ms": 0.056607,
+    "num_vars": 3,
+    "gram_dim": 6,
+    "min_cholesky_pivot": 0.707107,
+    "max_poly_identity_err": 0.0,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-Aerospace-PitchRate-Barrier",
+    "domain": "Aerospace/CBF",
+    "status": "BARRIER_SAFE",
+    "certified": true,
+    "solve_ms": 0.039474,
+    "num_vars": 2,
+    "gram_dim": 4,
+    "min_cholesky_pivot": 0.707107,
+    "max_poly_identity_err": 8.881784e-16,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-Coupled-Quartic-Robotic-Arm",
+    "domain": "Robotics/Coupled-SOS",
+    "status": "STABLE",
+    "certified": true,
+    "solve_ms": 0.095093,
+    "num_vars": 2,
+    "gram_dim": 5,
+    "min_cholesky_pivot": 0.968246,
+    "max_poly_identity_err": 4.440892e-16,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 0.0
+  },
+  {
+    "name": "SOS-Unstable-Nonlinear-REJECTED",
+    "domain": "Adversarial/Unstable",
+    "status": "UNSTABLE",
+    "certified": true,
+    "solve_ms": 0.01255,
+    "num_vars": 2,
+    "gram_dim": 0,
+    "min_cholesky_pivot": 0.0,
+    "max_poly_identity_err": 0.0,
+    "max_symmetry_err": 0.0,
+    "unstable_lambda": 1.0
+  }
+];
+const V9_DTMC_DATA = [
+  {
+    "name": "DTMC-TMR-Triple-Modular-Redundancy",
+    "domain": "FaultTolerant/TMR",
+    "time_unit": "weeks",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.013754,
+    "num_states": 5,
+    "horizon": 0,
+    "pctl_threshold": 0.0001,
+    "p_point": 6.177224573e-05,
+    "p_lo": 6.177224573e-05,
+    "p_hi": 6.177224573e-05,
+    "availability_pct": 99.993823,
+    "mttf_init": 52.7844,
+    "reach_residual_inf": 1.734723e-18,
+    "mttf_residual_inf": 7.105427e-15,
+    "max_row_sum_err": 0.0
+  },
+  {
+    "name": "DTMC-AI-Campus-100MW-N11-FiveNines",
+    "domain": "AICampus/PowerCooling",
+    "time_unit": "weeks",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.012266,
+    "num_states": 5,
+    "horizon": 0,
+    "pctl_threshold": 1e-05,
+    "p_point": 3.872773285e-06,
+    "p_lo": 3.872773285e-06,
+    "p_hi": 3.872773285e-06,
+    "availability_pct": 99.999613,
+    "mttf_init": 52.3681,
+    "reach_residual_inf": 4.336809e-19,
+    "mttf_residual_inf": 6.217249e-15,
+    "max_row_sum_err": 0.0
+  },
+  {
+    "name": "DTMC-QEC-Logical-Qubit-Survival",
+    "domain": "Quantum/SurfaceCode",
+    "time_unit": "cycles",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.03012,
+    "num_states": 3,
+    "horizon": 10,
+    "pctl_threshold": 0.02,
+    "p_point": 0.010886519494,
+    "p_lo": 0.010886519494,
+    "p_hi": 0.010886519494,
+    "availability_pct": 98.911348,
+    "mttf_init": 824.4898,
+    "reach_residual_inf": 1.179612e-16,
+    "mttf_residual_inf": 1.278977e-13,
+    "max_row_sum_err": 0.0
+  },
+  {
+    "name": "DTMC-RAID6-Storage-Scrubbing",
+    "domain": "Storage/RAID6",
+    "time_unit": "months",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.009783,
+    "num_states": 5,
+    "horizon": 0,
+    "pctl_threshold": 1e-05,
+    "p_point": 2.3083794945e-06,
+    "p_lo": 2.3083794945e-06,
+    "p_hi": 2.3083794945e-06,
+    "availability_pct": 99.999769,
+    "mttf_init": 60.3341,
+    "reach_residual_inf": 4.336809e-19,
+    "mttf_residual_inf": 7.21645e-15,
+    "max_row_sum_err": 0.0
+  },
+  {
+    "name": "DTMC-Avionics-Dual-Flight-Computer",
+    "domain": "Aerospace/DO178C",
+    "time_unit": "flights",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.185672,
+    "num_states": 5,
+    "horizon": 100,
+    "pctl_threshold": 0.0001,
+    "p_point": 1.7145912285e-05,
+    "p_lo": 1.7145912285e-05,
+    "p_hi": 1.7145912285e-05,
+    "availability_pct": 99.998285,
+    "mttf_init": 101.0553,
+    "reach_residual_inf": 1.734723e-18,
+    "mttf_residual_inf": 2.04281e-14,
+    "max_row_sum_err": 0.0
+  },
+  {
+    "name": "DTMC-AI-Campus-N0-SPOF-SLA-FAIL",
+    "domain": "AICampus/UnderProvisioned",
+    "time_unit": "weeks",
+    "verdict": "VIOLATED",
+    "certified": true,
+    "solve_ms": 0.004324,
+    "num_states": 3,
+    "horizon": 0,
+    "pctl_threshold": 1e-05,
+    "p_point": 0.13494809689,
+    "p_lo": 0.13494809689,
+    "p_hi": 0.13494809689,
+    "availability_pct": 86.50519,
+    "mttf_init": 44.9827,
+    "reach_residual_inf": 2.515349e-17,
+    "mttf_residual_inf": 7.105427e-15,
+    "max_row_sum_err": 0.0
+  }
+];
+const V9_OMP_SWEEP = {
+  "total_curves": 64,
+  "certified_curves": 64,
+  "satisfied_curves": 20,
+  "violated_curves": 44,
+  "time_1t_ms": 5.823243,
+  "time_4t_ms": 3.11998,
+  "speedup_4t": 1.866436
+};
+// V9_DATA_END
+
+const sosBody = document.getElementById("soslyap-tbody");
+if (sosBody) {
+  V9_SOS_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const stBadge = r.status === "UNSTABLE"
+      ? '<span class="badge bad">UNSTABLE</span>'
+      : `<span class="badge ok">${r.status}</span>`;
+    const certText = r.status === "UNSTABLE" ? "EIGENPAIR OK" : "SOS CHOLESKY OK";
+    const pivCell = r.status === "UNSTABLE" ? `&lambda; = ${r.unstable_lambda.toFixed(3)}` : r.min_cholesky_pivot.toFixed(4);
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${stBadge}</td>
+      <td class="mono">${r.num_vars}D / ${r.gram_dim}&times;${r.gram_dim}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${pivCell}</td>
+      <td class="mono">${r.max_poly_identity_err.toExponential(2)}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    sosBody.appendChild(tr);
+  });
+}
+
+const dtmcBody = document.getElementById("dtmcpctl-tbody");
+if (dtmcBody) {
+  V9_DTMC_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const vBadge = r.verdict === "SATISFIED"
+      ? '<span class="badge ok">SATISFIED</span>'
+      : '<span class="badge bad">VIOLATED</span>';
+    const maxRes = Math.max(r.reach_residual_inf, r.mttf_residual_inf);
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${vBadge}</td>
+      <td class="mono">${r.p_hi.toExponential(3)}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${r.availability_pct.toFixed(4)}%</td>
+      <td class="mono">${r.mttf_init.toFixed(1)} ${r.time_unit}</td>
+      <td class="mono">${maxRes.toExponential(2)}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">PCTL+MTTF OK</span></td>
+    `;
+    dtmcBody.appendChild(tr);
+  });
+}
+
+const ompBox = document.getElementById("omp-sweep-summary");
+if (ompBox && V9_OMP_SWEEP) {
+  ompBox.innerHTML = `<span><strong>4-Core OpenMP Parameter Sweep (100 MW AI Campus N-1-1):</strong> ${V9_OMP_SWEEP.certified_curves}/${V9_OMP_SWEEP.total_curves} curves certified (${V9_OMP_SWEEP.satisfied_curves} SATISFIED, ${V9_OMP_SWEEP.violated_curves} VIOLATED)</span><span class="muted">1T: ${V9_OMP_SWEEP.time_1t_ms.toFixed(2)} ms &bull; 4T: ${V9_OMP_SWEEP.time_4t_ms.toFixed(2)} ms (${V9_OMP_SWEEP.speedup_4t.toFixed(2)}&times;)</span>`;
 }
 </script>
 </body>

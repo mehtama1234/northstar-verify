@@ -193,6 +193,25 @@ class NorthStarVerify:
         ]
         lib.ns_verify_timed_fischer.restype = ctypes.c_int
 
+        lib.ns_verify_sos_lyapunov_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+        ]
+        lib.ns_verify_sos_lyapunov_bench.restype = ctypes.c_int
+
+        lib.ns_verify_dtmc_pctl_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+        ]
+        lib.ns_verify_dtmc_pctl_bench.restype = ctypes.c_int
+
     def version(self) -> str:
         raw = self._lib.ns_verify_version()
         return raw.decode("utf-8") if raw else ""
@@ -609,6 +628,54 @@ class NorthStarVerify:
             "transitions_checked": int(trans.value),
             "trace_length": int(trace_len.value),
             "counterexample_time": float(ce_time.value),
+        }
+
+    def verify_sos_lyapunov_bench(self, bench_id: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        min_piv = ctypes.c_double(0.0)
+        max_err = ctypes.c_double(0.0)
+        unstable_lam = ctypes.c_double(0.0)
+
+        rc = self._lib.ns_verify_sos_lyapunov_bench(
+            int(bench_id),
+            ctypes.byref(certified),
+            ctypes.byref(min_piv),
+            ctypes.byref(max_err),
+            ctypes.byref(unstable_lam),
+        )
+        status = {NS_STATUS_UNSAT: "SAFE", NS_STATUS_SAT: "UNSTABLE"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "min_cholesky_pivot": float(min_piv.value),
+            "max_identity_err": float(max_err.value),
+            "unstable_lambda": float(unstable_lam.value),
+        }
+
+    def verify_dtmc_pctl_bench(self, bench_id: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        p_lo = ctypes.c_double(0.0)
+        p_hi = ctypes.c_double(0.0)
+        mttf_init = ctypes.c_double(0.0)
+        max_res = ctypes.c_double(0.0)
+
+        rc = self._lib.ns_verify_dtmc_pctl_bench(
+            int(bench_id),
+            ctypes.byref(certified),
+            ctypes.byref(p_lo),
+            ctypes.byref(p_hi),
+            ctypes.byref(mttf_init),
+            ctypes.byref(max_res),
+        )
+        verdict = {NS_STATUS_UNSAT: "SATISFIED", NS_STATUS_SAT: "VIOLATED"}.get(rc, "UNKNOWN")
+        return {
+            "verdict": verdict,
+            "certified": bool(certified.value),
+            "p_lo": float(p_lo.value),
+            "p_hi": float(p_hi.value),
+            "availability_pct": float(100.0 * (1.0 - p_hi.value)),
+            "mttf_init": float(mttf_init.value),
+            "max_linear_residual": float(max_res.value),
         }
 
 

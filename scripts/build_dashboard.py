@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds Zero-CDN site/index.html with live v7.0.0 & v8.0.0 silicon benchmark data."""
+"""Rebuilds Zero-CDN site/index.html with live v7.0.0, v8.0.0 & v9.0.0 silicon benchmark data."""
 
 import json
 import re
@@ -11,18 +11,22 @@ ROOT = Path(__file__).resolve().parent.parent
 def main() -> int:
     v7_path = ROOT / "results" / "verify_v7_benchmarks.json"
     v8_path = ROOT / "results" / "verify_v8_benchmarks.json"
+    v9_path = ROOT / "results" / "verify_v9_benchmarks.json"
     html_path = ROOT / "site" / "index.html"
 
     with open(v7_path, "r", encoding="utf-8") as f:
         v7 = json.load(f)
     with open(v8_path, "r", encoding="utf-8") as f:
         v8 = json.load(f)
+    with open(v9_path, "r", encoding="utf-8") as f:
+        v9 = json.load(f)
 
     html = html_path.read_text(encoding="utf-8")
 
-    # 1. Inject frozen v7 & v8 oracle SHA-256 hashes.
+    # 1. Inject frozen v7, v8 & v9 oracle SHA-256 hashes.
     v7_sha = v7["oracle_v7_sha256"]
     v8_sha = v8["oracle_v8_sha256"]
+    v9_sha = v9["oracle_v9_sha256"]
     html = re.sub(
         r'<span id="hash-oracle-v7">[^<]*</span>',
         f'<span id="hash-oracle-v7">{v7_sha}</span>',
@@ -35,8 +39,14 @@ def main() -> int:
         html,
         count=1,
     )
+    html = re.sub(
+        r'<span id="hash-oracle-v9">[^<]*</span>',
+        f'<span id="hash-oracle-v9">{v9_sha}</span>',
+        html,
+        count=1,
+    )
 
-    # 2. Inject live v7 & v8 KPI numbers.
+    # 2. Inject live v7, v8 & v9 KPI numbers.
     s7 = v7["summary"]
     html = re.sub(
         r'<div class="val" style="color:var\(--ok\)" id="kpi-v7-checks">[^<]*</div>',
@@ -77,7 +87,27 @@ def main() -> int:
         count=1,
     )
 
-    # 3. Inject live JSON arrays between // V7_DATA_START..V7_DATA_END and // V8_DATA_START..V8_DATA_END.
+    s9 = v9["summary"]
+    html = re.sub(
+        r'<div class="val" style="color:var\(--ok\)" id="kpi-v9-checks">[^<]*</div>',
+        f'<div class="val" style="color:var(--ok)" id="kpi-v9-checks">{s9["passed_checks"]} / {s9["total_checks"]}</div>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<div class="val" style="color:var\(--accent\)" id="kpi-v9-sos">[^<]*</div>',
+        f'<div class="val" style="color:var(--accent)" id="kpi-v9-sos">{s9["min_sos_cholesky_pivot"]:.4f}</div>',
+        html,
+        count=1,
+    )
+    html = re.sub(
+        r'<div class="sub" id="kpi-v9-sos-sub">[^<]*</div>',
+        f'<div class="sub" id="kpi-v9-sos-sub">min Cholesky pivot &gt; 0 &bull; max identity err {s9["max_sos_identity_err"]:.2e} (&lt; 1e-12)</div>',
+        html,
+        count=1,
+    )
+
+    # 3. Inject live JSON arrays between V7, V8, and V9 markers.
     auflia_json = json.dumps(v7["certified_auflia"], indent=2)
     fp64_json = json.dumps(v7["certified_fp_range"], indent=2)
     v7_repl = (
@@ -103,7 +133,7 @@ def main() -> int:
         f"const V8_TIMED_DATA = {timed_json};\n"
         "// V8_DATA_END"
     )
-    new_html, n_sub8 = re.subn(
+    html, n_sub8 = re.subn(
         r"// V8_DATA_START.*?// V8_DATA_END",
         lambda _: v8_repl,
         html,
@@ -112,11 +142,30 @@ def main() -> int:
     )
     assert n_sub8 == 1, "Failed to locate V8_DATA_START..V8_DATA_END markers in site/index.html"
 
+    sos_json = json.dumps(v9["certified_sos_lyapunov"], indent=2)
+    dtmc_json = json.dumps(v9["certified_dtmc_pctl"], indent=2)
+    omp_json = json.dumps(v9["omp_reliability_sweep"], indent=2)
+    v9_repl = (
+        "// V9_DATA_START\n"
+        f"const V9_SOS_DATA = {sos_json};\n"
+        f"const V9_DTMC_DATA = {dtmc_json};\n"
+        f"const V9_OMP_SWEEP = {omp_json};\n"
+        "// V9_DATA_END"
+    )
+    new_html, n_sub9 = re.subn(
+        r"// V9_DATA_START.*?// V9_DATA_END",
+        lambda _: v9_repl,
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    assert n_sub9 == 1, "Failed to locate V9_DATA_START..V9_DATA_END markers in site/index.html"
+
     # Zero-CDN invariant check.
     assert "http://" not in new_html and "https://" not in new_html, "External CDN URL detected in site/index.html!"
 
     html_path.write_text(new_html, encoding="utf-8")
-    print(f"[PASS] Rebuilt Zero-CDN site/index.html ({len(new_html)} bytes, v8 oracle={v8_sha[:16]}...)")
+    print(f"[PASS] Rebuilt Zero-CDN site/index.html ({len(new_html)} bytes, v9 oracle={v9_sha[:16]}...)")
     return 0
 
 

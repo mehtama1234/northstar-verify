@@ -7,6 +7,7 @@
 #include "../oracle/nn_timed_oracle.hpp"
 #include "../oracle/nra_kinduction_oracle.hpp"
 #include "../oracle/sat_oracle.hpp"
+#include "../oracle/sos_pctl_oracle.hpp"
 #include "../solvers/v10_certified_lra_simplex.hpp"
 #include "../solvers/v13_certified_nra_interval.hpp"
 #include "../solvers/v14_kinduction_infinite.hpp"
@@ -16,8 +17,11 @@
 #include "../solvers/v18_fp_interval_affine.hpp"
 #include "../solvers/v19_nn_crown_verify.hpp"
 #include "../solvers/v20_timed_automata_dbm.hpp"
+#include "../solvers/v21_sos_lyapunov.hpp"
+#include "../solvers/v22_dtmc_pctl.hpp"
 #include "../solvers/v4_cdcl_inproc.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -27,11 +31,11 @@
 extern "C" {
 
 const char* ns_verify_version(void) {
-    return "8.0.0";
+    return "9.0.0";
 }
 
 int ns_verify_abi_version(void) {
-    return 8;
+    return 9;
 }
 
 int ns_verify_sat_cnf(int num_vars,
@@ -615,6 +619,71 @@ int ns_verify_timed_fischer(int64_t bound_a,
     if (res.status == northstar::timed_verify::TimedStatus::SAFE) return NS_STATUS_UNSAT;
     if (res.status == northstar::timed_verify::TimedStatus::UNSAFE) return NS_STATUS_SAT;
     return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_sos_lyapunov_bench(int bench_id,
+                                 int* out_certified,
+                                 double* out_min_cholesky_pivot,
+                                 double* out_max_identity_err,
+                                 double* out_unstable_lambda) {
+    if (out_certified) *out_certified = 0;
+    if (out_min_cholesky_pivot) *out_min_cholesky_pivot = 0.0;
+    if (out_max_identity_err) *out_max_identity_err = 0.0;
+    if (out_unstable_lambda) *out_unstable_lambda = 0.0;
+
+    auto suite = northstar::sos_verify::build_sos_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size())) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::sos_verify::verify_sos_benchmark(b);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_min_cholesky_pivot) *out_min_cholesky_pivot = res.min_cholesky_pivot;
+    if (out_max_identity_err) *out_max_identity_err = res.max_poly_identity_err;
+    if (out_unstable_lambda) *out_unstable_lambda = res.unstable_lambda;
+
+    if (res.status == northstar::sos_verify::SosStatus::CERTIFIED_STABLE ||
+        res.status == northstar::sos_verify::SosStatus::CERTIFIED_BARRIER) {
+        return NS_STATUS_UNSAT;
+    }
+    if (res.status == northstar::sos_verify::SosStatus::UNSTABLE) {
+        return NS_STATUS_SAT;
+    }
+    return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_dtmc_pctl_bench(int bench_id,
+                              int* out_certified,
+                              double* out_p_lo,
+                              double* out_p_hi,
+                              double* out_mttf_init,
+                              double* out_max_linear_residual) {
+    if (out_certified) *out_certified = 0;
+    if (out_p_lo) *out_p_lo = 0.0;
+    if (out_p_hi) *out_p_hi = 0.0;
+    if (out_mttf_init) *out_mttf_init = 0.0;
+    if (out_max_linear_residual) *out_max_linear_residual = 0.0;
+
+    auto suite = northstar::dtmc_verify::build_dtmc_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size())) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::dtmc_verify::verify_dtmc_pctl(b.name, b.domain, b.time_unit, b.model);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_p_lo) *out_p_lo = res.p_lo;
+    if (out_p_hi) *out_p_hi = res.p_hi;
+    if (out_mttf_init) *out_mttf_init = res.mttf_init;
+    if (out_max_linear_residual) {
+        *out_max_linear_residual = std::max(res.reach_residual_inf, res.mttf_residual_inf);
+    }
+
+    if (!res.certified) return NS_STATUS_UNKNOWN;
+    return (res.verdict == northstar::oracle::PctlVerdict::SATISFIED) ? NS_STATUS_UNSAT : NS_STATUS_SAT;
 }
 
 } // extern "C"

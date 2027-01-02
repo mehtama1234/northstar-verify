@@ -13,12 +13,13 @@ from northstar_verify import NorthStarVerify
 def main() -> int:
     ns = NorthStarVerify()
 
-    # 1. Version & ABI v8 checks
+    # 1. Version & ABI checks (backwards-compatible with ABI >= 8)
     ver = ns.version()
     abi = ns.abi_version()
-    assert ver == "8.0.0", f"Expected version 8.0.0, got {ver!r}"
-    assert abi == 8, f"Expected ABI version 8, got {abi}"
-    print(f"  [PASS] C ABI v8 version={ver}, abi={abi}")
+    major = int(ver.split(".")[0]) if ver else 0
+    assert major >= 8, f"Expected version >= 8.0.0, got {ver!r}"
+    assert abi >= 8, f"Expected ABI version >= 8, got {abi}"
+    print(f"  [PASS] C ABI v8+ version={ver}, abi={abi}")
 
     # 2. v19 ACAS-Xu Collision Avoidance MLP (SAFE, CROWN tightening >= 5x, >= 2048 samples)
     acas = ns.verify_nn_crown_bench(bench_id=0, max_bnb_leaves=64, num_threads=4)

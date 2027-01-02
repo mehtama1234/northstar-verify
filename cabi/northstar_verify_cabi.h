@@ -15,10 +15,10 @@ extern "C" {
 #define NS_STATUS_SAT     1
 #define NS_STATUS_UNKNOWN (-1)
 
-// Returns the library version string ("8.0.0").
+// Returns the library version string ("9.0.0").
 const char* ns_verify_version(void);
 
-// Returns the integer C ABI version (8).
+// Returns the integer C ABI version (9).
 int ns_verify_abi_version(void);
 
 // Solves and certifies a DIMACS CNF instance using CdclV4InprocSolver.
@@ -218,6 +218,33 @@ int ns_verify_timed_fischer(int64_t bound_a,
                             uint64_t* out_transitions_checked,
                             uint64_t* out_trace_len,
                             double* out_counterexample_time);
+
+// [C ABI v9] Certifies Polynomial Sum-of-Squares (SOS) Lyapunov stability or Control-Barrier
+// forward invariance on one of the 7 nonlinear polynomial control systems
+// (bench_id: 0=CubicOscillator, 1=PendulumROA, 2=VanDerPolROA, 3=MicrogridDroop3D,
+//  4=AerospacePitchBarrier, 5=CoupledQuarticArm, 6=UnstableNonlinear-REJECTED).
+// - Returns NS_STATUS_UNSAT (0) for certified STABLE / BARRIER_SAFE,
+//   NS_STATUS_SAT (1) for certified UNSTABLE (Jacobian eigenpair witness),
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_sos_lyapunov_bench(int bench_id,
+                                 int* out_certified,
+                                 double* out_min_cholesky_pivot,
+                                 double* out_max_identity_err,
+                                 double* out_unstable_lambda);
+
+// [C ABI v9] Certifies Discrete-Time Markov Chain (DTMC) exact PCTL reachability & MTTF
+// on one of the 6 safety-critical infrastructure reliability models
+// (bench_id: 0=TMR, 1=AI-Campus-100MW-N11-FiveNines, 2=QEC-Survival,
+//  3=RAID6-Scrubbing, 4=Avionics-Dual-FC, 5=AI-Campus-N0-SPOF-SLA-FAIL).
+// - Returns NS_STATUS_UNSAT (0) when PCTL SLA is certified SATISFIED (p_hi <= theta),
+//   NS_STATUS_SAT (1) when PCTL SLA is certified VIOLATED (p_lo > theta),
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_dtmc_pctl_bench(int bench_id,
+                              int* out_certified,
+                              double* out_p_lo,
+                              double* out_p_hi,
+                              double* out_mttf_init,
+                              double* out_max_linear_residual);
 
 #ifdef __cplusplus
 }
