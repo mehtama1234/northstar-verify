@@ -212,6 +212,28 @@ class NorthStarVerify:
         ]
         lib.ns_verify_dtmc_pctl_bench.restype = ctypes.c_int
 
+        lib.ns_verify_ltl_buchi_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_ltl_buchi_bench.restype = ctypes.c_int
+
+        lib.ns_verify_hybrid_flowpipe_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_double),
+        ]
+        lib.ns_verify_hybrid_flowpipe_bench.restype = ctypes.c_int
+
     def version(self) -> str:
         raw = self._lib.ns_verify_version()
         return raw.decode("utf-8") if raw else ""
@@ -676,6 +698,62 @@ class NorthStarVerify:
             "availability_pct": float(100.0 * (1.0 - p_hi.value)),
             "mttf_init": float(mttf_init.value),
             "max_linear_residual": float(max_res.value),
+        }
+
+    def verify_ltl_buchi_bench(self, bench_id: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        prod_states = ctypes.c_uint64(0)
+        trans_checked = ctypes.c_uint64(0)
+        scc_count = ctypes.c_uint64(0)
+        lasso_prefix = ctypes.c_uint64(0)
+        lasso_cycle = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_ltl_buchi_bench(
+            int(bench_id),
+            ctypes.byref(certified),
+            ctypes.byref(prod_states),
+            ctypes.byref(trans_checked),
+            ctypes.byref(scc_count),
+            ctypes.byref(lasso_prefix),
+            ctypes.byref(lasso_cycle),
+        )
+        verdict = {NS_STATUS_UNSAT: "SATISFIED", NS_STATUS_SAT: "VIOLATED"}.get(rc, "UNKNOWN")
+        return {
+            "verdict": verdict,
+            "certified": bool(certified.value),
+            "product_states": int(prod_states.value),
+            "transitions_checked": int(trans_checked.value),
+            "scc_count": int(scc_count.value),
+            "lasso_prefix_len": int(lasso_prefix.value),
+            "lasso_cycle_len": int(lasso_cycle.value),
+        }
+
+    def verify_hybrid_flowpipe_bench(self, bench_id: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        segs = ctypes.c_uint64(0)
+        switches = ctypes.c_uint64(0)
+        rk4_trajs = ctypes.c_uint64(0)
+        rk4_unsound = ctypes.c_uint64(0)
+        bad_time = ctypes.c_double(0.0)
+
+        rc = self._lib.ns_verify_hybrid_flowpipe_bench(
+            int(bench_id),
+            ctypes.byref(certified),
+            ctypes.byref(segs),
+            ctypes.byref(switches),
+            ctypes.byref(rk4_trajs),
+            ctypes.byref(rk4_unsound),
+            ctypes.byref(bad_time),
+        )
+        status = {NS_STATUS_UNSAT: "SAFE", NS_STATUS_SAT: "UNSAFE"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "segments_checked": int(segs.value),
+            "mode_switches": int(switches.value),
+            "rk4_trajectories": int(rk4_trajs.value),
+            "rk4_unsound": int(rk4_unsound.value),
+            "bad_time": float(bad_time.value),
         }
 
 

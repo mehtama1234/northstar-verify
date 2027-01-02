@@ -4,6 +4,7 @@
 #include "../oracle/drat_checker.hpp"
 #include "../oracle/euf_lia_oracle.hpp"
 #include "../oracle/farkas_oracle.hpp"
+#include "../oracle/ltl_hybrid_oracle.hpp"
 #include "../oracle/nn_timed_oracle.hpp"
 #include "../oracle/nra_kinduction_oracle.hpp"
 #include "../oracle/sat_oracle.hpp"
@@ -19,6 +20,8 @@
 #include "../solvers/v20_timed_automata_dbm.hpp"
 #include "../solvers/v21_sos_lyapunov.hpp"
 #include "../solvers/v22_dtmc_pctl.hpp"
+#include "../solvers/v23_ltl_buchi.hpp"
+#include "../solvers/v24_hybrid_flowpipe.hpp"
 #include "../solvers/v4_cdcl_inproc.hpp"
 
 #include <algorithm>
@@ -31,11 +34,11 @@
 extern "C" {
 
 const char* ns_verify_version(void) {
-    return "9.0.0";
+    return "10.0.0";
 }
 
 int ns_verify_abi_version(void) {
-    return 9;
+    return 10;
 }
 
 int ns_verify_sat_cnf(int num_vars,
@@ -684,6 +687,72 @@ int ns_verify_dtmc_pctl_bench(int bench_id,
 
     if (!res.certified) return NS_STATUS_UNKNOWN;
     return (res.verdict == northstar::oracle::PctlVerdict::SATISFIED) ? NS_STATUS_UNSAT : NS_STATUS_SAT;
+}
+
+int ns_verify_ltl_buchi_bench(int bench_id,
+                              int* out_certified,
+                              uint64_t* out_product_states,
+                              uint64_t* out_transitions_checked,
+                              uint64_t* out_scc_count,
+                              uint64_t* out_lasso_prefix_len,
+                              uint64_t* out_lasso_cycle_len) {
+    if (out_certified) *out_certified = 0;
+    if (out_product_states) *out_product_states = 0;
+    if (out_transitions_checked) *out_transitions_checked = 0;
+    if (out_scc_count) *out_scc_count = 0;
+    if (out_lasso_prefix_len) *out_lasso_prefix_len = 0;
+    if (out_lasso_cycle_len) *out_lasso_cycle_len = 0;
+
+    auto suite = northstar::ltl_verify::build_ltl_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size())) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::ltl_verify::verify_ltl_benchmark(b);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_product_states) *out_product_states = res.product_states_explored;
+    if (out_transitions_checked) *out_transitions_checked = res.transitions_checked;
+    if (out_scc_count) *out_scc_count = res.scc_count;
+    if (out_lasso_prefix_len) *out_lasso_prefix_len = res.lasso_prefix_len;
+    if (out_lasso_cycle_len) *out_lasso_cycle_len = res.lasso_cycle_len;
+
+    if (!res.certified) return NS_STATUS_UNKNOWN;
+    return (res.verdict == northstar::oracle::LtlVerdict::SATISFIED) ? NS_STATUS_UNSAT : NS_STATUS_SAT;
+}
+
+int ns_verify_hybrid_flowpipe_bench(int bench_id,
+                                    int* out_certified,
+                                    uint64_t* out_segments_checked,
+                                    uint64_t* out_mode_switches,
+                                    uint64_t* out_rk4_trajectories,
+                                    uint64_t* out_rk4_unsound,
+                                    double* out_bad_time) {
+    if (out_certified) *out_certified = 0;
+    if (out_segments_checked) *out_segments_checked = 0;
+    if (out_mode_switches) *out_mode_switches = 0;
+    if (out_rk4_trajectories) *out_rk4_trajectories = 0;
+    if (out_rk4_unsound) *out_rk4_unsound = 0;
+    if (out_bad_time) *out_bad_time = 0.0;
+
+    auto suite = northstar::hybrid_verify::build_hybrid_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size())) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::hybrid_verify::verify_hybrid_benchmark(b);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_segments_checked) *out_segments_checked = res.segments_checked;
+    if (out_mode_switches) *out_mode_switches = res.mode_switches_checked;
+    if (out_rk4_trajectories) *out_rk4_trajectories = res.rk4_trajectories_checked;
+    if (out_rk4_unsound) *out_rk4_unsound = res.rk4_unsound_count;
+    if (out_bad_time) *out_bad_time = res.bad_time;
+
+    if (!res.certified) return NS_STATUS_UNKNOWN;
+    return (res.status == northstar::oracle::HybridStatus::SAFE) ? NS_STATUS_UNSAT : NS_STATUS_SAT;
 }
 
 } // extern "C"

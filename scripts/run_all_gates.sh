@@ -9,10 +9,10 @@ export OMP_WAIT_POLICY="${OMP_WAIT_POLICY:-PASSIVE}"
 mkdir -p build lib results
 
 echo "============================================================"
-echo " NorthStar-Verify v9.0.0 — Full Verification & CI Gate Suite"
+echo " NorthStar-Verify v10.0.0 — Full Verification & CI Gate Suite"
 echo "============================================================"
 
-echo "[Gate 1/24] Verifying frozen v1..v9 oracle SHA-256 locks..."
+echo "[Gate 1/26] Verifying frozen v1..v10 oracle SHA-256 locks..."
 sha256sum -c oracle/ORACLE.sha256
 sha256sum -c oracle/ORACLE_V2.sha256
 sha256sum -c oracle/ORACLE_V3.sha256
@@ -22,12 +22,13 @@ sha256sum -c oracle/ORACLE_V6.sha256
 sha256sum -c oracle/ORACLE_V7.sha256
 sha256sum -c oracle/ORACLE_V8.sha256
 sha256sum -c oracle/ORACLE_V9.sha256
+sha256sum -c oracle/ORACLE_V10.sha256
 
-echo "[Gate 2/24] Compiling and running v1 adversarial oracle unit tests (-Werror)..."
+echo "[Gate 2/26] Compiling and running v1 adversarial oracle unit tests (-Werror)..."
 g++ -O3 -std=c++20 -Wall -Wextra -Werror oracle/test_oracle.cpp -o build/test_oracle
 ./build/test_oracle
 
-echo "[Gate 3/24] ASan + UBSan Sanitizer Gate (v1..v9 adversarial test suites)..."
+echo "[Gate 3/26] ASan + UBSan Sanitizer Gate (v1..v10 adversarial test suites)..."
 g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++20 -Wall -Wextra -Werror \
     oracle/test_oracle.cpp -o build/test_oracle_asan
 ./build/test_oracle_asan
@@ -55,8 +56,11 @@ g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -frounding-math 
 g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror \
     tests/test_v9_oracle.cpp -o build/test_v9_oracle_asan
 ./build/test_v9_oracle_asan
+g++ -O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror \
+    tests/test_v10_oracle.cpp -o build/test_v10_oracle_asan
+./build/test_v10_oracle_asan
 
-echo "[Gate 4/24] Building Unified C ABI v9 (lib/libnorthstar_verify.so) & running Python SDK v5..v9 E2E tests..."
+echo "[Gate 4/26] Building Unified C ABI v10 (lib/libnorthstar_verify.so) & running Python SDK v5..v10 E2E tests..."
 g++ -O3 -march=native -frounding-math -fopenmp -fPIC -shared -std=c++20 -Wall -Wextra -Werror \
     cabi/northstar_verify_cabi.cpp -o lib/libnorthstar_verify.so
 python3 tests/test_cabi_v5.py
@@ -64,46 +68,51 @@ python3 tests/test_cabi_v6.py
 python3 tests/test_cabi_v7.py
 python3 tests/test_cabi_v8.py
 python3 tests/test_cabi_v9.py
+python3 tests/test_cabi_v10.py
 
-echo "[Gate 5/24] Compiling v1 4-core benchmark & RUP proof-check harness (0 warnings)..."
+echo "[Gate 5/26] Compiling v1 4-core benchmark & RUP proof-check harness (0 warnings)..."
 g++ -O3 -march=native -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify.cpp -o build/bench_verify
 
-echo "[Gate 6/24] Running v1 4-thread benchmark (100% SAT-model & RUP-proof verified)..."
+echo "[Gate 6/26] Running v1 4-thread benchmark (100% SAT-model & RUP-proof verified)..."
 OMP_NUM_THREADS=4 ./build/bench_verify
 
-echo "[Gate 7/24] Compiling & running v2.0.0 Inproc/DRAT + SMT-BV + BMC verification suite..."
+echo "[Gate 7/26] Compiling & running v2.0.0 Inproc/DRAT + SMT-BV + BMC verification suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v2.cpp -o build/bench_verify_v2
 ./build/bench_verify_v2
 
-echo "[Gate 8/24] Compiling & running v3.0.0 MaxSAT + Raft Consensus BMC + Bit-Hack suite..."
+echo "[Gate 8/26] Compiling & running v3.0.0 MaxSAT + Raft Consensus BMC + Bit-Hack suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v3.cpp -o build/bench_verify_v3
 ./build/bench_verify_v3
 
-echo "[Gate 9/24] Compiling & running v4.0.0 Farkas LRA/LP + Drone CBF + 4-Core Parallel DRAT suite..."
+echo "[Gate 9/26] Compiling & running v4.0.0 Farkas LRA/LP + Drone CBF + 4-Core Parallel DRAT suite..."
 g++ -O3 -march=native -pthread -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v4.cpp -o build/bench_verify_v4
 ./build/bench_verify_v4
 
-echo "[Gate 10/24] Compiling & running v5.0.0 Certified QF_NRA + k-Induction Infinite-Horizon suite..."
+echo "[Gate 10/26] Compiling & running v5.0.0 Certified QF_NRA + k-Induction Infinite-Horizon suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v5.cpp -o build/bench_verify_v5
 ./build/bench_verify_v5
 
-echo "[Gate 11/24] Compiling & running v6.0.0 Certified QF_EUF + QF_LIA Branch-and-Bound suite..."
+echo "[Gate 11/26] Compiling & running v6.0.0 Certified QF_EUF + QF_LIA Branch-and-Bound suite..."
 g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v6.cpp -o build/bench_verify_v6
 ./build/bench_verify_v6
 
-echo "[Gate 12/24] Compiling & running v7.0.0 Certified QF_AUFLIA + IEEE-754 FP64 Affine suite..."
+echo "[Gate 12/26] Compiling & running v7.0.0 Certified QF_AUFLIA + IEEE-754 FP64 Affine suite..."
 g++ -O3 -march=native -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v7.cpp -o build/bench_verify_v7
 ./build/bench_verify_v7
 
-echo "[Gate 13/24] Compiling & running v8.0.0 Certified NN CROWN+B&B + Timed-Automata DBM suite..."
+echo "[Gate 13/26] Compiling & running v8.0.0 Certified NN CROWN+B&B + Timed-Automata DBM suite..."
 g++ -O3 -march=native -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v8.cpp -o build/bench_verify_v8
 ./build/bench_verify_v8
 
-echo "[Gate 14/24] Compiling & running v9.0.0 Certified SOS Lyapunov/CBF + DTMC PCTL/MTTF suite..."
+echo "[Gate 14/26] Compiling & running v9.0.0 Certified SOS Lyapunov/CBF + DTMC PCTL/MTTF suite..."
 g++ -O3 -march=native -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v9.cpp -o build/bench_verify_v9
 ./build/bench_verify_v9
 
-echo "[Gate 15/24] Verifying v1 JSON schema & SHA-256 signed receipt..."
+echo "[Gate 15/26] Compiling & running v10.0.0 Certified LTL Buchi + Hybrid Flowpipe suite..."
+g++ -O3 -march=native -frounding-math -fopenmp -std=c++20 -Wall -Wextra -Werror scripts/bench_verify_v10.cpp -o build/bench_verify_v10
+./build/bench_verify_v10
+
+echo "[Gate 16/26] Verifying v1 JSON schema & SHA-256 signed receipt..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -141,7 +150,7 @@ print(f"[PASS] v1 Receipt SHA-256 verified: {rc['receipt_sha256']}")
 print(f"[PASS] v1 Oracle SHA-256 verified:  {oracle_sha}")
 PY
 
-echo "[Gate 16/24] Verifying v2.0.0 JSON schema, DRAT/BV/BMC certifications & dual-oracle SHA-256..."
+echo "[Gate 17/26] Verifying v2.0.0 JSON schema, DRAT/BV/BMC certifications & dual-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -184,7 +193,7 @@ print(f"[PASS] v2 DRAT Oracle SHA-256 verified: {v2_sha}")
 print(f"[PASS] v2.0.0 100% certified: {v2['summary']['passed_checks']}/{v2['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 17/24] Verifying v3.0.0 JSON schema, MaxSAT/Raft/Bit-Hack certifications & triple-oracle SHA-256..."
+echo "[Gate 18/26] Verifying v3.0.0 JSON schema, MaxSAT/Raft/Bit-Hack certifications & triple-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -246,7 +255,7 @@ print(f"[PASS] v3 MaxSAT+Consensus Oracle SHA-256 verified: {v3_sha}")
 print(f"[PASS] v3.0.0 100% certified: {v3['summary']['passed_checks']}/{v3['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 18/24] Verifying v4.0.0 JSON schema, Farkas LRA/LP, Drone CBF, Parallel DRAT & quad-oracle SHA-256..."
+echo "[Gate 19/26] Verifying v4.0.0 JSON schema, Farkas LRA/LP, Drone CBF, Parallel DRAT & quad-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -304,7 +313,7 @@ print(f"[PASS] v4 Farkas+Drone Oracle SHA-256 verified: {v4_sha}")
 print(f"[PASS] v4.0.0 100% certified: {v4['summary']['passed_checks']}/{v4['summary']['total_checks']} checks, 0 failures (4-core DRAT geomean speedup = {v4['summary']['parallel_geomean_speedup']:.2f}x).")
 PY
 
-echo "[Gate 19/24] Verifying v5.0.0 JSON schema, QF_NRA, k-Induction Infinite-Horizon & penta-oracle SHA-256..."
+echo "[Gate 20/26] Verifying v5.0.0 JSON schema, QF_NRA, k-Induction Infinite-Horizon & penta-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -353,7 +362,7 @@ print(f"[PASS] v5 NRA+k-Induction Oracle SHA-256 verified: {v5_sha}")
 print(f"[PASS] v5.0.0 100% certified: {v5['summary']['passed_checks']}/{v5['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 20/24] Verifying v6.0.0 JSON schema, QF_EUF, QF_LIA Branch-and-Bound & hexa-oracle SHA-256..."
+echo "[Gate 21/26] Verifying v6.0.0 JSON schema, QF_EUF, QF_LIA Branch-and-Bound & hexa-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -410,7 +419,7 @@ print(f"[PASS] v6 EUF+LIA Oracle SHA-256 verified: {v6_sha}")
 print(f"[PASS] v6.0.0 100% certified: {v6['summary']['passed_checks']}/{v6['summary']['total_checks']} checks, 0 failures.")
 PY
 
-echo "[Gate 21/24] Verifying v7.0.0 JSON schema, QF_AUFLIA, FP64 Directed-Rounding Affine & hepta-oracle SHA-256..."
+echo "[Gate 22/26] Verifying v7.0.0 JSON schema, QF_AUFLIA, FP64 Directed-Rounding Affine & hepta-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -464,7 +473,7 @@ print(f"[PASS] v7 AUFLIA+FP64 Oracle SHA-256 verified: {v7_sha}")
 print(f"[PASS] v7.0.0 100% certified: {v7['summary']['passed_checks']}/{v7['summary']['total_checks']} checks, 0 failures (Affine geomean = {v7['summary']['geomean_affine_tightening']:.2f}x, B&B = {v7['summary']['geomean_bnb_tightening']:.2f}x, 4T OMP = {v7['summary']['geomean_omp_4t_speedup']:.2f}x).")
 PY
 
-echo "[Gate 22/24] Verifying v8.0.0 JSON schema, NN CROWN+B&B, Timed-Automata DBM & octa-oracle SHA-256..."
+echo "[Gate 23/26] Verifying v8.0.0 JSON schema, NN CROWN+B&B, Timed-Automata DBM & octa-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -518,7 +527,7 @@ print(f"[PASS] v8 NN+Timed Oracle SHA-256 verified: {v8['oracle_v8_sha256']}")
 print(f"[PASS] v8.0.0 100% certified: {v8['summary']['passed_checks']}/{v8['summary']['total_checks']} checks, 0 failures (CROWN geomean = {v8['summary']['geomean_crown_tightening']:.2f}x, B&B = {v8['summary']['geomean_bnb_tightening']:.2f}x).")
 PY
 
-echo "[Gate 23/24] Verifying v9.0.0 JSON schema, SOS Lyapunov/CBF, DTMC PCTL/MTTF & nona-oracle SHA-256..."
+echo "[Gate 24/26] Verifying v9.0.0 JSON schema, SOS Lyapunov/CBF, DTMC PCTL/MTTF & nona-oracle SHA-256..."
 python3 - <<'PY'
 import hashlib, json
 
@@ -578,9 +587,71 @@ print(f"[PASS] v9 SOS+PCTL Oracle SHA-256 verified: {v9['oracle_v9_sha256']}")
 print(f"[PASS] v9.0.0 100% certified: {v9['summary']['passed_checks']}/{v9['summary']['total_checks']} checks, 0 failures (SOS min_piv = {v9['summary']['min_sos_cholesky_pivot']:.4f}, max_id_err = {v9['summary']['max_sos_identity_err']:.2e}, OMP sweep = 64/64).")
 PY
 
-echo "[Gate 24/24] Rebuilding Zero-CDN dashboard (site/index.html)..."
+echo "[Gate 25/26] Verifying v10.0.0 JSON schema, LTL Buchi, Hybrid Flowpipe & deca-oracle SHA-256..."
+python3 - <<'PY'
+import hashlib, json
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+with open("results/verify_v10_benchmarks.json", "r") as f:
+    v10 = json.load(f)
+
+for idx, path in enumerate([
+    "oracle/sat_oracle.hpp",
+    "oracle/drat_checker.hpp",
+    "oracle/maxsat_oracle.hpp",
+    "oracle/farkas_oracle.hpp",
+    "oracle/nra_kinduction_oracle.hpp",
+    "oracle/euf_lia_oracle.hpp",
+    "oracle/auflia_fp_oracle.hpp",
+    "oracle/nn_timed_oracle.hpp",
+    "oracle/sos_pctl_oracle.hpp",
+    "oracle/ltl_hybrid_oracle.hpp",
+], start=1):
+    assert v10[f"oracle_v{idx}_sha256"] == sha256_file(path), f"v10 oracle_v{idx}_sha256 mismatch!"
+
+assert v10["version"] == "10.0.0", "Unexpected v10 version!"
+assert v10["measured_on_silicon"] is True, "measured_on_silicon must be true!"
+assert v10["gpu_measured"] is False, "gpu_measured must be false!"
+assert v10["summary"]["failed_checks"] == 0, "Non-zero v10 failures!"
+assert v10["summary"]["passed_checks"] == v10["summary"]["total_checks"] == 13
+assert v10["summary"]["total_rk4_unsound_count"] == 0
+assert v10["summary"]["omp_refinement_speedup_4t"] >= 1.5
+
+assert len(v10["certified_ltl_buchi"]) == 6
+sat_ltl = [r for r in v10["certified_ltl_buchi"] if r["verdict"] == "SATISFIED"]
+viol_ltl = [r for r in v10["certified_ltl_buchi"] if r["verdict"] == "VIOLATED"]
+assert len(sat_ltl) == 4 and len(viol_ltl) == 2
+for rec in sat_ltl:
+    assert rec["certified"] is True and rec["scc_count"] > 0 and rec["product_states"] > 0
+for rec in viol_ltl:
+    assert rec["certified"] is True and rec["lasso_cycle_len"] >= 1
+
+assert len(v10["certified_hybrid_flowpipe"]) == 6
+safe_hyb = [r for r in v10["certified_hybrid_flowpipe"] if r["status"] == "SAFE"]
+unsafe_hyb = [r for r in v10["certified_hybrid_flowpipe"] if r["status"] == "UNSAFE"]
+assert len(safe_hyb) == 4 and len(unsafe_hyb) == 2
+for rec in safe_hyb:
+    assert rec["certified"] is True and rec["segments_checked"] > 0
+    assert rec["rk4_trajectories_checked"] >= 1024 and rec["rk4_unsound_count"] == 0
+for rec in unsafe_hyb:
+    assert rec["certified"] is True and rec["bad_time"] > 0.0 and rec["mode_switches_checked"] >= 1
+
+omp = v10["omp_hybrid_refinement"]
+assert omp["total_boxes"] == 64 and omp["certified_boxes"] == 64
+assert omp["combined_grid_certified"] is True and omp["speedup_4t"] >= 1.5
+
+print(f"[PASS] v10 LTL+Hybrid Oracle SHA-256 verified: {v10['oracle_v10_sha256']}")
+print(f"[PASS] v10.0.0 100% certified: {v10['summary']['passed_checks']}/{v10['summary']['total_checks']} checks, 0 failures (OMP 64-box = {omp['speedup_4t']:.2f}x, RK4 unsound = 0).")
+PY
+
+echo "[Gate 26/26] Rebuilding Zero-CDN dashboard (site/index.html)..."
 python3 scripts/build_dashboard.py
 
 echo "============================================================"
-echo " ALL 24 GATES PASSED — NorthStar-Verify v9.0.0 VERIFIED!"
+echo " ALL 26 GATES PASSED — NorthStar-Verify v10.0.0 VERIFIED!"
 echo "============================================================"

@@ -246,6 +246,35 @@ int ns_verify_dtmc_pctl_bench(int bench_id,
                               double* out_mttf_init,
                               double* out_max_linear_residual);
 
+// [C ABI v10] Certifies LTL Nested-DFS Buchi model checking on one of the 6 reactive
+// protocols (bench_id: 0=RoundRobin-Arbiter, 1=AI-Campus-PowerFailover, 2=Cache-MSI-Coherence,
+//  3=Mutex-Fairness, 4=Priority-Arbiter-Starvation-Bug, 5=Failover-Livelock-Bug).
+// - Returns NS_STATUS_UNSAT (0) when LTL formula is certified SATISFIED (empty Buchi + Tarjan SCC),
+//   NS_STATUS_SAT (1) when LTL formula is certified VIOLATED (exact lasso counterexample),
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_ltl_buchi_bench(int bench_id,
+                              int* out_certified,
+                              uint64_t* out_product_states,
+                              uint64_t* out_transitions_checked,
+                              uint64_t* out_scc_count,
+                              uint64_t* out_lasso_prefix_len,
+                              uint64_t* out_lasso_cycle_len);
+
+// [C ABI v10] Certifies Hybrid-Automaton outward-rounded Picard/Taylor flowpipe reachability
+// on one of the 6 cyber-physical hybrid systems (bench_id: 0=AI-Rack-Thermostat-Safe,
+//  1=BESS-ChargeDischarge-Safe, 2=ACC-Braking-Cruise-Safe, 3=Microgrid-Island-Reconnect-Safe,
+//  4=Thermostat-Lag-Overheat-Bug, 5=BESS-Overdischarge-Bug).
+// - Returns NS_STATUS_UNSAT (0) for certified SAFE (outward-rounded flowpipe + 1024 RK4 OK),
+//   NS_STATUS_SAT (1) for certified UNSAFE (concrete hybrid counterexample),
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_hybrid_flowpipe_bench(int bench_id,
+                                    int* out_certified,
+                                    uint64_t* out_segments_checked,
+                                    uint64_t* out_mode_switches,
+                                    uint64_t* out_rk4_trajectories,
+                                    uint64_t* out_rk4_unsound,
+                                    double* out_bad_time);
+
 #ifdef __cplusplus
 }
 #endif

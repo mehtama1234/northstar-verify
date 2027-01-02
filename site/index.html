@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v9.0.0 — Certified SOS Lyapunov/CBF, DTMC PCTL/MTTF &amp; C ABI v9 Dashboard</title>
+<title>NorthStar-Verify v10.0.0 — Certified LTL Buchi, Hybrid Flowpipe &amp; C ABI v10 Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v9.0.0</h1>
-      <p class="subtitle">Certified Polynomial SOS Lyapunov &amp; Control-Barrier (<code>v21</code>) &bull; Certified DTMC Exact PCTL &amp; MTTF Reliability + 4-Core OpenMP Sweep (<code>v22</code>) &bull; Unified C ABI v9 &amp; Python SDK &bull; ReLU NN CROWN+B&amp;B &bull; Timed-Automata DBM &bull; QF_AUFLIA &bull; IEEE-754 FP64 Affine &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
+      <h1>NorthStar-Verify v10.0.0</h1>
+      <p class="subtitle">Certified LTL Nested-DFS B&uuml;chi Model Checker (<code>v23</code>) &bull; Certified Hybrid-Automaton Outward-Rounded Flowpipe + 4T OpenMP Refinement (<code>v24</code>) &bull; Unified C ABI v10 &amp; Python SDK &bull; SOS Lyapunov &amp; CBF &bull; DTMC PCTL/MTTF &bull; ReLU NN CROWN+B&amp;B &bull; Timed-Automata DBM &bull; QF_AUFLIA &bull; FP64 Affine &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v9: 14/14 + 34/34 C ABI &bull; v8: 13/13 &bull; v7: 13/13 &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Nona-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v10: 13/13 + 41/41 C ABI &bull; v9: 14/14 &bull; v8: 13/13 &bull; v7: 13/13 &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Deca-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,26 +149,27 @@
 
   <section class="kpis">
     <div class="kpi">
-      <div class="label">v9.0.0 Certified Checks</div>
+      <div class="label">v10.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)" id="kpi-v10-checks">13 / 13</div>
+      <div class="sub" id="kpi-v10-sub">6 LTL B&uuml;chi Protocols + 6 Hybrid Systems + 64-Box 4T OMP Refinement</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Hybrid 4T OpenMP Refinement</div>
+      <div class="val" style="color:var(--accent)" id="kpi-v10-omp">3.17&times;</div>
+      <div class="sub" id="kpi-v10-omp-sub">64/64 sub-boxes certified &bull; 4,098 RK4 trajs (0% unsound)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">v9.0.0 SOS + DTMC PCTL</div>
       <div class="val" style="color:var(--ok)" id="kpi-v9-checks">14 / 14</div>
-      <div class="sub" id="kpi-v9-sub">7 SOS Lyapunov/CBF + 6 DTMC PCTL/MTTF + 64-Curve 4T OMP Sweep</div>
-    </div>
-    <div class="kpi">
-      <div class="label">SOS Cholesky &amp; Identity Error</div>
-      <div class="val" style="color:var(--accent)" id="kpi-v9-sos">0.4282</div>
       <div class="sub" id="kpi-v9-sos-sub">min Cholesky pivot &gt; 0 &bull; max identity err 8.88e-16 (&lt; 1e-12)</div>
-    </div>
-    <div class="kpi">
-      <div class="label">v8.0.0 NN CROWN + Timed DBM</div>
-      <div class="val" style="color:var(--ok)" id="kpi-v8-checks">13 / 13</div>
-      <div class="sub" id="kpi-v8-bnb">4.03&times; tighter with 4-Core OpenMP B&amp;B (2,048+ PGD samples, 0% unsound)</div>
-      <div class="hidden"><div class="val" style="color:var(--accent)" id="kpi-v8-crown">3.72&times;</div></div>
+      <div class="hidden"><div class="val" style="color:var(--accent)" id="kpi-v9-sos">0.4282</div></div>
+      <div class="hidden"><div class="val" style="color:var(--ok)" id="kpi-v8-checks">13 / 13</div><div class="val" style="color:var(--accent)" id="kpi-v8-crown">3.72&times;</div><div class="sub" id="kpi-v8-bnb">4.03&times; tighter with 4-Core OpenMP B&amp;B (2,048+ PGD samples, 0% unsound)</div></div>
       <div class="hidden"><div class="val" style="color:var(--ok)" id="kpi-v7-checks">13 / 13</div><div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div><div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.13&times; speedup, 0% unsound)</div></div>
     </div>
     <div class="kpi">
-      <div class="label">C ABI v9 &amp; Python SDK</div>
-      <div class="val" style="color:var(--accent-2)">34 / 34</div>
-      <div class="sub">libnorthstar_verify.so (ABI v9: 8 v5 + 6 v6 + 6 v7 + 7 v8 + 7 v9 E2E)</div>
+      <div class="label">C ABI v10 &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">41 / 41</div>
+      <div class="sub">libnorthstar_verify.so (ABI v10: v5 8 + v6 6 + v7 6 + v8 7 + v9 7 + v10 7 E2E)</div>
     </div>
   </section>
 
@@ -182,10 +183,13 @@
     <div><span class="k">ORACLE v7 (auflia_fp_oracle.hpp):     </span> <span id="hash-oracle-v7">c860756b2b46b62d0ee0604e14208aff36b41ad938677da73f74722b64b5dd09</span></div>
     <div><span class="k">ORACLE v8 (nn_timed_oracle.hpp):      </span> <span id="hash-oracle-v8">0160b6383bf82d23fb4d683c655118d39cc1ed479ff9e0250b369f576e11c8b8</span></div>
     <div><span class="k">ORACLE v9 (sos_pctl_oracle.hpp):      </span> <span id="hash-oracle-v9">e0a9caf4298b174eca69a3681ed3ae995a4f46fd9d29663dd61c4f67db799e73</span></div>
+    <div><span class="k">ORACLE v10 (ltl_hybrid_oracle.hpp):   </span> <span id="hash-oracle-v10">7d68389b01e8f813577b98fce67bd73a3e10ad404a43c199a626987ee09de629</span></div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="soslyap">v9 SOS Lyapunov &amp; CBF (7)</button>
+    <button class="tab-btn active" data-tab="ltlbuchi">v10 LTL B&uuml;chi (6)</button>
+    <button class="tab-btn" data-tab="hybflow">v10 Hybrid Flowpipe (6 + 64 OMP)</button>
+    <button class="tab-btn" data-tab="soslyap">v9 SOS Lyapunov &amp; CBF (7)</button>
     <button class="tab-btn" data-tab="dtmcpctl">v9 DTMC PCTL &amp; MTTF (6 + 64 OMP)</button>
     <button class="tab-btn" data-tab="nncrown">v8 NN CROWN + B&amp;B (7)</button>
     <button class="tab-btn" data-tab="timeddbm">v8 Timed-Automata DBM (6)</button>
@@ -202,8 +206,53 @@
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB v10a: Certified LTL Nested-DFS Buchi Model Checker -->
+  <section id="tab-ltlbuchi" class="panel">
+    <h2>Certified LTL Nested-DFS B&uuml;chi Model Checker (<code>v23_ltl_buchi.hpp</code>)</h2>
+    <p class="desc">Explicit-state Kripke &times; B&uuml;chi product construction + Courcoubetis-Vardi-Wolper-Yannakakis Nested-DFS with full SCC/lasso certificate extraction. Independently verified by frozen <code>oracle/ltl_hybrid_oracle.hpp</code> via complete transition-closure + independent Tarjan SCC (for SATISFIED) or exact <code>(prefix, cycle)</code> lasso replay (for VIOLATED).</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Reactive Protocol</th>
+          <th class="left">Domain</th>
+          <th class="left">LTL Formula</th>
+          <th class="left">Verdict</th>
+          <th>Product States</th>
+          <th>Transitions</th>
+          <th>SCCs / Lasso</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="ltlbuchi-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB v10b: Certified Hybrid-Automaton Outward-Rounded Flowpipe -->
+  <section id="tab-hybflow" class="panel hidden">
+    <h2>Certified Hybrid-Automaton Outward-Rounded Flowpipe Verifier (<code>v24_hybrid_flowpipe.hpp</code>)</h2>
+    <p class="desc">Outward-rounded (<code>FE_DOWNWARD</code>/<code>FE_UPWARD</code>) Picard-Lindel&ouml;f &amp; 2nd-order Taylor-model flowpipe reachability with discrete guard-crossing aggregation &amp; mode switching. Independently verified by frozen <code>oracle/ltl_hybrid_oracle.hpp</code> + 1,024 dense RK4 trajectories (0% unsoundness) or exact concrete hybrid counterexample replay.</p>
+    <div class="event-box" id="hyb-omp-summary">4-Core OpenMP Multi-Initial-Box Refinement: 64/64 sub-boxes certified</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Cyber-Physical Hybrid System</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Modes</th>
+          <th>Segments</th>
+          <th>Mode Switches</th>
+          <th>RK4 Trajs (Unsound)</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="hybflow-tbody"></tbody>
+    </table>
+  </section>
+
   <!-- TAB v9a: Certified Polynomial SOS Lyapunov & Control-Barrier -->
-  <section id="tab-soslyap" class="panel">
+  <section id="tab-soslyap" class="panel hidden">
     <h2>Certified Polynomial Sum-of-Squares (SOS) Lyapunov &amp; Control-Barrier Verifier (<code>v21_sos_lyapunov.hpp</code>)</h2>
     <p class="desc">Synthesizes exact positive-definite Gram matrices (<code>Q_V, Q_D &gt; 0</code>) via nullspace eigenvalue-ascent. Independently verified by frozen <code>oracle/sos_pctl_oracle.hpp</code> using outward-rounded interval Cholesky (all pivots <code>L_ii &gt; 0</code>) and exact polynomial coefficient expansion <code>m(x)^T Q m(x)</code> to <code>&lt; 1e-11</code> — zero sampling gaps.</p>
     <table>
@@ -1781,6 +1830,259 @@ if (dtmcBody) {
 const ompBox = document.getElementById("omp-sweep-summary");
 if (ompBox && V9_OMP_SWEEP) {
   ompBox.innerHTML = `<span><strong>4-Core OpenMP Parameter Sweep (100 MW AI Campus N-1-1):</strong> ${V9_OMP_SWEEP.certified_curves}/${V9_OMP_SWEEP.total_curves} curves certified (${V9_OMP_SWEEP.satisfied_curves} SATISFIED, ${V9_OMP_SWEEP.violated_curves} VIOLATED)</span><span class="muted">1T: ${V9_OMP_SWEEP.time_1t_ms.toFixed(2)} ms &bull; 4T: ${V9_OMP_SWEEP.time_4t_ms.toFixed(2)} ms (${V9_OMP_SWEEP.speedup_4t.toFixed(2)}&times;)</span>`;
+}
+
+// V10_DATA_START
+const V10_LTL_DATA = [
+  {
+    "name": "LTL-RoundRobin-Arbiter-NoStarvation",
+    "domain": "Hardware/SoC-Arbiter",
+    "formula": "G(req0 -> F grant0)",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.024477,
+    "kripke_states": 24,
+    "buchi_states": 2,
+    "product_states": 22,
+    "transitions_checked": 80,
+    "scc_count": 7,
+    "lasso_prefix_len": 0,
+    "lasso_cycle_len": 0,
+    "oracle_reason": "EMPTY BUCHI CERTIFIED (CLOSED + TARJAN SCC OK)"
+  },
+  {
+    "name": "LTL-AI-Campus-PowerFailover-Liveness",
+    "domain": "AI-Infrastructure/Power",
+    "formula": "G(grid_loss -> F backup_online)",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.00932,
+    "kripke_states": 9,
+    "buchi_states": 2,
+    "product_states": 15,
+    "transitions_checked": 19,
+    "scc_count": 7,
+    "lasso_prefix_len": 0,
+    "lasso_cycle_len": 0,
+    "oracle_reason": "EMPTY BUCHI CERTIFIED (CLOSED + TARJAN SCC OK)"
+  },
+  {
+    "name": "LTL-Cache-MSI-Coherence-Safety",
+    "domain": "Hardware/Memory-Coherence",
+    "formula": "G !(mod0 && mod1)",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.005589,
+    "kripke_states": 9,
+    "buchi_states": 2,
+    "product_states": 6,
+    "transitions_checked": 42,
+    "scc_count": 1,
+    "lasso_prefix_len": 0,
+    "lasso_cycle_len": 0,
+    "oracle_reason": "EMPTY BUCHI CERTIFIED (CLOSED + TARJAN SCC OK)"
+  },
+  {
+    "name": "LTL-Mutex-Fairness-Progress",
+    "domain": "OS/Concurrency",
+    "formula": "GF try -> GF crit",
+    "verdict": "SATISFIED",
+    "certified": true,
+    "solve_ms": 0.009187,
+    "kripke_states": 6,
+    "buchi_states": 3,
+    "product_states": 13,
+    "transitions_checked": 30,
+    "scc_count": 7,
+    "lasso_prefix_len": 0,
+    "lasso_cycle_len": 0,
+    "oracle_reason": "EMPTY BUCHI CERTIFIED (CLOSED + TARJAN SCC OK)"
+  },
+  {
+    "name": "LTL-Priority-Arbiter-Starvation-Bug",
+    "domain": "Hardware/SoC-Arbiter",
+    "formula": "G(req0 -> F grant0)",
+    "verdict": "VIOLATED",
+    "certified": true,
+    "solve_ms": 0.012287,
+    "kripke_states": 12,
+    "buchi_states": 2,
+    "product_states": 11,
+    "transitions_checked": 11,
+    "scc_count": 0,
+    "lasso_prefix_len": 10,
+    "lasso_cycle_len": 1,
+    "oracle_reason": "LASSO COUNTEREXAMPLE CERTIFIED"
+  },
+  {
+    "name": "LTL-Failover-Livelock-Bug",
+    "domain": "AI-Infrastructure/Power",
+    "formula": "G(grid_loss -> F backup_online)",
+    "verdict": "VIOLATED",
+    "certified": true,
+    "solve_ms": 0.004595,
+    "kripke_states": 6,
+    "buchi_states": 2,
+    "product_states": 5,
+    "transitions_checked": 5,
+    "scc_count": 0,
+    "lasso_prefix_len": 2,
+    "lasso_cycle_len": 3,
+    "oracle_reason": "LASSO COUNTEREXAMPLE CERTIFIED"
+  }
+];
+const V10_HYB_DATA = [
+  {
+    "name": "HYB-AI-Rack-Thermostat-Safe",
+    "domain": "AI-Infrastructure/Thermal",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 3.303141,
+    "num_modes": 2,
+    "segments_checked": 245,
+    "mode_switches_checked": 45,
+    "rk4_trajectories_checked": 1024,
+    "rk4_unsound_count": 0,
+    "bad_time": 0.0,
+    "oracle_reason": "HYBRID FLOWPIPE CERTIFIED (PICARD+TAYLOR+SWITCH+1024-RK4 OK)"
+  },
+  {
+    "name": "HYB-BESS-ChargeDischarge-Safe",
+    "domain": "Energy/BESS-Storage",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 2.798544,
+    "num_modes": 3,
+    "segments_checked": 206,
+    "mode_switches_checked": 46,
+    "rk4_trajectories_checked": 1024,
+    "rk4_unsound_count": 0,
+    "bad_time": 0.0,
+    "oracle_reason": "HYBRID FLOWPIPE CERTIFIED (PICARD+TAYLOR+SWITCH+1024-RK4 OK)"
+  },
+  {
+    "name": "HYB-ACC-Braking-Cruise-Safe",
+    "domain": "Automotive/ACC-Safety",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 2.630865,
+    "num_modes": 2,
+    "segments_checked": 184,
+    "mode_switches_checked": 34,
+    "rk4_trajectories_checked": 1024,
+    "rk4_unsound_count": 0,
+    "bad_time": 0.0,
+    "oracle_reason": "HYBRID FLOWPIPE CERTIFIED (PICARD+TAYLOR+SWITCH+1024-RK4 OK)"
+  },
+  {
+    "name": "HYB-Microgrid-Island-Reconnect-Safe",
+    "domain": "Energy/Microgrid-Control",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 4.039854,
+    "num_modes": 2,
+    "segments_checked": 282,
+    "mode_switches_checked": 132,
+    "rk4_trajectories_checked": 1024,
+    "rk4_unsound_count": 0,
+    "bad_time": 0.0,
+    "oracle_reason": "HYBRID FLOWPIPE CERTIFIED (PICARD+TAYLOR+SWITCH+1024-RK4 OK)"
+  },
+  {
+    "name": "HYB-Thermostat-Lag-Overheat-Bug",
+    "domain": "AI-Infrastructure/Thermal",
+    "status": "UNSAFE",
+    "certified": true,
+    "solve_ms": 0.630167,
+    "num_modes": 2,
+    "segments_checked": 0,
+    "mode_switches_checked": 1,
+    "rk4_trajectories_checked": 1,
+    "rk4_unsound_count": 0,
+    "bad_time": 2.18,
+    "oracle_reason": "HYBRID COUNTEREXAMPLE CERTIFIED (RK4 REPLAY ENTERED BAD)"
+  },
+  {
+    "name": "HYB-BESS-Overdischarge-Bug",
+    "domain": "Energy/BESS-Storage",
+    "status": "UNSAFE",
+    "certified": true,
+    "solve_ms": 1.075511,
+    "num_modes": 2,
+    "segments_checked": 0,
+    "mode_switches_checked": 1,
+    "rk4_trajectories_checked": 1,
+    "rk4_unsound_count": 0,
+    "bad_time": 3.42,
+    "oracle_reason": "HYBRID COUNTEREXAMPLE CERTIFIED (RK4 REPLAY ENTERED BAD)"
+  }
+];
+const V10_HYB_OMP = {
+  "total_boxes": 64,
+  "certified_boxes": 64,
+  "total_segments": 15111,
+  "combined_grid_certified": true,
+  "time_1t_ms": 6344.440955,
+  "time_4t_ms": 2001.746066,
+  "speedup_4t": 3.169453
+};
+// V10_DATA_END
+
+const ltlBody = document.getElementById("ltlbuchi-tbody");
+if (ltlBody) {
+  V10_LTL_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const vBadge = r.verdict === "SATISFIED"
+      ? '<span class="badge ok">SATISFIED</span>'
+      : '<span class="badge bad">VIOLATED</span>';
+    const detailCell = r.verdict === "SATISFIED"
+      ? `${r.scc_count} SCCs (0 acc cycles)`
+      : `lasso ${r.lasso_prefix_len} + ${r.lasso_cycle_len}`;
+    const certText = r.verdict === "SATISFIED" ? "TARJAN SCC OK" : "LASSO REPLAY OK";
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left mono">${r.formula}</td>
+      <td class="left">${vBadge}</td>
+      <td class="mono">${r.product_states}</td>
+      <td class="mono">${r.transitions_checked}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${detailCell}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    ltlBody.appendChild(tr);
+  });
+}
+
+const hybBody = document.getElementById("hybflow-tbody");
+if (hybBody) {
+  V10_HYB_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const stBadge = r.status === "SAFE"
+      ? '<span class="badge ok">SAFE</span>'
+      : '<span class="badge bad">UNSAFE</span>';
+    const rk4Cell = r.status === "SAFE"
+      ? `${r.rk4_trajectories_checked} (${r.rk4_unsound_count} unsound)`
+      : `t = ${r.bad_time.toFixed(2)}s (BAD)`;
+    const certText = r.status === "SAFE" ? "FLOWPIPE+RK4 OK" : "HYBRID CE OK";
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${stBadge}</td>
+      <td class="mono">${r.num_modes}</td>
+      <td class="mono">${r.segments_checked}</td>
+      <td class="mono">${r.mode_switches_checked}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${rk4Cell}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    hybBody.appendChild(tr);
+  });
+}
+
+const hybOmpBox = document.getElementById("hyb-omp-summary");
+if (hybOmpBox && V10_HYB_OMP && V10_HYB_OMP.total_boxes) {
+  hybOmpBox.innerHTML = `<span><strong>4-Core OpenMP Multi-Initial-Box Refinement (AI-Rack Thermostat):</strong> ${V10_HYB_OMP.certified_boxes}/${V10_HYB_OMP.total_boxes} sub-boxes certified (${V10_HYB_OMP.total_segments.toLocaleString()} flowpipe segments, combined grid OK)</span><span class="muted">1T: ${V10_HYB_OMP.time_1t_ms.toFixed(1)} ms &bull; 4T: ${V10_HYB_OMP.time_4t_ms.toFixed(1)} ms (${V10_HYB_OMP.speedup_4t.toFixed(2)}&times;)</span>`;
 }
 </script>
 </body>

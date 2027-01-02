@@ -13,12 +13,13 @@ from northstar_verify import NorthStarVerify
 def main() -> int:
     ns = NorthStarVerify()
 
-    # 1. Version & ABI v9 checks
+    # 1. Version & ABI checks (backwards-compatible with ABI >= 9)
     ver = ns.version()
     abi = ns.abi_version()
-    assert ver == "9.0.0", f"Expected version 9.0.0, got {ver!r}"
-    assert abi == 9, f"Expected ABI version 9, got {abi}"
-    print(f"  [PASS] C ABI v9 version={ver}, abi={abi}")
+    major = int(ver.split(".")[0]) if ver else 0
+    assert major >= 9, f"Expected version >= 9.0.0, got {ver!r}"
+    assert abi >= 9, f"Expected ABI version >= 9, got {abi}"
+    print(f"  [PASS] C ABI v9+ version={ver}, abi={abi}")
 
     # 2. v21 SOS Cubic Damped Oscillator (Global Lyapunov certified)
     osc = ns.verify_sos_lyapunov_bench(bench_id=0)
