@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NorthStar-Verify v7.0.0 — QF_AUFLIA Nelson-Oppen, IEEE-754 FP64 Affine Arithmetic &amp; C ABI v7 Dashboard</title>
+<title>NorthStar-Verify v8.0.0 — Certified NN CROWN+B&amp;B, Timed-Automata DBM &amp; C ABI v8 Dashboard</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -136,12 +136,12 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>NorthStar-Verify v7.0.0</h1>
-      <p class="subtitle">Certified QF_AUFLIA Nelson-Oppen (Arrays + UF + LIA) &bull; Certified IEEE-754 Directed-Rounding Interval &amp; Affine Arithmetic (4-Core OpenMP B&amp;B) &bull; Unified C ABI v7 &amp; Python SDK &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
+      <h1>NorthStar-Verify v8.0.0</h1>
+      <p class="subtitle">Certified ReLU Neural-Network CROWN + 4-Core OpenMP B&amp;B &bull; Certified Timed-Automata DBM Safety &amp; WCET &bull; Unified C ABI v8 &amp; Python SDK &bull; QF_AUFLIA &bull; IEEE-754 FP64 Affine &bull; QF_EUF &bull; QF_LIA &bull; QF_NRA &bull; k-Induction</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="badge ok">v7: 13/13 + 20/20 C ABI &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
-      <span class="badge purple">Hepta-Oracle SHA-256 Locked</span>
+      <span class="badge ok">v8: 13/13 + 27/27 C ABI &bull; v7: 13/13 &bull; v6: 12/12 &bull; v5: 9/9 &bull; v4: 16/16 &bull; v3: 42/42 &bull; v2: 45/45</span>
+      <span class="badge purple">Octa-Oracle SHA-256 Locked</span>
       <span class="badge info">ASan + UBSan Clean</span>
       <span class="badge info">Zero-CDN</span>
     </div>
@@ -149,24 +149,25 @@
 
   <section class="kpis">
     <div class="kpi">
+      <div class="label">v8.0.0 Certified Checks</div>
+      <div class="val" style="color:var(--ok)" id="kpi-v8-checks">13 / 13</div>
+      <div class="sub">7 ReLU NN CROWN+B&amp;B Controllers + 6 Timed-Automata DBM Protocols</div>
+    </div>
+    <div class="kpi">
+      <div class="label">NN CROWN Tightening (Geomean)</div>
+      <div class="val" style="color:var(--accent)" id="kpi-v8-crown">3.72&times;</div>
+      <div class="sub" id="kpi-v8-bnb">4.03&times; tighter with 4-Core OpenMP B&amp;B (2,048+ PGD samples, 0% unsound)</div>
+    </div>
+    <div class="kpi">
       <div class="label">v7.0.0 Certified Checks</div>
       <div class="val" style="color:var(--ok)" id="kpi-v7-checks">13 / 13</div>
-      <div class="sub">7 QF_AUFLIA Nelson-Oppen + 6 FP64 Directed-Rounding Kernels</div>
+      <div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.13&times; speedup, 0% unsound)</div>
+      <div class="hidden"><div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div></div>
     </div>
     <div class="kpi">
-      <div class="label">Affine Tightening (Geomean)</div>
-      <div class="val" style="color:var(--accent)" id="kpi-v7-affine">15.73&times;</div>
-      <div class="sub" id="kpi-v7-bnb">61.81&times; tighter with 4-Core OpenMP B&amp;B (1.72&times; speedup, 0% unsound)</div>
-    </div>
-    <div class="kpi">
-      <div class="label">QF_AUFLIA Theory Combo</div>
-      <div class="val" style="color:var(--ok)">7 / 7</div>
-      <div class="sub">5 UNSAT (McCarthy + EUF + Farkas) + 2 SAT Models</div>
-    </div>
-    <div class="kpi">
-      <div class="label">C ABI v7 &amp; Python SDK</div>
-      <div class="val" style="color:var(--accent-2)">20 / 20</div>
-      <div class="sub">libnorthstar_verify.so (ABI v7, 8 v5 + 6 v6 + 6 v7 E2E)</div>
+      <div class="label">C ABI v8 &amp; Python SDK</div>
+      <div class="val" style="color:var(--accent-2)">27 / 27</div>
+      <div class="sub">libnorthstar_verify.so (ABI v8: 8 v5 + 6 v6 + 6 v7 + 7 v8 E2E)</div>
     </div>
   </section>
 
@@ -178,10 +179,13 @@
     <div><span class="k">ORACLE v5 (nra_kinduction_oracle.hpp):</span> 6166b049f283296f64c900c319491bbd87f350a75b82c7b91d13d07c5bc22b0d</div>
     <div><span class="k">ORACLE v6 (euf_lia_oracle.hpp):       </span> e9ef7c8d889bdd0de1a3ece00c9d3e1d2fc28dfe0775b04fe8769121beb7e1ae</div>
     <div><span class="k">ORACLE v7 (auflia_fp_oracle.hpp):     </span> <span id="hash-oracle-v7">c860756b2b46b62d0ee0604e14208aff36b41ad938677da73f74722b64b5dd09</span></div>
+    <div><span class="k">ORACLE v8 (nn_timed_oracle.hpp):      </span> <span id="hash-oracle-v8">0160b6383bf82d23fb4d683c655118d39cc1ed479ff9e0250b369f576e11c8b8</span></div>
   </section>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="auflia">v7 QF_AUFLIA Nelson-Oppen (7)</button>
+    <button class="tab-btn active" data-tab="nncrown">v8 NN CROWN + B&amp;B (7)</button>
+    <button class="tab-btn" data-tab="timeddbm">v8 Timed-Automata DBM (6)</button>
+    <button class="tab-btn" data-tab="auflia">v7 QF_AUFLIA Nelson-Oppen (7)</button>
     <button class="tab-btn" data-tab="fp64">v7 FP64 Interval vs Affine (6)</button>
     <button class="tab-btn" data-tab="euf">v6 QF_EUF Congruence Closure (6)</button>
     <button class="tab-btn" data-tab="lia">v6 QF_LIA Branch-and-Bound (6)</button>
@@ -194,8 +198,53 @@
     <button class="tab-btn" data-tab="v2">v2 DRAT, SMT-BV &amp; Railway (45)</button>
   </div>
 
+  <!-- TAB v8a: Certified ReLU Neural-Network CROWN + B&B -->
+  <section id="tab-nncrown" class="panel">
+    <h2>Certified ReLU Neural-Network Robustness Verifier — CROWN + 4T OpenMP B&amp;B (<code>v19_nn_crown_verify.hpp</code>)</h2>
+    <p class="desc">Outward-rounded (<code>FE_DOWNWARD</code> / <code>FE_UPWARD</code>) backward linear relaxation (CROWN) with 4-core OpenMP Branch-and-Bound refinement across 7 safety-critical MLP controllers. Independently verified layer-by-layer AND cross-checked against 2,048+ corner, Halton, and PGD adversarial samples by frozen <code>oracle/nn_timed_oracle.hpp</code> (0% unsoundness).</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Controller Benchmark</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>IBP Width</th>
+          <th>CROWN Width</th>
+          <th>Tightening</th>
+          <th>B&amp;B Leaves</th>
+          <th>Samples</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="nncrown-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB v8b: Certified Timed-Automata DBM Safety & WCET -->
+  <section id="tab-timeddbm" class="panel hidden">
+    <h2>Certified Timed-Automata DBM Safety &amp; WCET Verifier (<code>v20_timed_automata_dbm.hpp</code>)</h2>
+    <p class="desc">Canonical Floyd-Warshall Difference-Bound Matrix (DBM) zone engine with inductive-invariant zone-set extraction (SAFE) and exact-rational timestamp counterexample synthesis (UNSAFE, zero clock drift). Independently certified by frozen <code>oracle/nn_timed_oracle.hpp</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Real-Time Protocol</th>
+          <th class="left">Domain</th>
+          <th class="left">Status</th>
+          <th>Locs / Clocks</th>
+          <th>Inv Zones</th>
+          <th>Trans Checked</th>
+          <th>CE Steps / Time</th>
+          <th>Solve (ms)</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody id="timeddbm-tbody"></tbody>
+    </table>
+  </section>
+
   <!-- TAB v7a: Certified QF_AUFLIA Nelson-Oppen -->
-  <section id="tab-auflia" class="panel">
+  <section id="tab-auflia" class="panel hidden">
     <h2>Certified QF_AUFLIA Nelson-Oppen Theory-Combination Solver (<code>v17_qf_auflia.hpp</code>)</h2>
     <p class="desc">Combines McCarthy array axioms (<code>store</code>/<code>select</code>), <code>QF_EUF</code> congruence closure, and <code>QF_LIA</code> Farkas Branch-and-Bound via Nelson-Oppen trichotomy &amp; lazy McCarthy instantiation. Independently certified by frozen <code>oracle/auflia_fp_oracle.hpp</code>.</p>
     <table>
@@ -837,8 +886,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 7,
     "lia_leaves_checked": 0,
     "lia_farkas_leaves_checked": 0,
-    "solve_ms": 0.201577,
-    "verify_ms": 0.007885
+    "solve_ms": 0.183526,
+    "verify_ms": 0.015869
   },
   {
     "name": "AUFLIA-RingBuffer-Alias-UNSAT",
@@ -853,8 +902,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 0,
     "lia_leaves_checked": 3,
     "lia_farkas_leaves_checked": 3,
-    "solve_ms": 0.038326,
-    "verify_ms": 0.008661
+    "solve_ms": 0.053087,
+    "verify_ms": 0.016751
   },
   {
     "name": "AUFLIA-Store-Load-UF-Congruence-UNSAT",
@@ -869,8 +918,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 3,
     "lia_leaves_checked": 4,
     "lia_farkas_leaves_checked": 4,
-    "solve_ms": 0.056035,
-    "verify_ms": 0.01047
+    "solve_ms": 0.08029,
+    "verify_ms": 0.011168
   },
   {
     "name": "AUFLIA-Buffer-Bounds-NonInterference-UNSAT",
@@ -885,8 +934,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 0,
     "lia_leaves_checked": 3,
     "lia_farkas_leaves_checked": 3,
-    "solve_ms": 0.039263,
-    "verify_ms": 0.009052
+    "solve_ms": 0.072628,
+    "verify_ms": 0.065511
   },
   {
     "name": "AUFLIA-StateMachine-Parity-UNSAT",
@@ -901,8 +950,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 0,
     "lia_leaves_checked": 3,
     "lia_farkas_leaves_checked": 7,
-    "solve_ms": 0.157616,
-    "verify_ms": 0.018959
+    "solve_ms": 0.246983,
+    "verify_ms": 0.028582
   },
   {
     "name": "AUFLIA-RingBuffer-Overwrite-SAT",
@@ -917,8 +966,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 0,
     "lia_leaves_checked": 0,
     "lia_farkas_leaves_checked": 0,
-    "solve_ms": 0.01353,
-    "verify_ms": 0.000665
+    "solve_ms": 0.023195,
+    "verify_ms": 0.00081
   },
   {
     "name": "AUFLIA-Memory-Alias-Bug-SAT",
@@ -933,8 +982,8 @@ const V7_AUFLIA_DATA = [
     "euf_leaves_checked": 0,
     "lia_leaves_checked": 0,
     "lia_farkas_leaves_checked": 0,
-    "solve_ms": 0.034455,
-    "verify_ms": 0.00048
+    "solve_ms": 0.085012,
+    "verify_ms": 0.000432
   }
 ];
 const V7_FP64_DATA = [
@@ -957,9 +1006,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2053,
     "affine_tightening_ratio": 8.333333,
     "bnb_tightening_ratio": 8.333333,
-    "bnb_1t_ms": 8.212347,
-    "bnb_4t_ms": 4.874249,
-    "omp_speedup_4t": 1.684844
+    "bnb_1t_ms": 11.537499,
+    "bnb_4t_ms": 11.76644,
+    "omp_speedup_4t": 0.980543
   },
   {
     "name": "FP-Biquad-IIR-Filter-Stability",
@@ -980,9 +1029,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2065,
     "affine_tightening_ratio": 25.338624,
     "bnb_tightening_ratio": 25.338624,
-    "bnb_1t_ms": 12.71854,
-    "bnb_4t_ms": 7.118658,
-    "omp_speedup_4t": 1.786649
+    "bnb_1t_ms": 17.612674,
+    "bnb_4t_ms": 15.078892,
+    "omp_speedup_4t": 1.168035
   },
   {
     "name": "FP-Aerospace-Quaternion-Norm",
@@ -1003,9 +1052,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2057,
     "affine_tightening_ratio": 25.0,
     "bnb_tightening_ratio": 24.822237,
-    "bnb_1t_ms": 12.455573,
-    "bnb_4t_ms": 8.905687,
-    "omp_speedup_4t": 1.398609
+    "bnb_1t_ms": 18.512565,
+    "bnb_4t_ms": 14.546748,
+    "omp_speedup_4t": 1.272626
   },
   {
     "name": "FP-Polynomial-Approx-Error",
@@ -1026,9 +1075,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2051,
     "affine_tightening_ratio": 8.824467,
     "bnb_tightening_ratio": 9408.838104,
-    "bnb_1t_ms": 5.857369,
-    "bnb_4t_ms": 3.115318,
-    "omp_speedup_4t": 1.880183
+    "bnb_1t_ms": 8.348305,
+    "bnb_4t_ms": 7.332201,
+    "omp_speedup_4t": 1.138581
   },
   {
     "name": "FP-Robotic-Arm-Forward-Kinematics",
@@ -1049,9 +1098,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2053,
     "affine_tightening_ratio": 5.2667,
     "bnb_tightening_ratio": 15.583794,
-    "bnb_1t_ms": 10.379761,
-    "bnb_4t_ms": 5.573575,
-    "omp_speedup_4t": 1.862317
+    "bnb_1t_ms": 14.894642,
+    "bnb_4t_ms": 14.074409,
+    "omp_speedup_4t": 1.058278
   },
   {
     "name": "FP-Battery-SoC-Estimator",
@@ -1072,9 +1121,9 @@ const V7_FP64_DATA = [
     "samples_checked": 2057,
     "affine_tightening_ratio": 61.65,
     "bnb_tightening_ratio": 72.529151,
-    "bnb_1t_ms": 16.476866,
-    "bnb_4t_ms": 9.283486,
-    "omp_speedup_4t": 1.774858
+    "bnb_1t_ms": 25.927616,
+    "bnb_4t_ms": 21.829589,
+    "omp_speedup_4t": 1.187728
   }
 ];
 // V7_DATA_END
@@ -1116,6 +1165,301 @@ if (fp64Body) {
       <td><span class="badge ok">DIR-ROUND OK</span></td>
     `;
     fp64Body.appendChild(tr);
+  });
+}
+
+// V8_DATA_START
+const V8_NN_DATA = [
+  {
+    "name": "NN-ACAS-Xu-Collision-Avoidance",
+    "domain": "Avionics",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 7.16123,
+    "ibp_lo": 0.63572,
+    "ibp_hi": 4.095786,
+    "ibp_width": 3.460066,
+    "crown_lo": 2.004527,
+    "crown_hi": 2.401122,
+    "crown_width": 0.396595,
+    "bnb_lo": 2.004527,
+    "bnb_hi": 2.401122,
+    "bnb_width": 0.396595,
+    "crown_tightening_ratio": 8.72443,
+    "bnb_tightening_ratio": 8.72443,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 2048,
+    "worst_sample_margin": 2.085314
+  },
+  {
+    "name": "NN-Inverted-Pendulum-Stabilizer",
+    "domain": "Robotics",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 5.313449,
+    "ibp_lo": 0.913924,
+    "ibp_hi": 2.888994,
+    "ibp_width": 1.97507,
+    "crown_lo": 1.146124,
+    "crown_hi": 2.32391,
+    "crown_width": 1.177785,
+    "bnb_lo": 1.146124,
+    "bnb_hi": 2.32391,
+    "bnb_width": 1.177785,
+    "crown_tightening_ratio": 1.676935,
+    "bnb_tightening_ratio": 1.676935,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 2048,
+    "worst_sample_margin": 1.410383
+  },
+  {
+    "name": "NN-PowerGrid-Frequency-Droop",
+    "domain": "PowerGrid",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 7.337379,
+    "ibp_lo": 1.330485,
+    "ibp_hi": 4.117558,
+    "ibp_width": 2.787073,
+    "crown_lo": 1.883335,
+    "crown_hi": 2.902684,
+    "crown_width": 1.019349,
+    "bnb_lo": 1.883335,
+    "bnb_hi": 2.902684,
+    "bnb_width": 1.019349,
+    "crown_tightening_ratio": 2.734169,
+    "bnb_tightening_ratio": 2.734169,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 2048,
+    "worst_sample_margin": 2.173718
+  },
+  {
+    "name": "NN-Battery-Thermal-Guard",
+    "domain": "Energy/BMS",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 5.592137,
+    "ibp_lo": -0.219964,
+    "ibp_hi": 2.070543,
+    "ibp_width": 2.290507,
+    "crown_lo": 0.639888,
+    "crown_hi": 1.290623,
+    "crown_width": 0.650735,
+    "bnb_lo": 0.639888,
+    "bnb_hi": 1.290623,
+    "bnb_width": 0.650735,
+    "crown_tightening_ratio": 3.51988,
+    "bnb_tightening_ratio": 3.51988,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 2048,
+    "worst_sample_margin": 0.710934
+  },
+  {
+    "name": "NN-Drone-Geofence-Controller",
+    "domain": "Aerospace",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 9.378564,
+    "ibp_lo": 0.424976,
+    "ibp_hi": 6.554574,
+    "ibp_width": 6.129597,
+    "crown_lo": 2.678602,
+    "crown_hi": 3.360077,
+    "crown_width": 0.681475,
+    "bnb_lo": 2.678602,
+    "bnb_hi": 3.360077,
+    "bnb_width": 0.681475,
+    "crown_tightening_ratio": 8.994604,
+    "bnb_tightening_ratio": 8.994604,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 2048,
+    "worst_sample_margin": 2.778598
+  },
+  {
+    "name": "NN-LaneKeep-BnB-Refined",
+    "domain": "Autonomous",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 17.591726,
+    "ibp_lo": -1.081,
+    "ibp_hi": 7.41,
+    "ibp_width": 8.491,
+    "crown_lo": -0.483305,
+    "crown_hi": 3.565758,
+    "crown_width": 4.049063,
+    "bnb_lo": 0.027391,
+    "bnb_hi": 2.519346,
+    "bnb_width": 2.491954,
+    "crown_tightening_ratio": 2.097028,
+    "bnb_tightening_ratio": 3.407366,
+    "bnb_leaves": 20,
+    "bnb_nodes": 39,
+    "samples_checked": 2048,
+    "worst_sample_margin": 0.3
+  },
+  {
+    "name": "NN-Perturbed-Controller-UNSAFE",
+    "domain": "Avionics/Bug",
+    "status": "UNSAFE",
+    "certified": true,
+    "solve_ms": 2.113587,
+    "ibp_lo": -20.013913,
+    "ibp_hi": 21.827999,
+    "ibp_width": 41.841913,
+    "crown_lo": -6.624627,
+    "crown_hi": 6.914207,
+    "crown_width": 13.538834,
+    "bnb_lo": -6.624627,
+    "bnb_hi": 6.914207,
+    "bnb_width": 13.538834,
+    "crown_tightening_ratio": 3.090511,
+    "bnb_tightening_ratio": 3.090511,
+    "bnb_leaves": 1,
+    "bnb_nodes": 1,
+    "samples_checked": 1,
+    "worst_sample_margin": -0.795069
+  }
+];
+const V8_TIMED_DATA = [
+  {
+    "name": "TA-QEC-Microsecond-Decoder-SAFE",
+    "domain": "Quantum/QEC",
+    "time_unit": "us",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 0.021825,
+    "num_locations": 6,
+    "num_clocks": 2,
+    "zones_explored": 5,
+    "invariant_zones": 5,
+    "transitions_checked": 5,
+    "trace_length": 0,
+    "counterexample_time": 0.0
+  },
+  {
+    "name": "TA-PowerGrid-Protection-Relay-SAFE",
+    "domain": "PowerGrid",
+    "time_unit": "ms",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 0.013269,
+    "num_locations": 6,
+    "num_clocks": 2,
+    "zones_explored": 5,
+    "invariant_zones": 5,
+    "transitions_checked": 5,
+    "trace_length": 0,
+    "counterexample_time": 0.0
+  },
+  {
+    "name": "TA-AEB-Emergency-Braking-Watchdog-SAFE",
+    "domain": "Automotive",
+    "time_unit": "ms",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 0.011093,
+    "num_locations": 6,
+    "num_clocks": 2,
+    "zones_explored": 5,
+    "invariant_zones": 5,
+    "transitions_checked": 5,
+    "trace_length": 0,
+    "counterexample_time": 0.0
+  },
+  {
+    "name": "TA-Fischer-Mutual-Exclusion-SAFE",
+    "domain": "RealTime/OS",
+    "time_unit": "ms",
+    "status": "SAFE",
+    "certified": true,
+    "solve_ms": 0.099154,
+    "num_locations": 48,
+    "num_clocks": 2,
+    "zones_explored": 27,
+    "invariant_zones": 27,
+    "transitions_checked": 48,
+    "trace_length": 0,
+    "counterexample_time": 0.0
+  },
+  {
+    "name": "TA-QEC-Slow-Decoder-Bug-UNSAFE",
+    "domain": "Quantum/Bug",
+    "time_unit": "us",
+    "status": "UNSAFE",
+    "certified": true,
+    "solve_ms": 0.025134,
+    "num_locations": 6,
+    "num_clocks": 2,
+    "zones_explored": 4,
+    "invariant_zones": 0,
+    "transitions_checked": 0,
+    "trace_length": 4,
+    "counterexample_time": 11.0
+  },
+  {
+    "name": "TA-Fischer-Race-Condition-Bug-UNSAFE",
+    "domain": "RealTime/Bug",
+    "time_unit": "ms",
+    "status": "UNSAFE",
+    "certified": true,
+    "solve_ms": 0.045119,
+    "num_locations": 48,
+    "num_clocks": 2,
+    "zones_explored": 19,
+    "invariant_zones": 0,
+    "transitions_checked": 0,
+    "trace_length": 6,
+    "counterexample_time": 4.0
+  }
+];
+// V8_DATA_END
+
+const nnBody = document.getElementById("nncrown-tbody");
+if (nnBody) {
+  V8_NN_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const stBadge = r.status === "SAFE" ? '<span class="badge ok">SAFE</span>' : '<span class="badge bad">UNSAFE</span>';
+    const certText = r.status === "SAFE" ? "CROWN+PGD OK" : "COUNTEREX OK";
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${stBadge}</td>
+      <td class="mono">${r.ibp_width.toFixed(3)}</td>
+      <td class="mono">${r.crown_width.toFixed(3)}</td>
+      <td class="mono" style="color:var(--accent);font-weight:700">${r.bnb_tightening_ratio.toFixed(2)}&times;</td>
+      <td class="mono">${r.bnb_leaves}</td>
+      <td class="mono">${r.samples_checked.toLocaleString()}</td>
+      <td class="mono">${r.solve_ms.toFixed(2)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    nnBody.appendChild(tr);
+  });
+}
+
+const timedBody = document.getElementById("timeddbm-tbody");
+if (timedBody) {
+  V8_TIMED_DATA.forEach(r => {
+    const tr = document.createElement("tr");
+    const stBadge = r.status === "SAFE" ? '<span class="badge ok">SAFE</span>' : '<span class="badge bad">UNSAFE</span>';
+    const certText = r.status === "SAFE" ? "DBM INVARIANT OK" : "RATIONAL TRACE OK";
+    const ceCell = r.status === "SAFE" ? "&mdash;" : `${r.trace_length} steps / ${r.counterexample_time.toFixed(2)} ${r.time_unit}`;
+    tr.innerHTML = `
+      <td class="left mono">${r.name}</td>
+      <td class="left">${r.domain}</td>
+      <td class="left">${stBadge}</td>
+      <td class="mono">${r.num_locations} / ${r.num_clocks}</td>
+      <td class="mono">${r.invariant_zones}</td>
+      <td class="mono">${r.transitions_checked}</td>
+      <td class="mono">${ceCell}</td>
+      <td class="mono">${r.solve_ms.toFixed(3)}</td>
+      <td><span class="badge ok">${certText}</span></td>
+    `;
+    timedBody.appendChild(tr);
   });
 }
 </script>

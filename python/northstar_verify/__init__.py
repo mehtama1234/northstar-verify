@@ -158,6 +158,41 @@ class NorthStarVerify:
         ]
         lib.ns_verify_fp_kernel_range.restype = ctypes.c_int
 
+        lib.ns_verify_nn_crown_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.ns_verify_nn_crown_bench.restype = ctypes.c_int
+
+        lib.ns_verify_timed_automaton_bench.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_double),
+        ]
+        lib.ns_verify_timed_automaton_bench.restype = ctypes.c_int
+
+        lib.ns_verify_timed_fischer.argtypes = [
+            ctypes.c_int64,
+            ctypes.c_int64,
+            ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_uint64),
+            ctypes.POINTER(ctypes.c_double),
+        ]
+        lib.ns_verify_timed_fischer.restype = ctypes.c_int
+
     def version(self) -> str:
         raw = self._lib.ns_verify_version()
         return raw.decode("utf-8") if raw else ""
@@ -485,6 +520,95 @@ class NorthStarVerify:
             "tightening_ratio": tightening,
             "leaves": int(leaves.value),
             "samples_checked": int(samples.value),
+        }
+
+    def verify_nn_crown_bench(
+        self,
+        bench_id: int,
+        max_bnb_leaves: int = 128,
+        num_threads: int = 4,
+    ) -> Dict[str, object]:
+        ibp_w = ctypes.c_double(0.0)
+        crown_w = ctypes.c_double(0.0)
+        bnb_lo = ctypes.c_double(0.0)
+        tight = ctypes.c_double(1.0)
+        certified = ctypes.c_int(0)
+        leaves = ctypes.c_uint64(0)
+        samples = ctypes.c_uint64(0)
+
+        rc = self._lib.ns_verify_nn_crown_bench(
+            int(bench_id),
+            int(max_bnb_leaves),
+            int(num_threads),
+            ctypes.byref(ibp_w),
+            ctypes.byref(crown_w),
+            ctypes.byref(bnb_lo),
+            ctypes.byref(tight),
+            ctypes.byref(certified),
+            ctypes.byref(leaves),
+            ctypes.byref(samples),
+        )
+        status = {NS_STATUS_UNSAT: "SAFE", NS_STATUS_SAT: "UNSAFE"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "ibp_width": float(ibp_w.value),
+            "crown_width": float(crown_w.value),
+            "bnb_lo": float(bnb_lo.value),
+            "tightening_ratio": float(tight.value),
+            "leaves": int(leaves.value),
+            "samples_checked": int(samples.value),
+        }
+
+    def verify_timed_automaton_bench(self, bench_id: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        inv_zones = ctypes.c_uint64(0)
+        trans = ctypes.c_uint64(0)
+        trace_len = ctypes.c_uint64(0)
+        ce_time = ctypes.c_double(0.0)
+
+        rc = self._lib.ns_verify_timed_automaton_bench(
+            int(bench_id),
+            ctypes.byref(certified),
+            ctypes.byref(inv_zones),
+            ctypes.byref(trans),
+            ctypes.byref(trace_len),
+            ctypes.byref(ce_time),
+        )
+        status = {NS_STATUS_UNSAT: "SAFE", NS_STATUS_SAT: "UNSAFE"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "invariant_zones": int(inv_zones.value),
+            "transitions_checked": int(trans.value),
+            "trace_length": int(trace_len.value),
+            "counterexample_time": float(ce_time.value),
+        }
+
+    def verify_timed_fischer(self, bound_a: int, bound_b: int) -> Dict[str, object]:
+        certified = ctypes.c_int(0)
+        inv_zones = ctypes.c_uint64(0)
+        trans = ctypes.c_uint64(0)
+        trace_len = ctypes.c_uint64(0)
+        ce_time = ctypes.c_double(0.0)
+
+        rc = self._lib.ns_verify_timed_fischer(
+            int(bound_a),
+            int(bound_b),
+            ctypes.byref(certified),
+            ctypes.byref(inv_zones),
+            ctypes.byref(trans),
+            ctypes.byref(trace_len),
+            ctypes.byref(ce_time),
+        )
+        status = {NS_STATUS_UNSAT: "SAFE", NS_STATUS_SAT: "UNSAFE"}.get(rc, "UNKNOWN")
+        return {
+            "status": status,
+            "certified": bool(certified.value),
+            "invariant_zones": int(inv_zones.value),
+            "transitions_checked": int(trans.value),
+            "trace_length": int(trace_len.value),
+            "counterexample_time": float(ce_time.value),
         }
 
 

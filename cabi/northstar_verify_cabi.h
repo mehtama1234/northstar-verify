@@ -15,10 +15,10 @@ extern "C" {
 #define NS_STATUS_SAT     1
 #define NS_STATUS_UNKNOWN (-1)
 
-// Returns the library version string ("7.0.0").
+// Returns the library version string ("8.0.0").
 const char* ns_verify_version(void);
 
-// Returns the integer C ABI version (7).
+// Returns the integer C ABI version (8).
 int ns_verify_abi_version(void);
 
 // Solves and certifies a DIMACS CNF instance using CdclV4InprocSolver.
@@ -177,6 +177,47 @@ int ns_verify_fp_kernel_range(int kernel_id,
                               int* out_certified,
                               uint64_t* out_leaves,
                               uint64_t* out_samples);
+
+// [C ABI v8] Certifies ReLU neural-network robustness (CROWN + outward rounding +
+// 4-Core OpenMP B&B) on one of the 7 safety-critical MLP controllers
+// (bench_id: 0=ACAS-Xu, 1=InvertedPendulum, 2=PowerGridDroop, 3=BatteryThermal,
+//  4=DroneGeofence, 5=LaneKeep-BnB, 6=Perturbed-UNSAFE).
+// - Returns NS_STATUS_UNSAT (0) for certified SAFE, NS_STATUS_SAT (1) for certified UNSAFE
+//   counterexample, or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_nn_crown_bench(int bench_id,
+                             int max_bnb_leaves,
+                             int num_threads,
+                             double* out_ibp_width,
+                             double* out_crown_width,
+                             double* out_bnb_lo,
+                             double* out_tightening_ratio,
+                             int* out_certified,
+                             uint64_t* out_leaves,
+                             uint64_t* out_samples);
+
+// [C ABI v8] Certifies Timed-Automata DBM safety & WCET on one of the 6 real-time
+// safety protocols (bench_id: 0=QEC-SAFE, 1=PowerGrid-SAFE, 2=AEB-SAFE,
+//  3=Fischer-SAFE, 4=QEC-Slow-UNSAFE, 5=Fischer-Race-UNSAFE).
+// - Returns NS_STATUS_UNSAT (0) for certified SAFE DBM inductive invariant,
+//   NS_STATUS_SAT (1) for certified UNSAFE exact-rational timed counterexample,
+//   or NS_STATUS_UNKNOWN (-1) on invalid arguments / failure.
+int ns_verify_timed_automaton_bench(int bench_id,
+                                    int* out_certified,
+                                    uint64_t* out_invariant_zones,
+                                    uint64_t* out_transitions_checked,
+                                    uint64_t* out_trace_len,
+                                    double* out_counterexample_time);
+
+// [C ABI v8] Certifies a parameterized 2-process Fischer real-time mutual-exclusion
+// timed automaton with write bound A and wait bound B (SAFE iff A < B).
+// - Returns NS_STATUS_UNSAT (0) for certified SAFE, NS_STATUS_SAT (1) for certified UNSAFE.
+int ns_verify_timed_fischer(int64_t bound_a,
+                            int64_t bound_b,
+                            int* out_certified,
+                            uint64_t* out_invariant_zones,
+                            uint64_t* out_transitions_checked,
+                            uint64_t* out_trace_len,
+                            double* out_counterexample_time);
 
 #ifdef __cplusplus
 }

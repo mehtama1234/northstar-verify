@@ -19,7 +19,7 @@
     "fp_total": 6,
     "geomean_affine_tightening": 15.725953,
     "geomean_bnb_tightening": 61.805541,
-    "geomean_omp_4t_speedup": 1.723000
+    "geomean_omp_4t_speedup": 1.130361
   },
   "certified_auflia": [
     {
@@ -35,8 +35,8 @@
       "euf_leaves_checked": 7,
       "lia_leaves_checked": 0,
       "lia_farkas_leaves_checked": 0,
-      "solve_ms": 0.201577,
-      "verify_ms": 0.007885
+      "solve_ms": 0.183526,
+      "verify_ms": 0.015869
     },
     {
       "name": "AUFLIA-RingBuffer-Alias-UNSAT",
@@ -51,8 +51,8 @@
       "euf_leaves_checked": 0,
       "lia_leaves_checked": 3,
       "lia_farkas_leaves_checked": 3,
-      "solve_ms": 0.038326,
-      "verify_ms": 0.008661
+      "solve_ms": 0.053087,
+      "verify_ms": 0.016751
     },
     {
       "name": "AUFLIA-Store-Load-UF-Congruence-UNSAT",
@@ -67,8 +67,8 @@
       "euf_leaves_checked": 3,
       "lia_leaves_checked": 4,
       "lia_farkas_leaves_checked": 4,
-      "solve_ms": 0.056035,
-      "verify_ms": 0.010470
+      "solve_ms": 0.080290,
+      "verify_ms": 0.011168
     },
     {
       "name": "AUFLIA-Buffer-Bounds-NonInterference-UNSAT",
@@ -83,8 +83,8 @@
       "euf_leaves_checked": 0,
       "lia_leaves_checked": 3,
       "lia_farkas_leaves_checked": 3,
-      "solve_ms": 0.039263,
-      "verify_ms": 0.009052
+      "solve_ms": 0.072628,
+      "verify_ms": 0.065511
     },
     {
       "name": "AUFLIA-StateMachine-Parity-UNSAT",
@@ -99,8 +99,8 @@
       "euf_leaves_checked": 0,
       "lia_leaves_checked": 3,
       "lia_farkas_leaves_checked": 7,
-      "solve_ms": 0.157616,
-      "verify_ms": 0.018959
+      "solve_ms": 0.246983,
+      "verify_ms": 0.028582
     },
     {
       "name": "AUFLIA-RingBuffer-Overwrite-SAT",
@@ -115,8 +115,8 @@
       "euf_leaves_checked": 0,
       "lia_leaves_checked": 0,
       "lia_farkas_leaves_checked": 0,
-      "solve_ms": 0.013530,
-      "verify_ms": 0.000665
+      "solve_ms": 0.023195,
+      "verify_ms": 0.000810
     },
     {
       "name": "AUFLIA-Memory-Alias-Bug-SAT",
@@ -131,8 +131,8 @@
       "euf_leaves_checked": 0,
       "lia_leaves_checked": 0,
       "lia_farkas_leaves_checked": 0,
-      "solve_ms": 0.034455,
-      "verify_ms": 0.000480
+      "solve_ms": 0.085012,
+      "verify_ms": 0.000432
     }
   ],
   "certified_fp_range": [
@@ -155,9 +155,9 @@
       "samples_checked": 2053,
       "affine_tightening_ratio": 8.333333,
       "bnb_tightening_ratio": 8.333333,
-      "bnb_1t_ms": 8.212347,
-      "bnb_4t_ms": 4.874249,
-      "omp_speedup_4t": 1.684844
+      "bnb_1t_ms": 11.537499,
+      "bnb_4t_ms": 11.766440,
+      "omp_speedup_4t": 0.980543
     },
     {
       "name": "FP-Biquad-IIR-Filter-Stability",
@@ -178,9 +178,9 @@
       "samples_checked": 2065,
       "affine_tightening_ratio": 25.338624,
       "bnb_tightening_ratio": 25.338624,
-      "bnb_1t_ms": 12.718540,
-      "bnb_4t_ms": 7.118658,
-      "omp_speedup_4t": 1.786649
+      "bnb_1t_ms": 17.612674,
+      "bnb_4t_ms": 15.078892,
+      "omp_speedup_4t": 1.168035
     },
     {
       "name": "FP-Aerospace-Quaternion-Norm",
@@ -201,9 +201,9 @@
       "samples_checked": 2057,
       "affine_tightening_ratio": 25.000000,
       "bnb_tightening_ratio": 24.822237,
-      "bnb_1t_ms": 12.455573,
-      "bnb_4t_ms": 8.905687,
-      "omp_speedup_4t": 1.398609
+      "bnb_1t_ms": 18.512565,
+      "bnb_4t_ms": 14.546748,
+      "omp_speedup_4t": 1.272626
     },
     {
       "name": "FP-Polynomial-Approx-Error",
@@ -224,9 +224,9 @@
       "samples_checked": 2051,
       "affine_tightening_ratio": 8.824467,
       "bnb_tightening_ratio": 9408.838104,
-      "bnb_1t_ms": 5.857369,
-      "bnb_4t_ms": 3.115318,
-      "omp_speedup_4t": 1.880183
+      "bnb_1t_ms": 8.348305,
+      "bnb_4t_ms": 7.332201,
+      "omp_speedup_4t": 1.138581
     },
     {
       "name": "FP-Robotic-Arm-Forward-Kinematics",
@@ -247,9 +247,9 @@
       "samples_checked": 2053,
       "affine_tightening_ratio": 5.266700,
       "bnb_tightening_ratio": 15.583794,
-      "bnb_1t_ms": 10.379761,
-      "bnb_4t_ms": 5.573575,
-      "omp_speedup_4t": 1.862317
+      "bnb_1t_ms": 14.894642,
+      "bnb_4t_ms": 14.074409,
+      "omp_speedup_4t": 1.058278
     },
     {
       "name": "FP-Battery-SoC-Estimator",
@@ -270,9 +270,9 @@
       "samples_checked": 2057,
       "affine_tightening_ratio": 61.650000,
       "bnb_tightening_ratio": 72.529151,
-      "bnb_1t_ms": 16.476866,
-      "bnb_4t_ms": 9.283486,
-      "omp_speedup_4t": 1.774858
+      "bnb_1t_ms": 25.927616,
+      "bnb_4t_ms": 21.829589,
+      "omp_speedup_4t": 1.187728
     }
   ]
 }

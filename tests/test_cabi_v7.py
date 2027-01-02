@@ -21,12 +21,13 @@ from northstar_verify import (
 def main() -> int:
     ns = NorthStarVerify()
 
-    # 1. Version & ABI v7 checks
+    # 1. Version & ABI checks (backwards-compatible with ABI >= 7)
     ver = ns.version()
     abi = ns.abi_version()
-    assert ver == "7.0.0", f"Expected version 7.0.0, got {ver!r}"
-    assert abi == 7, f"Expected ABI version 7, got {abi}"
-    print(f"  [PASS] C ABI v7 version={ver}, abi={abi}")
+    major = int(ver.split(".")[0]) if ver else 0
+    assert major >= 7, f"Expected version >= 7.0.0, got {ver!r}"
+    assert abi >= 7, f"Expected ABI version >= 7, got {abi}"
+    print(f"  [PASS] C ABI v7+ version={ver}, abi={abi}")
 
     # 2. QF_AUFLIA UNSAT (Store/Load + UF Hash Congruence + LIA: k1==k2 => select(store(M0, h(k1), 42), h(k2)) == 42)
     auflia_unsat = ns.verify_auflia(

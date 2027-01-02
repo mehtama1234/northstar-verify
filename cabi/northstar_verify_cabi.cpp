@@ -4,6 +4,7 @@
 #include "../oracle/drat_checker.hpp"
 #include "../oracle/euf_lia_oracle.hpp"
 #include "../oracle/farkas_oracle.hpp"
+#include "../oracle/nn_timed_oracle.hpp"
 #include "../oracle/nra_kinduction_oracle.hpp"
 #include "../oracle/sat_oracle.hpp"
 #include "../solvers/v10_certified_lra_simplex.hpp"
@@ -13,6 +14,8 @@
 #include "../solvers/v16_certified_lia_bnb.hpp"
 #include "../solvers/v17_qf_auflia.hpp"
 #include "../solvers/v18_fp_interval_affine.hpp"
+#include "../solvers/v19_nn_crown_verify.hpp"
+#include "../solvers/v20_timed_automata_dbm.hpp"
 #include "../solvers/v4_cdcl_inproc.hpp"
 
 #include <cmath>
@@ -24,11 +27,11 @@
 extern "C" {
 
 const char* ns_verify_version(void) {
-    return "7.0.0";
+    return "8.0.0";
 }
 
 int ns_verify_abi_version(void) {
-    return 7;
+    return 8;
 }
 
 int ns_verify_sat_cnf(int num_vars,
@@ -513,6 +516,105 @@ int ns_verify_fp_kernel_range(int kernel_id,
     if (out_samples) *out_samples = static_cast<uint64_t>(res.samples_checked);
 
     return (res.ok && res.certified) ? NS_STATUS_UNSAT : NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_nn_crown_bench(int bench_id,
+                             int max_bnb_leaves,
+                             int num_threads,
+                             double* out_ibp_width,
+                             double* out_crown_width,
+                             double* out_bnb_lo,
+                             double* out_tightening_ratio,
+                             int* out_certified,
+                             uint64_t* out_leaves,
+                             uint64_t* out_samples) {
+    if (out_certified) *out_certified = 0;
+    if (out_leaves) *out_leaves = 0;
+    if (out_samples) *out_samples = 0;
+
+    auto suite = northstar::nn_verify::build_nn_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size()) ||
+        max_bnb_leaves < 1 || num_threads < 1) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::nn_verify::verify_nn_robustness(
+        b.name, b.domain, b.net, b.spec, max_bnb_leaves, num_threads);
+
+    if (out_ibp_width) *out_ibp_width = res.ibp_width;
+    if (out_crown_width) *out_crown_width = res.crown_width;
+    if (out_bnb_lo) *out_bnb_lo = res.bnb_lo;
+    if (out_tightening_ratio) *out_tightening_ratio = res.bnb_tightening_ratio;
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_leaves) *out_leaves = res.bnb_leaves;
+    if (out_samples) *out_samples = res.samples_checked;
+
+    if (res.status == northstar::nn_verify::NnStatus::SAFE) return NS_STATUS_UNSAT;
+    if (res.status == northstar::nn_verify::NnStatus::UNSAFE) return NS_STATUS_SAT;
+    return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_timed_automaton_bench(int bench_id,
+                                    int* out_certified,
+                                    uint64_t* out_invariant_zones,
+                                    uint64_t* out_transitions_checked,
+                                    uint64_t* out_trace_len,
+                                    double* out_counterexample_time) {
+    if (out_certified) *out_certified = 0;
+    if (out_invariant_zones) *out_invariant_zones = 0;
+    if (out_transitions_checked) *out_transitions_checked = 0;
+    if (out_trace_len) *out_trace_len = 0;
+    if (out_counterexample_time) *out_counterexample_time = 0.0;
+
+    auto suite = northstar::timed_verify::build_timed_benchmark_suite();
+    if (bench_id < 0 || bench_id >= static_cast<int>(suite.size())) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    const auto& b = suite[static_cast<std::size_t>(bench_id)];
+    auto res = northstar::timed_verify::verify_timed_automaton(b.name, b.domain, b.time_unit, b.ta);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_invariant_zones) *out_invariant_zones = res.invariant_zones;
+    if (out_transitions_checked) *out_transitions_checked = res.transitions_checked;
+    if (out_trace_len) *out_trace_len = res.trace_length;
+    if (out_counterexample_time) *out_counterexample_time = res.counterexample_time;
+
+    if (res.status == northstar::timed_verify::TimedStatus::SAFE) return NS_STATUS_UNSAT;
+    if (res.status == northstar::timed_verify::TimedStatus::UNSAFE) return NS_STATUS_SAT;
+    return NS_STATUS_UNKNOWN;
+}
+
+int ns_verify_timed_fischer(int64_t bound_a,
+                            int64_t bound_b,
+                            int* out_certified,
+                            uint64_t* out_invariant_zones,
+                            uint64_t* out_transitions_checked,
+                            uint64_t* out_trace_len,
+                            double* out_counterexample_time) {
+    if (out_certified) *out_certified = 0;
+    if (out_invariant_zones) *out_invariant_zones = 0;
+    if (out_transitions_checked) *out_transitions_checked = 0;
+    if (out_trace_len) *out_trace_len = 0;
+    if (out_counterexample_time) *out_counterexample_time = 0.0;
+
+    if (bound_a < 1 || bound_b < 1 || bound_a > 10000 || bound_b > 10000) {
+        return NS_STATUS_UNKNOWN;
+    }
+
+    auto ta = northstar::timed_verify::detail::make_fischer_ta(bound_a, bound_b);
+    auto res = northstar::timed_verify::verify_timed_automaton("cabi_fischer", "RealTime/OS", "ms", ta);
+
+    if (out_certified) *out_certified = res.certified ? 1 : 0;
+    if (out_invariant_zones) *out_invariant_zones = res.invariant_zones;
+    if (out_transitions_checked) *out_transitions_checked = res.transitions_checked;
+    if (out_trace_len) *out_trace_len = res.trace_length;
+    if (out_counterexample_time) *out_counterexample_time = res.counterexample_time;
+
+    if (res.status == northstar::timed_verify::TimedStatus::SAFE) return NS_STATUS_UNSAT;
+    if (res.status == northstar::timed_verify::TimedStatus::UNSAFE) return NS_STATUS_SAT;
+    return NS_STATUS_UNKNOWN;
 }
 
 } // extern "C"
